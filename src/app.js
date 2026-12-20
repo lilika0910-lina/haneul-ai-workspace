@@ -93,7 +93,7 @@ function render(){
   $('#mode').value=state.mode;
   const active=VIEWS.find(v=>v[0]===view)||VIEWS[0];
   $('#crumb').textContent='워크스페이스 / '+active[1];
-  $('#nav').innerHTML=VIEWS.map(([v,name,icon])=>`<a href="#${v}" class="nav-link ${view===v?'active':''}" ${view===v?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span>${name}</a>`).join('');
+  $('#nav').innerHTML=VIEWS.map(([v,name,icon])=>`<a href="#${v}" class="nav-link ${view===v?'active':''}" ${view===v?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span>${name}</a>`).join('')+'<a class="nav-link" href="./agents.html"><span class="nav-icon" aria-hidden="true">◎</span>AI 개발팀</a>';
   const banner=state.mode==='demo'?'<div class="banner"><span class="dot"></span><strong>예시 데이터</strong><span>시연용 가상 공고이며 실제 채용 정보가 아닙니다.</span></div>':`<div class="banner live"><span class="dot"></span><strong>실제 데이터</strong><span>${loadError?escape(loadError):live.length?'출처 및 확인일이 기록된 공고만 표시합니다.':'등록된 실제 공고가 아직 없습니다.'}</span></div>`;
   const pages={overview,jobs:listing,contests:listing,applications,tasks:taskView,projects:projectView,settings};
   content.innerHTML=banner+pages[view]();
