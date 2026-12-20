@@ -4,7 +4,7 @@ export const DEFAULT_PROFILE = Object.freeze({
   regions: ['서울', '전북', '인천', '전국']
 });
 export const VIEWS = Object.freeze([
-  ['overview', '대시보드', '▦'], ['jobs', '채용 공고', '▣'], ['contests', '공모전', '◇'],
+  ['overview', '대시보드', '▦'], ['jobs', '채용 공고', '▣'], ['contests', '공모전', '◇'], ['sources', '수집 출처', '↗'],
   ['applications', '지원 현황', '✓'], ['tasks', '일정 · 할 일', '◷'],
   ['projects', '프로젝트', '▤'], ['settings', '설정', '⚙']
 ]);

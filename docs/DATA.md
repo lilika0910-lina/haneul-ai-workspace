@@ -42,6 +42,10 @@
 
 출력은 schemaVersion=1, updatedAt(실제 내용 변경 시 갱신 시간), items 배열을 갖습니다. 수동 입력이 비어 있으면 실제 모드는 빈 상태로 표시됩니다. 검증기는 필드 구조를 검사하며 링크 접속·실제 진위는 검증하지 않습니다.
 
+## 출처와 수집 대상
+
+탐색 출처 등록부는 [data/sources.json](../data/sources.json), 인턴·경력 미요구 신입·공모전 선정 및 검수 기준은 [SOURCES.md](SOURCES.md)에 있습니다. 공고의 공식 상세 출처와 탐색 사이트 URL을 구분합니다. 수집기는 아직 미구현이며 기존 공고 입력 스키마는 유지합니다.
+
 ## 자동 수집 확장 방향
 
 수집 어댑터 → 원문 파싱 → 식별자/중복 제거 → 출처·확인일 보존 → 검증 → data/imports.json → refresh → opportunities.json.

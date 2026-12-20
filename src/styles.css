@@ -124,3 +124,14 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 @media(max-width:1200px){.columns{grid-template-columns:1fr}.side-panel .deadline-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}.main-panel{margin-bottom:0}.metrics{gap:10px}.metric{padding:17px 14px}}
 @media(max-width:800px){.shell{grid-template-columns:1fr}.sidebar{display:none;position:fixed;z-index:4;left:0;top:0;width:226px;box-shadow:0 0 0 100vw #1c27374d}.menu-open .sidebar{display:flex}.mobile-menu{display:block;background:#f1f4f8;padding:8px;border-radius:5px}.topbar{padding:0 18px;justify-content:flex-start;height:59px}.top-actions{margin-left:auto}.mode-label{display:none}.content{padding:20px 18px 38px}#notice.show{margin:12px 18px 0}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.stages{grid-template-columns:repeat(3,minmax(0,1fr))}.page-title h1{font-size:25px}.side-panel .deadline-list{display:block}.project-grid{grid-template-columns:1fr}}
 @media(max-width:420px){.topbar #crumb{font-size:11px}.content{padding-inline:12px}.metric strong{font-size:29px}.panel-head{padding:16px}.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.task-list li{flex-wrap:wrap}.task-list label{flex-basis:100%}}
+
+.source-group{padding:0 21px 18px}
+.source-group h2{font-size:15px;margin:8px 0 10px}
+.source-list{list-style:none;margin:0;padding:0}
+.source-list li{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line)}
+.source-main{min-width:0;flex:1}
+.source-title{display:inline-block;font-size:14px;font-weight:750;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.source-url{display:block;overflow-wrap:anywhere;margin-top:5px;color:var(--sub);line-height:1.5}
+.source-main p{font-size:13px;color:var(--sub);line-height:1.6;margin:7px 0}
+.source-status{background:#f0f3f6;color:#526174;font-size:11px;padding:5px 8px;border-radius:5px;white-space:nowrap}
+@media(max-width:480px){.source-list li{flex-wrap:wrap;gap:7px}.source-main{flex-basis:100%}.source-group{padding-inline:16px}}
