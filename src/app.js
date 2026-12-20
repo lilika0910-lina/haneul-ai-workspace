@@ -193,3 +193,18 @@ try{
 } catch {loadError='실제 데이터 파일을 불러오지 못했습니다. 서버 실행 및 데이터 형식을 확인하세요.';}
 render();
 await sourcesRequest;
+
+// Refresh only passive views. Never replace an active form or status selector.
+setInterval(async()=>{
+  if(document.hidden||state.mode!=='live'||!['overview','calendar','jobs','contests'].includes(view))return;
+  try{
+    const response=await fetch('./data/opportunities.json',{cache:'no-store'});
+    if(!response.ok)return;
+    const payload=await response.json();
+    if(payload.schemaVersion!==1||state.mode!=='live'||!['overview','calendar','jobs','contests'].includes(view))return;
+    if(document.activeElement?.matches('select,input,textarea')||content.querySelector('details[open]'))return;
+    const next=normalizeOpportunities(payload.items);
+    if(payload.updatedAt===updated&&JSON.stringify(next)===JSON.stringify(live))return;
+    live=next;updated=payload.updatedAt;loadError='';render();
+  }catch{ /* Keep the last readable collection during a server restart. */ }
+},60000);

@@ -18,13 +18,20 @@ test('subscription CLI doubles: deduplicate and preserve on failure',async t=>{
   let fail=false;
   const run=async(name,args)=>{
     assert.equal(name,'codex');
-    return {code:fail?1:0,stderr:'',stdout:args[0]==='login'?'Logged in using ChatGPT':JSON.stringify({items:[x,x]})};
+    return {code:fail?1:0,stderr:'',stdout:args[0]==='login'?'Logged in using ChatGPT':JSON.stringify({items:[x,...Array.from({length:9},(_,i)=>({...x,sourceUrl:x.sourceUrl+i})),x]})};
   };
   await collect(dir,run);
   const file=join(dir,'.agent-local/collection/approved.json');
   const before=await readFile(file,'utf8');
-  assert.equal(JSON.parse(before).items.length,1);
+  assert.equal(JSON.parse(before).items.length,10);
   fail=true;
   await assert.rejects(collect(dir,run));
   assert.equal(await readFile(file,'utf8'),before);
+});
+
+import {slot} from '../scripts/daily.mjs';
+test('한국 시간 8/12/15/18시 갱신 경계',()=>{
+  for(const [time,expected] of [['07:59','initial'],['08:00','8'],['11:59','8'],['12:00','12'],['15:00','15'],['18:00','18'],['23:59','18']]){
+    assert.equal(slot(new Date('2026-12-20T'+time+':00+09:00')),'2026-12-20-'+expected);
+  }
 });
