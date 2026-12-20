@@ -1,4 +1,5 @@
 import {VIEWS,STATUSES,DEFAULT_PROFILE,dateISO,daysLeft,deadlineLabel,score,filterItems,normalizeOpportunities,safeURL} from './model.js';
+import {SOURCE_KINDS,SOURCE_GROUPS,SOURCE_ACCESS,validateSources,filterSources} from './sources.js';
 import {demoItems} from './demo.js';
 import {readState,saveState} from './storage.js';
 
@@ -7,6 +8,8 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const state=readState();
 const content=$('#content'), notice=$('#notice');
 let live=[], updated=null, loadError='';
+let sources=[], sourceError='', sourcesLoading=true;
+let sourceKind='all',sourceGroup='all';
 const demo=demoItems();
 let view='overview';
 let filters={query:'',track:'all',includeClosed:false,sort:'match'};
@@ -67,6 +70,23 @@ function renderResults(){
   const items=filterItems(entries(),{...filters,kind:view==='jobs'?'job':'contest'},state.profile);
   node.innerHTML=`<p class="result-count">검색 결과 <strong>${items.length}</strong>건</p>${opportunityTable(items)}`;
 }
+function sourceView(){
+  return `${title('수집 출처','인턴 · 신입(경력 미요구) · 공모전 탐색에 사용할 사이트 목록입니다.')}
+  <section class="panel settings-panel"><div class="panel-head"><h2>공고 선정 기준</h2></div><p>인턴: 체험형·채용연계형 중 필수 경력이 없는 공고. 신입: 실무 경력 0년으로 지원할 수 있는 전형만 포함. 경력 필수, 신입·경력 구분 불명확, 자격 미확인은 보류 또는 제외. 공모전: 접수 가능한 대회·해커톤·아이디어 공모만 포함하고 일반 교육·서포터즈는 제외합니다.</p><p>출처 목록은 예시/실제 모드에 공통 적용됩니다. 현재는 링크 확인용이며, 모든 자동 수집이 미연결 상태입니다. 탐색 결과는 공식 상세 공고의 모집 자격과 마감일을 확인한 뒤 등록합니다.</p></section>
+  <section class="panel"><div class="filters"><label>공고 유형 <select id="source-kind"><option value="all">전체</option>${Object.entries(SOURCE_KINDS).map(([k,v])=>`<option value="${k}" ${k===sourceKind?'selected':''}>${v}</option>`).join('')}</select></label><label>출처 구분 <select id="source-group"><option value="all">전체</option>${Object.entries(SOURCE_GROUPS).map(([k,v])=>`<option value="${k}" ${k===sourceGroup?'selected':''}>${v}</option>`).join('')}</select></label></div><div id="source-results"></div></section>`;
+}
+function renderSourceResults(){
+  const node=$('#source-results');if(!node)return;
+  if(sourcesLoading){node.innerHTML=empty('출처 목록을 불러오는 중…');return;}
+  if(sourceError){node.innerHTML=empty(escape(sourceError));return;}
+  const filtered=filterSources(sources,sourceKind,sourceGroup);
+  const groups=Object.entries(SOURCE_GROUPS).map(([key,name])=>{
+    const list=filtered.filter(s=>s.group===key);
+    if(!list.length)return '';
+    return `<section class="source-group"><h2>${name} <span class="count">${list.length}</span></h2><ul class="source-list">${list.map(s=>`<li><div class="source-main"><div class="org">${s.priority===1?'우선 탐색':'추가 탐색'} · ${escape(SOURCE_ACCESS[s.access])}</div><a class="source-title" href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">${escape(s.name)} ↗</a><small class="source-url">${escape(s.url)}</small><div class="tags">${s.kinds.map(k=>`<span class="tag">${escape(SOURCE_KINDS[k])}</span>`).join('')}</div><p>${escape(s.notes)}</p><small>${s.verification==='page'?'페이지 확인':'공식 안내 또는 검색 결과 확인 · 직접 재확인 필요'} ${escape(s.checkedAt)}</small></div><span class="source-status">수집 미연결</span></li>`).join('')}</ul></section>`;
+  }).join('');
+  node.innerHTML=`<p class="result-count">등록 출처 <strong>${filtered.length}</strong> / ${sources.length}개</p>${groups||empty('조건에 맞는 출처가 없습니다.')}`;
+}
 function applications(){
   const rows=Object.entries(tracked());
   return `${title('지원 현황','관심 공고부터 면접까지 상태를 관리하세요.')}
@@ -95,9 +115,10 @@ function render(){
   $('#crumb').textContent='워크스페이스 / '+active[1];
   $('#nav').innerHTML=VIEWS.map(([v,name,icon])=>`<a href="#${v}" class="nav-link ${view===v?'active':''}" ${view===v?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span>${name}</a>`).join('')+'<a class="nav-link" href="./agents.html"><span class="nav-icon" aria-hidden="true">◎</span>AI 개발팀</a>';
   const banner=state.mode==='demo'?'<div class="banner"><span class="dot"></span><strong>예시 데이터</strong><span>시연용 가상 공고이며 실제 채용 정보가 아닙니다.</span></div>':`<div class="banner live"><span class="dot"></span><strong>실제 데이터</strong><span>${loadError?escape(loadError):live.length?'출처 및 확인일이 기록된 공고만 표시합니다.':'등록된 실제 공고가 아직 없습니다.'}</span></div>`;
-  const pages={overview,jobs:listing,contests:listing,applications,tasks:taskView,projects:projectView,settings};
+  const pages={overview,jobs:listing,contests:listing,sources:sourceView,applications,tasks:taskView,projects:projectView,settings};
   content.innerHTML=banner+pages[view]();
   if(['jobs','contests'].includes(view))renderResults();
+  if(view==='sources')renderSourceResults();
 }
 function setView(){
   const target=location.hash.slice(1);
@@ -112,6 +133,7 @@ $('#mode').addEventListener('change',e=>{state.mode=e.target.value;filters={quer
 content.addEventListener('input',e=>{if(e.target.id==='search'){filters.query=e.target.value;renderResults();}});
 content.addEventListener('change',e=>{
   const el=e.target;
+  if(el.id==='source-kind'||el.id==='source-group'){if(el.id==='source-kind')sourceKind=el.value;else sourceGroup=el.value;renderSourceResults();return;}
   if(el.id==='track'||el.id==='sort'||el.id==='closed'){
     if(el.id==='closed')filters.includeClosed=el.checked;else filters[el.id]=el.value;
     renderResults();return;
@@ -144,6 +166,10 @@ content.addEventListener('click',e=>{
   render();
 });
 setView();
+const sourcesRequest=fetch('./data/sources.json',{cache:'no-store'}).then(async resp=>{
+  if(!resp.ok)throw Error('출처 데이터 응답 오류');
+  sources=validateSources(await resp.json());
+}).catch(()=>{sourceError='출처 목록을 불러오지 못했습니다. 로컬 서버와 data/sources.json을 확인하세요.';}).finally(()=>{sourcesLoading=false;if(view==='sources')renderSourceResults();});
 try{
   const resp=await fetch('./data/opportunities.json',{cache:'no-store'});
   if(!resp.ok)throw Error('데이터 응답 오류');
@@ -152,3 +178,4 @@ try{
   live=normalizeOpportunities(payload.items);updated=payload.updatedAt;
 } catch {loadError='실제 데이터 파일을 불러오지 못했습니다. 서버 실행 및 데이터 형식을 확인하세요.';}
 render();
+await sourcesRequest;

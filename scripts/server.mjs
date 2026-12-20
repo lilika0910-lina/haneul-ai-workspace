@@ -15,7 +15,7 @@ const server=createServer(async(req,res)=>{
       res.end(JSON.stringify(status));return;
     }
     const relative=pathname==='/'?'index.html':decodeURIComponent(pathname.slice(1));
-    if(!/^((?:index|agents)\.html|src\/[\w.-]+\.(js|css)|data\/opportunities\.json)$/.test(relative)){res.writeHead(404);res.end('Not found');return;}
+    if(!/^((?:index|agents)\.html|src\/[\w.-]+\.(js|css)|data\/(?:opportunities|sources)\.json)$/.test(relative)){res.writeHead(404);res.end('Not found');return;}
     const body=await readFile(path.join(root,relative));
     res.writeHead(200,{'Content-Type':types[path.extname(relative)],'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});
     res.end(body);
