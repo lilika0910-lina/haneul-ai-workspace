@@ -1,0 +1,81 @@
+export const STATUSES = Object.freeze(['관심', '지원 준비', '지원 완료', '면접', '종료']);
+export const DEFAULT_PROFILE = Object.freeze({
+  keywords: ['데이터', '통계', '마케팅', '공공기관', '행정', '인턴'],
+  regions: ['서울', '전북', '인천', '전국']
+});
+export const VIEWS = Object.freeze([
+  ['overview', '대시보드', '▦'], ['jobs', '채용 공고', '▣'], ['contests', '공모전', '◇'],
+  ['applications', '지원 현황', '✓'], ['tasks', '일정 · 할 일', '◷'],
+  ['projects', '프로젝트', '▤'], ['settings', '설정', '⚙']
+]);
+export function dateISO(date = new Date()) {
+  return new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
+}
+export function addDays(date, days) {
+  const timestamp = Date.parse(date + 'T00:00:00Z') + days * 86400000;
+  return new Date(timestamp).toISOString().slice(0,10);
+}
+export function daysLeft(deadline, today = dateISO()) {
+  if (!deadline) return null;
+  return Math.round((Date.parse(deadline + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 86400000);
+}
+export function deadlineLabel(deadline, today = dateISO()) {
+  const days = daysLeft(deadline, today);
+  if (days === null) return '기한 미정';
+  if (days < 0) return '마감';
+  return days === 0 ? 'D-DAY' : 'D-' + days;
+}
+export function score(item, profile = DEFAULT_PROFILE) {
+  const hay = [item.title,item.organization,item.track,...item.tags].join(' ').toLowerCase();
+  const keywords = [...new Set(profile.keywords.map(k=>k.trim().toLowerCase()).filter(Boolean))];
+  const matched = keywords.filter(k=>hay.includes(k));
+  const region = profile.regions.some(r=>r.trim() && item.location.includes(r.trim()));
+  const points = Math.min(80, matched.length * 20) + (region ? 20 : 0);
+  return {points, matched, region};
+}
+export function filterItems(items, {kind='all', query='', track='all', includeClosed=false, sort='match'}={}, profile=DEFAULT_PROFILE, today=dateISO()) {
+  const needle=query.trim().toLowerCase();
+  return items.filter(x=>
+    (kind==='all'||x.kind===kind) &&
+    (track==='all'||x.track===track) &&
+    (!needle||[x.title,x.organization,x.location,x.track,...x.tags].join(' ').toLowerCase().includes(needle)) &&
+    (includeClosed||daysLeft(x.deadline,today)===null||daysLeft(x.deadline,today)>=0)
+  ).sort((a,b)=>{
+    const deadline=(x)=>x.deadline||'9999-12-31';
+    const d=deadline(a).localeCompare(deadline(b));
+    return sort==='deadline'?d:score(b,profile).points-score(a,profile).points||d;
+  });
+}
+export function newState() {
+  return {mode:'demo',profile:{keywords:[...DEFAULT_PROFILE.keywords],regions:[...DEFAULT_PROFILE.regions]}, tracking:{demo:{},live:{}},tasks:{demo:[],live:[]},projects:{demo:[],live:[]}};
+}
+export function safeURL(value) {
+  try {const u=new URL(value); return u.protocol==='https:' && !u.username&&!u.password ? u.href : null;} catch{return null;}
+}
+export function validDate(value) {
+  return typeof value==='string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value+'T00:00:00Z')) && new Date(value+'T00:00:00Z').toISOString().slice(0,10)===value;
+}
+export function validId(id) {
+  return typeof id==='string' && /^[a-zA-Z0-9_-]+$/.test(id) && !['__proto__','constructor','prototype'].includes(id);
+}
+export function validateOpportunity(o) {
+  if (!o || typeof o!=='object') throw Error('공고는 객체여야 합니다.');
+  for(const key of ['id','organization','title','location','track']) if(typeof o[key]!=='string'||!o[key].trim()) throw Error('필수 필드: '+key);
+  if(!validId(o.id)) throw Error('잘못된 ID: '+o.id);
+  if(!['job','contest'].includes(o.kind)) throw Error('지원하지 않는 종류: '+o.kind);
+  if(o.deadline!==null&&!validDate(o.deadline)) throw Error('마감일 형식 오류: '+o.id);
+  if(!Array.isArray(o.tags)||!o.tags.every(t=>typeof t==='string'&&t.trim())) throw Error('태그 형식 오류: '+o.id);
+  if(!safeURL(o.sourceUrl)) throw Error('출처는 HTTPS URL이어야 합니다: '+o.id);
+  if(!validDate(o.verifiedAt)) throw Error('확인일 오류: '+o.id);
+  return {id:o.id,kind:o.kind,organization:o.organization,title:o.title,location:o.location,track:o.track,deadline:o.deadline,tags:o.tags,sourceUrl:safeURL(o.sourceUrl),verifiedAt:o.verifiedAt};
+}
+export function normalizeOpportunities(items) {
+  if(!Array.isArray(items)) throw Error('공고 목록은 배열이어야 합니다.');
+  const seen=new Set();
+  return items.map(o=>{
+    const result=validateOpportunity(o);
+    if(seen.has(result.id)) throw Error('중복 ID: '+result.id);
+    seen.add(result.id);
+    return result;
+  }).sort((a,b)=>a.id.localeCompare(b.id));
+}
