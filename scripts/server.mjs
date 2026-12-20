@@ -36,4 +36,29 @@ const server=createServer(async(req,res)=>{
   } catch {res.writeHead(404);res.end('Not found');}
 });
 const port=Number(process.env.PORT||5173);
-server.listen(port,'127.0.0.1',()=>console.log('Haneul Workspace: http://127.0.0.1:'+port));
+
+async function sameDashboard(){
+  try{
+    const response=await fetch('http://127.0.0.1:'+port+'/src/calendar.js',{
+      redirect:'error',signal:AbortSignal.timeout(2500)
+    });
+    return response.ok && await response.text()===await readFile(path.join(root,'src/calendar.js'),'utf8');
+  }catch{return false;}
+}
+
+export const ready=new Promise(resolve=>{
+  server.once('error',async error=>{
+    if(error.code==='EADDRINUSE' && process.argv.includes('--daily') && await sameDashboard()){
+      console.log('기존 대시보드 사용 http://127.0.0.1:'+port+'/#calendar — 기존 서버 창도 열어 두세요.');
+      resolve(true);
+      return;
+    }
+    console.error('서버 시작 실패 ('+error.code+'). 포트 '+port+' 사용 프로그램을 확인하세요.');
+    process.exitCode=1;
+    resolve(false);
+  });
+  server.listen(port,'127.0.0.1',()=>{
+    console.log('Haneul Workspace: http://127.0.0.1:'+port+'/#calendar');
+    resolve(true);
+  });
+});
