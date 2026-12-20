@@ -1,6 +1,6 @@
 # Haneul AI Workspace
 
-취업 자동화 대시보드 · 초기 MVP (v0.1.0)
+취업 자동화 대시보드 · MVP + AI 멀티 에이전트 (v0.2.0)
 
 채용·공모전·지원 현황·일정·개인 프로젝트를 한곳에서 관리합니다. GPT/Codex와 Claude Code가 GitHub의 같은 프로젝트를 이어서 개발할 수 있도록 구성했습니다.
 
@@ -39,6 +39,20 @@ npm run check
 
 출처 HTTPS 주소, 실제 확인일, 중복 없는 ID와 마감일을 검증한 후 `data/opportunities.json`을 생성합니다. 원본 페이지가 실제로 존재하고 공고 내용이 정확한지는 사람이 별도로 확인해야 합니다. 입력 계약 및 향후 자동 수집 개발은 [데이터 가이드](docs/DATA.md) 참조.
 
+## AI 멀티 에이전트 팀 (로컬)
+
+사용자 요청 한 번으로 GPT/Codex 기획 → Codex 개발 → Claude 독립 검수 → 필요 시 Codex 수정·재검수 → 자동 테스트 → (선택) GitHub 초안 PR을 진행합니다.
+
+```bash
+npm run agents:doctor
+npm run agents:demo
+npm run agents:run -- --task "지원 현황 필터 개선 및 테스트" --publish
+```
+
+실제 실행에는 로컬 Codex CLI, Claude Code CLI, Git, GitHub CLI 및 각각의 기존 계정 로그인이 필요합니다. API 키는 요구하지 않으며 직접 API 인증은 차단합니다. 구독 사용량 및 추가 사용 설정은 사용자가 확인해야 합니다. --publish 없이 실행하면 로컬 worktree만 생성하고 자동 병합은 하지 않습니다. `npm start` 후 [AI 개발팀](http://127.0.0.1:5173/agents.html)에서 실행 상태를 확인합니다.
+
+자세한 [Windows 설치·실행·안전장치 및 제한사항](docs/AGENT_TEAM.md)을 먼저 읽으세요. 데모·자동 테스트는 실제 모델 호출을 대체하는 것이 아니며 실제 PC의 CLI와 로그인으로 첫 실행을 확인해야 합니다.
+
 ## 공동 개발
 
 [AGENTS.md](AGENTS.md)는 모든 개발 도구가 따르는 공통 작업 규칙입니다. [CLAUDE.md](CLAUDE.md)는 Claude Code에서 같은 규칙을 참조합니다. 개발 전 [HANDOFF](docs/HANDOFF.md)와 [ROADMAP](docs/ROADMAP.md)을 확인하세요.
@@ -65,7 +79,9 @@ git push -u origin feat/your-task
 index.html           진입 화면
 src/                 UI, 점수·데이터 모델, 브라우저 저장소
 data/                검증할 입력 JSON, 표시용 생성 JSON
-scripts/             로컬 서버, 데이터 검증·갱신
+scripts/             로컬 서버, 데이터 검증·갱신, AI 에이전트 실행기
+agents.html          AI 팀 작업 상태 화면
+scripts/agents/      순차 오케스트레이션, CLI 연동, 변경 검증
 tests/               Node 기본 테스트
 docs/                개발 인수인계·데이터 계약·로드맵
 .github/             CI 및 이슈/PR 템플릿
