@@ -8,6 +8,7 @@
   },
   "scripts": {
     "start": "node scripts/server.mjs",
+    "collect": "node scripts/collect.mjs",
     "test": "node --test tests/*.test.mjs",
     "refresh": "node scripts/refresh.mjs",
     "check": "npm test && node scripts/refresh.mjs --check",

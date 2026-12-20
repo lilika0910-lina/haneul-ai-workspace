@@ -72,7 +72,7 @@ function renderResults(){
 }
 function sourceView(){
   return `${title('수집 출처','인턴 · 신입(경력 미요구) · 공모전 탐색에 사용할 사이트 목록입니다.')}
-  <section class="panel settings-panel"><div class="panel-head"><h2>공고 선정 기준</h2></div><p>인턴: 체험형·채용연계형 중 필수 경력이 없는 공고. 신입: 실무 경력 0년으로 지원할 수 있는 전형만 포함. 경력 필수, 신입·경력 구분 불명확, 자격 미확인은 보류 또는 제외. 공모전: 접수 가능한 대회·해커톤·아이디어 공모만 포함하고 일반 교육·서포터즈는 제외합니다.</p><p>출처 목록은 예시/실제 모드에 공통 적용됩니다. 현재는 링크 확인용이며, 모든 자동 수집이 미연결 상태입니다. 탐색 결과는 공식 상세 공고의 모집 자격과 마감일을 확인한 뒤 등록합니다.</p></section>
+  <section class="panel settings-panel"><div class="panel-head"><h2>공고 선정 기준</h2></div><p>인턴: 체험형·채용연계형 중 필수 경력이 없는 공고. 신입: 실무 경력 0년으로 지원할 수 있는 전형만 포함. 경력 필수, 신입·경력 구분 불명확, 자격 미확인은 보류 또는 제외. 공모전: 접수 가능한 대회·해커톤·아이디어 공모만 포함하고 일반 교육·서포터즈는 제외합니다.</p><p>출처 목록은 예시/실제 모드에 공통 적용됩니다. npm.cmd run collect 실행 시 웹 검색 후보로 사용합니다. 탐색 결과는 공식 상세 공고의 모집 자격과 마감일을 확인한 뒤 등록합니다.</p></section>
   <section class="panel"><div class="filters"><label>공고 유형 <select id="source-kind"><option value="all">전체</option>${Object.entries(SOURCE_KINDS).map(([k,v])=>`<option value="${k}" ${k===sourceKind?'selected':''}>${v}</option>`).join('')}</select></label><label>출처 구분 <select id="source-group"><option value="all">전체</option>${Object.entries(SOURCE_GROUPS).map(([k,v])=>`<option value="${k}" ${k===sourceGroup?'selected':''}>${v}</option>`).join('')}</select></label></div><div id="source-results"></div></section>`;
 }
 function renderSourceResults(){
@@ -83,7 +83,7 @@ function renderSourceResults(){
   const groups=Object.entries(SOURCE_GROUPS).map(([key,name])=>{
     const list=filtered.filter(s=>s.group===key);
     if(!list.length)return '';
-    return `<section class="source-group"><h2>${name} <span class="count">${list.length}</span></h2><ul class="source-list">${list.map(s=>`<li><div class="source-main"><div class="org">${s.priority===1?'우선 탐색':'추가 탐색'} · ${escape(SOURCE_ACCESS[s.access])}</div><a class="source-title" href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">${escape(s.name)} ↗</a><small class="source-url">${escape(s.url)}</small><div class="tags">${s.kinds.map(k=>`<span class="tag">${escape(SOURCE_KINDS[k])}</span>`).join('')}</div><p>${escape(s.notes)}</p><small>${s.verification==='page'?'페이지 확인':'공식 안내 또는 검색 결과 확인 · 직접 재확인 필요'} ${escape(s.checkedAt)}</small></div><span class="source-status">수집 미연결</span></li>`).join('')}</ul></section>`;
+    return `<section class="source-group"><h2>${name} <span class="count">${list.length}</span></h2><ul class="source-list">${list.map(s=>`<li><div class="source-main"><div class="org">${s.priority===1?'우선 탐색':'추가 탐색'} · ${escape(SOURCE_ACCESS[s.access])}</div><a class="source-title" href="${escape(s.url)}" target="_blank" rel="noopener noreferrer">${escape(s.name)} ↗</a><small class="source-url">${escape(s.url)}</small><div class="tags">${s.kinds.map(k=>`<span class="tag">${escape(SOURCE_KINDS[k])}</span>`).join('')}</div><p>${escape(s.notes)}</p><small>${s.verification==='page'?'페이지 확인':'공식 안내 또는 검색 결과 확인 · 직접 재확인 필요'} ${escape(s.checkedAt)}</small></div><span class="source-status">웹 검색 후보</span></li>`).join('')}</ul></section>`;
   }).join('');
   node.innerHTML=`<p class="result-count">등록 출처 <strong>${filtered.length}</strong> / ${sources.length}개</p>${groups||empty('조건에 맞는 출처가 없습니다.')}`;
 }
@@ -107,7 +107,7 @@ function projectView(){
 function settings(){
   return `${title('설정','추천 기준을 직접 수정하세요. 점수는 합격 확률이 아니라 단순 키워드 일치 점수입니다.')}
   <section class="panel settings-panel"><div class="panel-head"><h2>관심 조건</h2></div><form id="settings-form"><label>관심 키워드<textarea name="keywords" rows="3" placeholder="데이터, 통계, 마케팅">${escape(state.profile.keywords.join(', '))}</textarea><small>쉼표로 구분. 키워드 한 개 일치 시 20점, 최대 80점.</small></label><label>희망 지역<textarea name="regions" rows="2" placeholder="서울, 전북">${escape(state.profile.regions.join(', '))}</textarea><small>지역 일치 시 20점 추가.</small></label><div class="form-actions"><button class="primary" type="submit">설정 저장</button><button class="ghost" type="button" id="restore-profile">기본값 복원</button></div></form></section>
-  <section class="panel settings-panel"><div class="panel-head"><h2>데이터 및 저장 방식</h2></div><p>실제 공고 <strong>${live.length}건</strong> · 데이터 갱신 ${updated?escape(updated.slice(0,10)):'아직 없음'}</p><p>실제 공고와 예시 데이터는 분리되어 있습니다. 지원 상태, 할 일, 프로젝트, 설정은 현재 브라우저에 저장됩니다. 다른 기기와 동기화되지 않습니다.</p><p>실제 공고 수집기는 아직 연결되지 않았습니다. GitHub의 data/imports.json을 갱신하고 데이터 검증 스크립트를 실행하면 반영할 수 있습니다.</p></section>`;
+  <section class="panel settings-panel"><div class="panel-head"><h2>데이터 및 저장 방식</h2></div><p>실제 공고 <strong>${live.length}건</strong> · 데이터 갱신 ${updated?escape(updated.slice(0,10)):'아직 없음'}</p><p>실제 공고와 예시 데이터는 분리되어 있습니다. 지원 상태, 할 일, 프로젝트, 설정은 현재 브라우저에 저장됩니다. 다른 기기와 동기화되지 않습니다.</p><p>프로젝트 폴더에서 npm.cmd run collect 실행 후 새로고침하세요.</p></section>`;
 }
 function render(){
   $('#mode').value=state.mode;
