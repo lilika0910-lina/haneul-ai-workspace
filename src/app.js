@@ -1,3 +1,5 @@
+import {deadlineDesk,moveMonth} from './calendar.js';
+let desk={kind:'intern'};
 import {VIEWS,STATUSES,DEFAULT_PROFILE,dateISO,daysLeft,deadlineLabel,score,filterItems,normalizeOpportunities,safeURL} from './model.js';
 import {SOURCE_KINDS,SOURCE_GROUPS,SOURCE_ACCESS,validateSources,filterSources} from './sources.js';
 import {demoItems} from './demo.js';
@@ -40,7 +42,7 @@ function opportunityTable(items){
   if(!items.length)return empty(state.mode==='live'?'조건에 맞는 실제 공고가 없습니다. 검증된 출처 데이터가 추가되면 표시됩니다.':'조건에 맞는 예시 공고가 없습니다.');
   return `<div class="table-wrap"><table><thead><tr><th scope="col">공고</th><th scope="col">지역 · 분야</th><th scope="col">키워드 점수</th><th scope="col">마감</th><th scope="col">지원 상태</th></tr></thead><tbody>${items.map(o=>{
     const match=score(o,state.profile), url=safeURL(o.sourceUrl), t=own(tracked(),o.id);
-    return `<tr><td><div class="org">${escape(o.organization)} ${o.isDemo?'<span class="tag tiny">예시</span>':''}</div><strong>${url?`<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(o.title)} ↗</a>`:escape(o.title)}</strong><div class="tags">${o.tags.slice(0,3).map(tag=>`<span class="tag">${escape(tag)}</span>`).join('')}</div>${o.verifiedAt?`<small>출처 확인일 ${escape(o.verifiedAt)}</small>`:''}</td><td>${escape(o.location)}<small>${escape(o.track)}</small></td><td><div class="score"><span>${match.points}</span><div class="bar" aria-label="키워드 점수 ${match.points}점"><i style="width:${match.points}%"></i></div></div></td><td>${deadline(o)}</td><td>${statusSelect(o.id,t?.status||'')}</td></tr>`;
+    return `<tr><td><div class="org">${escape(o.organization)} ${o.isDemo?'<span class="tag tiny">예시</span>':''}</div><strong>${url?`<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(o.title)} ↗</a>`:escape(o.title)}</strong>${o.reason?`<p class="why">${o.isDemo?"예시":"GPT"} 매칭 · ${escape(o.reason)}</p>`:""}<div class="tags">${o.tags.slice(0,3).map(tag=>`<span class="tag">${escape(tag)}</span>`).join('')}</div>${o.verifiedAt?`<small>출처 확인일 ${escape(o.verifiedAt)}</small>`:''}</td><td>${escape(o.location)}<small>${escape(o.track)}</small></td><td><div class="score"><span>${match.points}</span><div class="bar" aria-label="키워드 점수 ${match.points}점"><i style="width:${match.points}%"></i></div></div></td><td>${deadline(o)}</td><td>${statusSelect(o.id,t?.status||'')}</td></tr>`;
   }).join('')}</tbody></table></div>`;
 }
 function summaryCard(label,value,detail,cl=''){
@@ -114,8 +116,8 @@ function render(){
   const active=VIEWS.find(v=>v[0]===view)||VIEWS[0];
   $('#crumb').textContent='워크스페이스 / '+active[1];
   $('#nav').innerHTML=VIEWS.map(([v,name,icon])=>`<a href="#${v}" class="nav-link ${view===v?'active':''}" ${view===v?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span>${name}</a>`).join('')+'<a class="nav-link" href="./agents.html"><span class="nav-icon" aria-hidden="true">◎</span>AI 개발팀</a>';
-  const banner=state.mode==='demo'?'<div class="banner"><span class="dot"></span><strong>예시 데이터</strong><span>시연용 가상 공고이며 실제 채용 정보가 아닙니다.</span></div>':`<div class="banner live"><span class="dot"></span><strong>실제 데이터</strong><span>${loadError?escape(loadError):live.length?'출처 및 확인일이 기록된 공고만 표시합니다.':'등록된 실제 공고가 아직 없습니다.'}</span></div>`;
-  const pages={overview,jobs:listing,contests:listing,sources:sourceView,applications,tasks:taskView,projects:projectView,settings};
+  const banner=state.mode==='demo'?'<div class="banner"><span class="dot"></span><strong>예시 데이터</strong><span>시연용 가상 공고이며 실제 채용 정보가 아닙니다.</span></div>':`<div class="banner live"><span class="dot"></span><strong>실제 데이터</strong><span>${loadError?escape(loadError):live.length?'수집된 공고의 마감 시각과 자격은 원문에서 확인하세요.':'등록된 실제 공고가 아직 없습니다.'}</span></div>`;
+  const pages={overview,calendar:()=>deadlineDesk(entries(),tracked(),state.profile,desk,escape,statusSelect),jobs:listing,contests:listing,sources:sourceView,applications,tasks:taskView,projects:projectView,settings};
   content.innerHTML=banner+pages[view]();
   if(['jobs','contests'].includes(view))renderResults();
   if(view==='sources')renderSourceResults();
@@ -129,7 +131,7 @@ function setView(){
 }
 window.addEventListener('hashchange',setView);
 $('#mobile-menu').addEventListener('click',()=>{const open=document.querySelector('.shell').classList.toggle('menu-open');$('#mobile-menu').setAttribute('aria-expanded',String(open));});
-$('#mode').addEventListener('change',e=>{state.mode=e.target.value;filters={query:'',track:'all',includeClosed:false,sort:'match'};persist('데이터 모드를 변경했습니다.');render();});
+$('#mode').addEventListener('change',e=>{desk={kind:desk.kind};state.mode=e.target.value;filters={query:'',track:'all',includeClosed:false,sort:'match'};persist('데이터 모드를 변경했습니다.');render();});
 content.addEventListener('input',e=>{if(e.target.id==='search'){filters.query=e.target.value;renderResults();}});
 content.addEventListener('change',e=>{
   const el=e.target;
@@ -159,6 +161,18 @@ content.addEventListener('submit',e=>{
 });
 content.addEventListener('click',e=>{
   const el=e.target.closest('button');if(!el)return;
+  if(view==='calendar'){
+    const month=content.querySelector('[data-day][aria-pressed=true]')?.dataset.day.slice(0,7);
+    if(el.dataset.kind)desk={kind:el.dataset.kind};
+    else if(el.dataset.day)desk={kind:desk.kind,month:el.dataset.day.slice(0,7),day:el.dataset.day};
+    else if(el.dataset.month==='0')desk={kind:desk.kind,month:dateISO().slice(0,7),day:dateISO()};
+    else if(el.dataset.month)desk={kind:desk.kind,month:moveMonth(month,Number(el.dataset.month))};
+    else if(el.dataset.monthList)desk.all=!desk.all;
+    else return;
+    render();
+    content.querySelector('[data-day][aria-pressed=true]')?.focus({preventScroll:true});
+    return;
+  }
   if(el.dataset.removeTask){state.tasks[state.mode]=tasks().filter(x=>x.id!==el.dataset.removeTask);persist('할 일을 삭제했습니다.');}
   else if(el.dataset.removeProject){state.projects[state.mode]=projects().filter(x=>x.id!==el.dataset.removeProject);persist('프로젝트를 삭제했습니다.');}
   else if(el.id==='restore-profile'){state.profile={keywords:[...DEFAULT_PROFILE.keywords],regions:[...DEFAULT_PROFILE.regions]};persist('기본 추천 조건을 복원했습니다.');}

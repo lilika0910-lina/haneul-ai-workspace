@@ -50,12 +50,16 @@ export function ensureSuccess(result,label){
 export function parseJSON(value,label){
   try{return JSON.parse(value);}catch{throw new Error(label+'이 유효한 JSON을 반환하지 않았습니다.');}
 }
-export async function verifySubscriptions(cwd,run=command,environment=process.env){
+export async function verifyCodex(cwd,run=command,environment=process.env){
   assertSubscriptionEnv(environment);
   const env=agentEnv(environment);
   const codex=await run('codex',['login','status'],{cwd,env});
   const status=codex.stdout+' '+codex.stderr;
   if(codex.code!==0||!/logged in (using|with) chatgpt/i.test(status))throw new Error('Codex를 ChatGPT 계정으로 로그인하세요: codex login');
+}
+export async function verifySubscriptions(cwd,run=command,environment=process.env){
+  await verifyCodex(cwd,run,environment);
+  const env=agentEnv(environment);
   const claude=await run('claude',['auth','status'],{cwd,env});
   const auth=parseJSON(ensureSuccess(claude,'Claude 계정 확인'),'Claude 인증 상태');
   if(auth.authMethod!=='claude.ai')throw new Error('Claude 구독 계정으로 로그인하세요: claude auth login (Console/API 계정은 지원하지 않음).');

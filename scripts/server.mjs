@@ -26,7 +26,7 @@ const server=createServer(async(req,res)=>{
       if(extra){
         const data=JSON.parse(body),local=JSON.parse(extra);
         const seen=new Set(data.items.flatMap(x=>[x.id,x.sourceUrl]));
-        data.items.push(...normalizeOpportunities(local.items).filter(x=>x.deadline>dateISO()&&!seen.has(x.id)&&!seen.has(x.sourceUrl)));
+        data.items.push(...normalizeOpportunities(local.items).filter(x=>x.deadline>=dateISO()&&!seen.has(x.id)&&!seen.has(x.sourceUrl)));
         data.updatedAt=[data.updatedAt,local.updatedAt].filter(Boolean).sort().pop();
         body=JSON.stringify(data);
       }
