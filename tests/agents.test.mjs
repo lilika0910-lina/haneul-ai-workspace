@@ -100,6 +100,7 @@ test('실제 로컬 Git worktree + 모델/원격 대역으로 어댑터 통합 �
       if(name==='git'&&args[0]==='push'){pushed=true;return {code:0,stdout:'',stderr:''};}
       if(name==='gh'&&args[0]==='pr'){assert.ok(pushed);assert.ok(args.includes('--draft'));prCreated=true;return {code:0,stdout:'https://github.com/lilika0910-lina/haneul-ai-workspace/pull/999999',stderr:''};}
       if(name==='codex'&&args[0]==='exec'){
+        assert.ok(!args.includes('--ignore-user-config'));assert.ok(args.includes('--sandbox'));assert.ok(args.includes('sandbox_workspace_write.network_access=false'));
         if(args.includes('--output-schema'))await writeFile(args[args.indexOf('-o')+1],JSON.stringify(PLAN));
         else await writeFile(path.join(opts.cwd,'src','sample.js'),'export const value='+ (reviewRound===0?2:3)+';\n');
         return {code:0,stdout:'mock',stderr:''};
@@ -117,4 +118,10 @@ test('실제 로컬 Git worktree + 모델/원격 대역으로 어댑터 통합 �
     assert.match(await readFile(path.join(root,'src','sample.js'),'utf8'),/1/);
     assert.match(await readFile(path.join(runDir,'test-output.txt'),'utf8'),/fixture/);
   }finally{await rm(root,{recursive:true,force:true});}
+});
+
+test('Codex approval denial with successful exit is reported without raw logs',async()=>{
+  const {checkCodexExecution}=await import('../scripts/agents/adapter.mjs');
+  assert.doesNotThrow(()=>checkCodexExecution({code:0,stderr:'WARNING: configured to ask a human for approval'}));
+  assert.throws(()=>checkCodexExecution({code:0,stderr:'client approval request failed SECRET'}),e=>e.message.includes('승인 요청')&&!e.message.includes('SECRET'));
 });
