@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T06:30:13.598Z",
+  "updatedAt": "2026-12-21T06:39:51.837Z",
   "items": [
     {
       "id": "cloud-alio-307880",
@@ -64,28 +64,6 @@
       ],
       "closeTime": "23:59",
       "submission": "온라인 지원서, 실무 인터뷰에 사전과제 포함",
-      "zeroExperience": true
-    },
-    {
-      "id": "cloud-alio-307983",
-      "kind": "job",
-      "category": "intern",
-      "organization": "영상물등급위원회",
-      "title": "2027년도 체험형 청년인턴 (장애인) 채용",
-      "location": "부산",
-      "track": "공공·행정",
-      "deadline": "2026-12-23",
-      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=307983",
-      "summary": "위원회 행정·사무 인턴.",
-      "eligibility": "청년 연령 및 장애 증빙 요건 충족. 대학 재학·휴학·졸업예정 관련 제한과 최종학기 이수 예외는 원문 확인.",
-      "closingEvidence": "공식 상세 공고에서 마감 2026-12-23 13:00 (한국시간) 확인.",
-      "verifiedAt": "2026-12-21",
-      "tags": [
-        "인턴",
-        "공공·행정"
-      ],
-      "closeTime": "13:00",
-      "submission": "채용 홈페이지 온라인 접수",
       "zeroExperience": true
     },
     {
@@ -158,13 +136,13 @@
       "kind": "job",
       "category": "intern",
       "organization": "우체국금융개발원",
-      "title": "2027년 1차 공개채용: 체험형 청년인턴",
+      "title": "2027년 1차 체험형 청년인턴 (일반전형)",
       "location": "서울·대구·부산·광주",
       "track": "공공·행정",
       "deadline": "2026-12-24",
       "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308007",
-      "summary": "지역별 행정 보조와 서울 연구·IT·정보보호 보조 직무. 별도 장애인 제한경쟁 직무 포함.",
-      "eligibility": "일반과 장애인 제한경쟁의 자격이 다르며 지정 임용일부터 근무 가능해야 함. 제한경쟁은 청년 연령과 장애인 요건 적용.",
+      "summary": "서울·대구·부산·광주 행정 보조와 서울 연구·IT·정보보호 보조 직무.",
+      "eligibility": "임용일 기준 만 18~34세이고 2027년 1월 13일부터 근무 가능해야 함.",
       "closingEvidence": "공식 상세 공고에서 마감 2026-12-24 확인.",
       "verifiedAt": "2026-12-21",
       "tags": [
@@ -199,25 +177,6 @@
       "preferred": "직무에 따라 영어·일본어 회화 우대",
       "submission": "롯데그룹 채용 홈페이지 지원",
       "zeroExperience": true
-    },
-    {
-      "id": "cloud-alio-308157",
-      "kind": "job",
-      "category": "intern",
-      "organization": "한국폴리텍대학",
-      "title": "동부산캠퍼스 2027년 체험형 청년인턴 (장애)",
-      "location": "부산",
-      "track": "공공·행정",
-      "deadline": "2026-12-27",
-      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308157",
-      "summary": "동부산캠퍼스 체험형 청년인턴.",
-      "eligibility": "장애전형. 공고 기준 청년 연령 및 장애 요건 충족. 기존 한국폴리텍 청년인턴 경험자는 제외.",
-      "closingEvidence": "공식 상세 공고에서 마감 2026-12-27 확인.",
-      "verifiedAt": "2026-12-21",
-      "tags": [
-        "인턴",
-        "공공·행정"
-      ]
     },
     {
       "id": "cloud-gai-1lgIBHJj",
@@ -418,48 +377,6 @@
       "submission": "온라인 입사지원서 및 자기소개서. 증빙 제출 방법은 공고문 확인.",
       "closingEvidence": "잡알리오 공식 상세 페이지 채용기간: 2026-12-17~2026-12-30.",
       "zeroExperience": true
-    },
-    {
-      "id": "cloud-alio-308132",
-      "kind": "job",
-      "category": "intern",
-      "organization": "해양환경공단",
-      "title": "2027년 상반기 체험형 청년인턴 (장애인 제한경쟁)",
-      "location": "서울·부산",
-      "track": "공공·행정",
-      "deadline": "2026-12-30",
-      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308132",
-      "summary": "공단 체험형 청년인턴 공개 모집.",
-      "eligibility": "공고상 청년 연령 충족, 접수 마감일 기준 장애인 증빙 필요. 세부 결격 및 연령 예외는 원문 확인.",
-      "closingEvidence": "공식 상세 공고에서 마감 2026-12-30 확인.",
-      "verifiedAt": "2026-12-21",
-      "tags": [
-        "인턴",
-        "공공·행정"
-      ],
-      "preferred": "취업지원대상자·저소득층 등",
-      "zeroExperience": true
-    },
-    {
-      "id": "cloud-gojobs-402244",
-      "kind": "job",
-      "category": "intern",
-      "organization": "충청남도의회",
-      "title": "2027년도 충청남도의회 청년인턴 모집",
-      "location": "충남 예산",
-      "track": "공공·행정",
-      "deadline": "2026-12-31",
-      "sourceUrl": "https://www.gojobs.go.kr/apmView.do?empmnsn=402244&searchJobsecode=020",
-      "summary": "도의회 사무 보조 기간제 청년인턴.",
-      "eligibility": "충남도민 또는 충남 소재 학교 재학·휴학·졸업 요건. 기타 응시 조건은 첨부 공고 확인.",
-      "closingEvidence": "공식 상세 공고에서 마감 2026-12-31 18:00 (한국시간) 확인.",
-      "verifiedAt": "2026-12-21",
-      "tags": [
-        "인턴",
-        "공공·행정"
-      ],
-      "closeTime": "18:00",
-      "submission": "나라일터의 제출 서류 서식과 이메일 접수 방식 확인"
     },
     {
       "id": "cloud-koreatech-37718",
