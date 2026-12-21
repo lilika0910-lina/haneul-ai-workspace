@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "public",
+  "functions": {"api/workspace.mjs":{"includeFiles":"index.html"}},
+  "rewrites": [
+    {"source":"/","destination":"/api/workspace?resource=home"},
+    {"source":"/index.html","destination":"/api/workspace?resource=home"},
+    {"source":"/data/opportunities.json","destination":"/api/workspace?resource=feed"}
+  ],
+  "git": {"deploymentEnabled":{"cloud-opportunities":false}}
+}

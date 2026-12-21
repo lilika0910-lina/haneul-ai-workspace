@@ -5,10 +5,24 @@ import {SOURCE_KINDS,SOURCE_GROUPS,SOURCE_ACCESS,validateSources,filterSources} 
 import {MATCH_TYPES,matchType,matchesPreferences} from './fit.js';
 import {demoItems} from './demo.js';
 import {readState,saveState} from './storage.js';
+import {cloudTracking,downloadTracking,readTrackingBackup} from './hosted-tracking.js';
 
 const $=s=>document.querySelector(s);
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const state=readState();
+const hosted=Boolean(document.querySelector('meta[name="workspace-hosted"]'));
+let trackingBusy=false, trackingReady=false;
+async function syncTracking(){
+  if(!hosted||trackingBusy)return;
+  trackingBusy=true;
+  try{
+    state.tracking.live=await cloudTracking();
+    trackingReady=true;
+    if(!document.activeElement?.matches('input,select,textarea')&&!content.querySelector('details[open]'))render();
+  }catch{trackingReady=false;}
+  finally{trackingBusy=false;}
+}
+
 const content=$('#content'), notice=$('#notice');
 let live=[], updated=null, cloudUpdated=null, loadError='';
 let sources=[], sourceError='', sourcesLoading=true;
@@ -141,13 +155,13 @@ function settings(){
     <label class="check"><input type="checkbox" name="experience" value="zero" ${p.experience==='zero'?'checked':''}> 필수 근무경력 없음이 확인된 채용만 표시</label>
     <label>최소 적합도<input type="number" name="minFit" min="0" max="100" value="${p.minFit}"><small>0은 제한 없음. 근거가 없는 항목에는 가점을 주지 않아요.</small></label>
     <div class="form-actions"><button class="primary" type="submit">설정 저장</button><button class="ghost" type="button" id="restore-profile">기본값 복원</button></div></form></section>
-  <section class="panel settings-panel"><div class="panel-head"><h2>데이터 및 저장 방식</h2></div><p>실제 공고 <strong>${live.length}건</strong> · 데이터 갱신 ${updated?escape(updated.slice(0,10)):'아직 없음'}</p><p>클라우드 수집 데이터: ${cloudUpdated?escape(new Date(cloudUpdated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))+' (한국시간)':'아직 읽어온 데이터 없음'}</p><p>실제 공고와 예시 데이터는 분리되어 있습니다. 지원 상태, 할 일, 프로젝트, 설정은 현재 브라우저에 저장됩니다. 다른 기기와 동기화되지 않습니다.</p><p>프로젝트 폴더에서 npm.cmd run collect 실행 후 새로고침하세요.</p></section>`;
+  <section class="panel settings-panel"><div class="panel-head"><h2>데이터 및 저장 방식</h2></div><p>실제 공고 <strong>${live.length}건</strong> · 데이터 갱신 ${updated?escape(updated.slice(0,10)):'아직 없음'}</p><p>클라우드 수집 데이터: ${cloudUpdated?escape(new Date(cloudUpdated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))+' (한국시간)':'아직 읽어온 데이터 없음'}</p><p>${hosted?'실제 지원 상태는 비공개 웹을 열 때 기기 간 동기화됩니다. 추천 설정, 예시 기록, 할 일과 프로젝트는 기기별로 저장됩니다.':'이 주소의 기록은 현재 브라우저에 저장됩니다. 비공개 웹으로 옮기려면 여기에서 지원 상태를 내려받으세요.'}</p><div class="form-actions"><button class="ghost" type="button" id="export-tracking">실제 지원 상태 내려받기</button>${hosted?`<label>기존 지원 상태 가져오기<input type="file" id="import-tracking" accept=".json,application/json"><small>이미 웹에 등록된 상태는 덮어쓰지 않습니다.</small></label>`:''}</div></section>`;
 }
 function render(){
   $('#mode').value=state.mode;
   const active=VIEWS.find(v=>v[0]===view)||VIEWS[0];
   $('#crumb').textContent='워크스페이스 / '+active[1];
-  $('#nav').innerHTML=VIEWS.map(([v,name,icon])=>`<a href="#${v}" class="nav-link ${view===v?'active':''}" ${view===v?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span>${name}</a>`).join('')+'<a class="nav-link" href="./agents.html"><span class="nav-icon" aria-hidden="true">◎</span>AI 개발팀</a>';
+  $('#nav').innerHTML=VIEWS.map(([v,name,icon])=>`<a href="#${v}" class="nav-link ${view===v?'active':''}" ${view===v?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span>${name}</a>`).join('')+(hosted?'':'<a class="nav-link" href="./agents.html"><span class="nav-icon" aria-hidden="true">◎</span>AI 개발팀</a>');
   const banner=state.mode==='demo'?'<div class="banner"><span class="dot"></span><strong>예시 데이터</strong><span>시연용 가상 공고이며 실제 채용 정보가 아닙니다.</span></div>':`<div class="banner live"><span class="dot"></span><strong>실제 데이터</strong><span>${loadError?escape(loadError):live.length?'수집된 공고의 마감 시각과 자격은 원문에서 확인하세요.':'등록된 실제 공고가 아직 없습니다.'}</span></div>`;
   const pages={overview,calendar:()=>deadlineDesk(entries().filter(o=>matchesPreferences(o,state.profile)),tracked(),state.profile,desk,escape,statusSelect),jobs:listing,contests:listing,sources:sourceView,applications,tasks:taskView,projects:projectView,settings};
   content.innerHTML=banner+pages[view]();
@@ -165,7 +179,7 @@ window.addEventListener('hashchange',setView);
 $('#mobile-menu').addEventListener('click',()=>{const open=document.querySelector('.shell').classList.toggle('menu-open');$('#mobile-menu').setAttribute('aria-expanded',String(open));});
 $('#mode').addEventListener('change',e=>{desk={kind:desk.kind};state.mode=e.target.value;filters={query:'',track:'all',includeClosed:false,sort:'match',all:false};persist('데이터 모드를 변경했습니다.');render();});
 content.addEventListener('input',e=>{if(e.target.id==='search'){filters.query=e.target.value;renderResults();}});
-content.addEventListener('change',e=>{
+content.addEventListener('change',async e=>{
   const el=e.target;
   if(el.id==='source-kind'||el.id==='source-group'){if(el.id==='source-kind')sourceKind=el.value;else sourceGroup=el.value;renderSourceResults();return;}
   if(el.id==='fit-scope'){filters.all=el.value==='all';filters.track='all';renderResults();return;}
@@ -173,14 +187,34 @@ content.addEventListener('change',e=>{
     if(el.id==='closed')filters.includeClosed=el.checked;else filters[el.id]=el.value;
     renderResults();return;
   }
+  if(el.id==='import-tracking'&&hosted){
+    if(trackingBusy){el.value='';notify('동기화가 끝난 뒤 다시 선택해 주세요.');return;}
+    trackingBusy=true;el.disabled=true;
+    try{
+      const rows=await readTrackingBackup(el.files?.[0]);
+      state.tracking.live=await cloudTracking({op:'merge',rows});
+      trackingReady=true;notify('지원 상태 백업을 가져왔습니다. 기존 웹 상태는 유지했습니다.');render();
+    }catch{notify('백업 파일이나 클라우드 연결을 확인해 주세요. 기존 상태는 유지했습니다.');}
+    finally{el.value='';el.disabled=false;trackingBusy=false;}
+    return;
+  }
   if(el.dataset.status){
     const id=el.dataset.status;
-    if(!el.value)delete tracked()[id];
-    else if(STATUSES.includes(el.value)){
+    let row=null;
+    if(el.value){
       const o=entries().find(item=>item.id===id)||own(tracked(),id);
-      if(!o)return;
-      tracked()[id]={status:el.value,title:o.title,organization:o.organization,deadline:o.deadline};
+      if(!o||!STATUSES.includes(el.value))return;
+      row={status:el.value,title:o.title,organization:o.organization,deadline:o.deadline};
     }
+    if(hosted&&state.mode==='live'){
+      if(trackingBusy){el.value=own(tracked(),id)?.status||'';notify('동기화가 끝난 뒤 다시 선택해 주세요.');return;}
+      trackingBusy=true;el.disabled=true;
+      try{state.tracking.live=await cloudTracking({op:'update',id,row});trackingReady=true;notify('지원 상태를 클라우드에 저장했습니다.');render();}
+      catch{el.value=own(tracked(),id)?.status||'';notify('클라우드에 저장하지 못했습니다. 다시 시도해 주세요.');}
+      finally{trackingBusy=false;el.disabled=false;}
+      return;
+    }
+    if(!row)delete tracked()[id];else tracked()[id]=row;
     persist('지원 상태를 저장했습니다.');render();return;
   }
   if(el.dataset.taskCheck){const item=tasks().find(t=>t.id===el.dataset.taskCheck);if(item){item.done=el.checked;persist('할 일 상태를 저장했습니다.');render();}}
@@ -194,6 +228,7 @@ content.addEventListener('submit',e=>{
 });
 content.addEventListener('click',e=>{
   const el=e.target.closest('button');if(!el)return;
+  if(el.id==='export-tracking'){if(hosted&&!trackingReady){notify('클라우드 상태를 아직 읽지 못했습니다. 연결을 확인해 주세요.');return;}downloadTracking(state.tracking.live);return;}
   if(el.hasAttribute('data-fit-track')){filters.track=el.dataset.fitTrack;renderResults();[...content.querySelectorAll('[data-fit-track]')].find(b=>b.dataset.fitTrack===filters.track)?.focus();return;}
   if(view==='calendar'){
     const month=content.querySelector('[data-day][aria-pressed=true]')?.dataset.day.slice(0,7);
@@ -213,7 +248,9 @@ content.addEventListener('click',e=>{
   else return;
   render();
 });
+if(hosted){try{if(localStorage.getItem('haneul-workspace:v1')===null)state.mode='live';}catch{state.mode='live';}}
 setView();
+if(hosted){void syncTracking();window.addEventListener('focus',syncTracking);}
 const sourcesRequest=fetch('./data/sources.json',{cache:'no-store'}).then(async resp=>{
   if(!resp.ok)throw Error('출처 데이터 응답 오류');
   sources=validateSources(await resp.json());

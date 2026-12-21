@@ -15,6 +15,10 @@
     "check": "npm test && node scripts/refresh.mjs --check",
     "agents:doctor": "node scripts/agents.mjs doctor",
     "agents:demo": "node scripts/agents.mjs demo",
-    "agents:run": "node scripts/agents.mjs run"
+    "agents:run": "node scripts/agents.mjs run",
+    "build:vercel": "node scripts/build-vercel.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "3.0.0"
   }
 }
