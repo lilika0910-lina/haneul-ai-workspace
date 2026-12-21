@@ -29,7 +29,8 @@ export function admitted(x,sources,today){
   return normalizeOpportunities([{...x,id,kind:x.category==='contest'?'contest':'job',tags:[labels[x.category],x.track],verifiedAt:today}])[0];
 }
 export async function collect(base=root,run=command){
-  const sources=validateSources(JSON.parse(await readFile(join(base,'data/sources.json'),'utf8')));
+  const sources=validateSources(JSON.parse(await readFile(join(base,'data/sources.json'),'utf8')))
+    .map(source=>({...source,kinds:source.kinds.filter(kind=>Object.hasOwn(labels,kind))})).filter(source=>source.kinds.length);
   const dir=join(base,'.agent-local','collection');
   await mkdir(dir,{recursive:true});
   const cwd=await mkdtemp(join(tmpdir(),'haneul-search-'));

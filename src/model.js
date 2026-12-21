@@ -5,7 +5,7 @@ export const DEFAULT_PROFILE = Object.freeze({
   regions: ['서울', '전북', '인천', '전국']
 });
 export const VIEWS = Object.freeze([
-  ['overview', '대시보드', '▦'], ['calendar','마감 달력','▧'], ['jobs', '채용 공고', '▣'], ['contests', '공모전', '◇'], ['sources', '수집 출처', '↗'],
+  ['overview', '대시보드', '▦'], ['calendar','마감 달력','▧'], ['jobs', '채용 공고', '▣'], ['contests', '공모전', '◇'], ['programs', '창업·정책', '☆'], ['sources', '수집 출처', '↗'],
   ['applications', '지원 현황', '✓'], ['tasks', '일정 · 할 일', '◷'],
   ['projects', '프로젝트', '▤'], ['settings', '설정', '⚙']
 ]);
@@ -61,13 +61,13 @@ export function validateOpportunity(o) {
   if (!o || typeof o!=='object') throw Error('공고는 객체여야 합니다.');
   for(const key of ['id','organization','title','location','track']) if(typeof o[key]!=='string'||!o[key].trim()) throw Error('필수 필드: '+key);
   if(!validId(o.id)) throw Error('잘못된 ID: '+o.id);
-  if(!['job','contest'].includes(o.kind)) throw Error('지원하지 않는 종류: '+o.kind);
+  if(!['job','contest','program'].includes(o.kind)) throw Error('지원하지 않는 종류: '+o.kind);
   if(o.deadline!==null&&!validDate(o.deadline)) throw Error('마감일 형식 오류: '+o.id);
   if(!Array.isArray(o.tags)||!o.tags.every(t=>typeof t==='string'&&t.trim())) throw Error('태그 형식 오류: '+o.id);
   if(!safeURL(o.sourceUrl)) throw Error('출처는 HTTPS URL이어야 합니다: '+o.id);
   if(!validDate(o.verifiedAt)) throw Error('확인일 오류: '+o.id);
   const extra={}; for(const k of ['reason','tip','portfolio','summary','eligibility','submission','closingEvidence','closeTime','education','preferred','benefits'])if(typeof o[k]==='string'&&o[k].trim())extra[k]=o[k].slice(0,600);
-  if(['intern','entry','contest'].includes(o.category))extra.category=o.category;
+  if(['intern','entry','contest','startup','policy'].includes(o.category))extra.category=o.category;
   if(typeof o.zeroExperience==='boolean')extra.zeroExperience=o.zeroExperience;
   return {...extra,id:o.id,kind:o.kind,organization:o.organization,title:o.title,location:o.location,track:o.track,deadline:o.deadline,tags:o.tags,sourceUrl:safeURL(o.sourceUrl),verifiedAt:o.verifiedAt};
 }

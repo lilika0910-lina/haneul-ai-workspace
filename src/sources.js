@@ -1,7 +1,7 @@
 import {safeURL,validDate,validId} from './model.js';
 
-export const SOURCE_KINDS=Object.freeze({intern:'인턴',entry:'신입 (경력 미요구)',contest:'공모전'});
-export const SOURCE_GROUPS=Object.freeze({public:'공공 채용 포털',private:'민간 채용 플랫폼',employer:'기관·기업 공식 채용',contest:'공모전·경진대회'});
+export const SOURCE_KINDS=Object.freeze({intern:'인턴',entry:'신입 (경력 미요구)',contest:'공모전',startup:'창업 지원',policy:'청년 정책'});
+export const SOURCE_GROUPS=Object.freeze({public:'공공 채용 포털',private:'민간 채용 플랫폼',employer:'기관·기업 공식 채용',contest:'공모전·경진대회',program:'창업·정책'});
 export const SOURCE_ACCESS=Object.freeze({official:'공식 페이지', 'official-data':'공식 데이터 제공 경로 조사 후보',discovery:'공고 탐색 → 주최·채용기관 원문 확인',host:'대회 주최·운영 페이지'});
 
 export function validateSources(payload){

@@ -13,9 +13,9 @@ export function moveMonth(month,offset){
   return d.toISOString().slice(0,7);
 }
 export function category(x){
-  return x.kind==='contest'?'contest':x.tags.includes('신입')?'entry':x.tags.includes('인턴')||x.title.includes('인턴')?'intern':x.title.includes('신입')?'entry':null;
+  return x.kind==='program'?'program':x.kind==='contest'?'contest':x.tags.includes('신입')?'entry':x.tags.includes('인턴')||x.title.includes('인턴')?'intern':x.title.includes('신입')?'entry':null;
 }
-const names={intern:'인턴',contest:'공모전',entry:'신입'};
+const names={intern:'인턴',contest:'공모전',entry:'신입',program:'창업·정책'};
 export function deadlineDesk(items,tracking,profile,state,escape,statusSelect){
   const today=dateISO();
   const list=items.filter(x=>category(x)===state.kind&&x.deadline>=today).sort((a,b)=>a.deadline.localeCompare(b.deadline));

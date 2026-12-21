@@ -225,7 +225,7 @@
     {
       "id": "thinkgood",
       "name": "씽굿 · 공모전",
-      "url": "https://thinkcontest.com/thinkgood/user/contest/index.do",
+      "url": "https://www.thinkcontest.com/thinkgood/user/contest/index.do",
       "kinds": [
         "contest"
       ],
@@ -234,13 +234,13 @@
       "access": "discovery",
       "notes": "아이디어·광고·마케팅·디자인·데이터 관련 공모전.",
       "verification": "page",
-      "checkedAt": "2026-12-20",
+      "checkedAt": "2026-12-21",
       "collectionEnabled": false
     },
     {
       "id": "wevity",
       "name": "위비티 · 공모전",
-      "url": "https://www.wevity.com//",
+      "url": "https://www.wevity.com/index_university.php?c=find",
       "kinds": [
         "contest"
       ],
@@ -248,8 +248,8 @@
       "priority": 2,
       "access": "discovery",
       "notes": "기획·광고·IT·창업 공모전. 검색 결과로 출처 확인, 직접 접속은 재검증 필요.",
-      "verification": "reference",
-      "checkedAt": "2026-12-20",
+      "verification": "page",
+      "checkedAt": "2026-12-21",
       "collectionEnabled": false
     },
     {
@@ -280,6 +280,84 @@
       "notes": "농업·농촌 공공데이터/AI 아이디어 및 제품·서비스 경진대회. 연도별 모집 일정 확인.",
       "verification": "page",
       "checkedAt": "2026-12-20",
+      "collectionEnabled": false
+    },
+    {
+      "id": "all-con",
+      "name": "올콘 · 공모전",
+      "url": "https://www.all-con.co.kr/",
+      "kinds": [
+        "contest"
+      ],
+      "group": "contest",
+      "priority": 1,
+      "access": "discovery",
+      "notes": "공모전 목록에서 접수 중 공고를 확인하고 주최기관 상세로 이동.",
+      "verification": "page",
+      "checkedAt": "2026-12-21",
+      "collectionEnabled": false
+    },
+    {
+      "id": "k-startup",
+      "name": "K-Startup · 사업공고 모집중",
+      "url": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do",
+      "kinds": [
+        "startup"
+      ],
+      "group": "program",
+      "priority": 1,
+      "access": "official",
+      "notes": "사업화·창업보육·입주·멘토링의 지원 대상, 업력, 소재지 및 접수 마감 확인.",
+      "verification": "page",
+      "checkedAt": "2026-12-21",
+      "collectionEnabled": false
+    },
+    {
+      "id": "bizinfo",
+      "name": "기업마당 · 지원사업 공고",
+      "url": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200View.do",
+      "kinds": [
+        "startup",
+        "policy"
+      ],
+      "group": "program",
+      "priority": 1,
+      "access": "official",
+      "notes": "창업·사업화 지원과 지역 공고를 보고 수행기관 원문 또는 공식 상세에서 검증.",
+      "verification": "page",
+      "checkedAt": "2026-12-21",
+      "collectionEnabled": false
+    },
+    {
+      "id": "ontong",
+      "name": "온통청년 · 청년정책 통합검색",
+      "url": "https://www.youthcenter.go.kr/youthPolicy/ythPlcyTotalSearch",
+      "kinds": [
+        "policy",
+        "startup"
+      ],
+      "group": "program",
+      "priority": 1,
+      "access": "official",
+      "notes": "취업·창업 분야에서 직접 신청 가능하고 기간이 정해진 사업만 추려 담당기관 원문 확인.",
+      "verification": "page",
+      "checkedAt": "2026-12-21",
+      "collectionEnabled": false
+    },
+    {
+      "id": "data-go-kr",
+      "name": "공공데이터포털 · 공지·경진대회",
+      "url": "https://www.data.go.kr/",
+      "kinds": [
+        "contest",
+        "startup"
+      ],
+      "group": "contest",
+      "priority": 2,
+      "access": "official",
+      "notes": "공지사항에서 활용 경진대회와 데이터 기반 창업 모집을 찾고 주최기관 원문으로 확인.",
+      "verification": "page",
+      "checkedAt": "2026-12-21",
       "collectionEnabled": false
     }
   ]

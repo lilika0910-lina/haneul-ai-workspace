@@ -1,4 +1,4 @@
-export const MATCH_TYPES = Object.freeze({intern:'인턴',entry:'신입',contest:'공모전',other:'기타 채용'});
+export const MATCH_TYPES = Object.freeze({intern:'인턴',entry:'신입',contest:'공모전',startup:'창업 지원',policy:'청년 정책',other:'기타 채용'});
 export const EXTRA_PROFILE = Object.freeze({
   skills:[], portfolioTopics:[], types:[], experience:'all', regionOnly:false, minFit:0
 });
@@ -8,6 +8,7 @@ const hits = (list,text) => values(list).filter(x=>key(text).includes(key(x)));
 const join = (...parts) => parts.filter(Boolean).join(' · ');
 export function matchType(item){
   if(item.kind==='contest')return 'contest';
+  if(item.kind==='program')return item.category==='startup'?'startup':'policy';
   if(['intern','entry'].includes(item.category))return item.category;
   if(item.tags?.includes('신입'))return 'entry';
   if(item.tags?.includes('인턴')||item.title?.includes('인턴'))return 'intern';

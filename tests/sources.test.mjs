@@ -6,10 +6,10 @@ import {validateSources,filterSources} from '../src/sources.js';
 const registry=JSON.parse(await readFile(new URL('../data/sources.json',import.meta.url),'utf8'));
 const valid=validateSources(registry);
 
-test('source registry has all three scopes and stays manual until explicitly approved',()=>{
+test('source registry has all five scopes and stays manual until explicitly approved',()=>{
   assert.ok(valid.length>=12);
   assert.ok(valid.every(s=>s.collectionEnabled===false&&s.url.startsWith('https://')));
-  for(const kind of ['intern','entry','contest']){
+  for(const kind of ['intern','entry','contest','startup','policy']){
     const matched=filterSources(valid,kind);
     assert.ok(matched.length>0);
     assert.ok(matched.every(s=>s.kinds.includes(kind)));

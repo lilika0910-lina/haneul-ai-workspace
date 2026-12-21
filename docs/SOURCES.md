@@ -32,12 +32,12 @@
 ## 출처 등록 계약
 
 - id: 안정적인 고유 식별자; name: 화면 이름; url: HTTPS 탐색 시작 URL
-- kinds: intern / entry / contest 중 해당 유형; group: public / private / employer / contest
+- kinds: intern / entry / contest / startup / policy 중 해당 유형; group: public / private / employer / contest / program
 - priority: 1 우선 탐색, 2 추가 탐색 (사용자 요청으로 조정 가능)
 - access: official(공식 페이지), official-data(공식 데이터 제공/API 또는 파일 접근 방식 조사 후보), discovery(플랫폼에서 후보 발견 후 원문 검증), host(공식 대회 운영 페이지)
 - verification: page(웹에서 해당 페이지 내용 확인), reference(공식 공고의 채용 사이트 링크나 검색 결과에서 확인; 실제 브라우저 접근/목록 본문 재확인 필요)
 - checkedAt: 출처 조사일이며 각 공고 확인일이 아님; notes: 탐색 범위·주의사항
-- collectionEnabled: 현재 전부 false. 검증기는 true를 거부합니다. 자동 수집을 실제로 개발할 때 사용자 승인과 이용 조건·robots·요청 제한·API 비용 확인 후 별도 변경.
+- collectionEnabled: 로컬 일괄 접근을 켜는 표시는 아니며 현재 false로 유지합니다. 한국시간 09:00 클라우드 수집은 cloud-opportunities 브랜치의 collection-rules.json으로 별도 관리합니다.
 
 ## 다음 단계
 

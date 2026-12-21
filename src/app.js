@@ -32,7 +32,7 @@ let sources=[], sourceError='', sourcesLoading=true;
 let sourceKind='all',sourceGroup='all';
 const demo=demoItems();
 let view='overview';
-let filters={query:'',track:'all',includeClosed:false,sort:'match',all:false};
+let filters={query:'',track:'all',includeClosed:false,sort:view==='programs'?'deadline':'match',all:view==='programs'};
 const entries=()=>state.mode==='demo'?demo:live;
 const tracked=()=>state.tracking[state.mode];
 const tasks=()=>state.tasks[state.mode];
@@ -95,25 +95,26 @@ function overview(){
     <div class="panel-foot">${link('tasks','일정 · 할 일 관리')}</div></section></div>
     <section class="panel progress-panel"><div class="panel-head"><div><h2>지원 진행 현황</h2><p>등록된 공고 상태</p></div>${link('applications','지원 현황')}</div><div class="stages">${STATUSES.map(s=>`<div><span>${s}</span><strong>${open.filter(x=>x.status===s).length}</strong></div>`).join('')}</div></section>`;
 }
+const viewType=()=>view==='jobs'?'job':view==='programs'?'program':'contest';
 function listing(){
-  return `${title(view==='jobs'?'채용 공고':'공모전','전체 수집 공고를 보거나, 설정한 내 조건만 적용해 볼 수 있어요.')}
+  return `${title(view==='jobs'?'채용 공고':view==='programs'?'창업·정책':'공모전',view==='programs'?'창업지원과 청년정책의 지원 대상, 신청 조건, 마감일을 확인하세요.':'전체 수집 공고를 보거나, 설정한 내 조건만 적용해 볼 수 있어요.')}
   <section class="panel fit-panel"><div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="기업명, 공고명, 키워드 검색" aria-label="공고 검색" value="${escape(filters.query)}"></label><label>보기 <select id="fit-scope"><option value="mine">내 조건 적용</option><option value="all" ${filters.all?'selected':''}>전체 공고</option></select></label><label>정렬 <select id="sort"><option value="match" ${filters.sort==='match'?'selected':''}>적합도순</option><option value="deadline" ${filters.sort==='deadline'?'selected':''}>마감 임박순</option></select></label><label class="check"><input id="closed" type="checkbox" ${filters.includeClosed?'checked':''}> 마감 포함</label>${link('settings','내 조건 설정')}</div><div id="results"></div></section>`;
 }
 function renderResults(){
   const node=$('#results');if(!node)return;
   const open=new Set([...node.querySelectorAll('details[open]')].map(d=>d.dataset.fit));
-  const items=filterItems(entries(),{...filters,track:'all',kind:view==='jobs'?'job':'contest',usePreferences:!filters.all},state.profile);
+  const items=filterItems(entries(),{...filters,track:'all',kind:viewType(),usePreferences:!filters.all},state.profile);
   const tracks=new Map();
   for(const item of items)tracks.set(item.track,(tracks.get(item.track)||0)+1);
   if(filters.track!=='all'&&!tracks.has(filters.track))filters.track='all';
   const visible=items.filter(o=>filters.track==='all'||filters.track===o.track);
   const chips=[['all','전체',items.length],...[...tracks].map(([k,v])=>[k,k,v])];
-  node.innerHTML=`<div class="fit-tabs" role="group" aria-label="분야 필터">${chips.map(([k,label,n])=>`<button data-fit-track="${escape(k)}" aria-pressed="${filters.track===k}">${escape(label)} <span>${n}</span></button>`).join('')}</div><p class="result-count">표시 <strong>${visible.length}</strong> / 수집 ${entries().filter(o=>o.kind===(view==='jobs'?'job':'contest')).length}건</p>${opportunityCards(visible)}`;
+  node.innerHTML=`<div class="fit-tabs" role="group" aria-label="분야 필터">${chips.map(([k,label,n])=>`<button data-fit-track="${escape(k)}" aria-pressed="${filters.track===k}">${escape(label)} <span>${n}</span></button>`).join('')}</div><p class="result-count">표시 <strong>${visible.length}</strong> / 수집 ${entries().filter(o=>o.kind===(viewType())).length}건</p>${opportunityCards(visible)}`;
   for(const d of node.querySelectorAll('details[data-fit]'))if(open.has(d.dataset.fit))d.open=true;
 }
 function sourceView(){
-  return `${title('수집 출처','인턴 · 신입 지원 가능 채용 · 공모전 탐색에 사용할 사이트 목록입니다.')}
-  <section class="panel settings-panel"><div class="panel-head"><h2>공고 선정 기준</h2></div><p>인턴, 신입 지원 가능 채용, 접수 중인 대회·해커톤·아이디어 공모를 검색합니다. 개인 조건은 수집에 적용하지 않으며, 설정에서 화면 표시만 조정할 수 있습니다. 경력직 전용 채용, 일반 교육·서포터즈는 수집 범위 밖입니다.</p><p>출처 목록은 예시/실제 모드에 공통 적용됩니다. npm.cmd run collect 실행 시 웹 검색 후보로 사용합니다. 탐색 결과는 공식 상세 공고의 모집 자격과 마감일을 확인한 뒤 등록합니다.</p></section>
+  return `${title('수집 출처','인턴·신입 채용, 공모전, 창업·정책의 공식 확인 경로입니다.')}
+  <section class="panel settings-panel"><div class="panel-head"><h2>공고 선정 기준</h2></div><p>매일 한국시간 오전 9시에 인턴·신입, 공모전·해커톤, 창업지원 및 청년정책 신청 공고를 탐색합니다. 채용은 일반전형과 전남·전북이 포함된 지역인재 제한전형을 수집합니다. 직무 선호는 설정에서 화면에 적용합니다.</p><p>포털 목록은 탐색에 사용합니다. 게시 전 기업·기관·주최자의 상세 원문에서 신청 기간과 필수 자격을 확인합니다. 공모전과 보조금·입주·사업화 지원은 구분합니다.</p></section>
   <section class="panel"><div class="filters"><label>공고 유형 <select id="source-kind"><option value="all">전체</option>${Object.entries(SOURCE_KINDS).map(([k,v])=>`<option value="${k}" ${k===sourceKind?'selected':''}>${v}</option>`).join('')}</select></label><label>출처 구분 <select id="source-group"><option value="all">전체</option>${Object.entries(SOURCE_GROUPS).map(([k,v])=>`<option value="${k}" ${k===sourceGroup?'selected':''}>${v}</option>`).join('')}</select></label></div><div id="source-results"></div></section>`;
 }
 function renderSourceResults(){
@@ -168,21 +169,21 @@ function render(){
   $('#crumb').textContent='워크스페이스 / '+active[1];
   $('#nav').innerHTML=VIEWS.map(([v,name,icon])=>`<a href="#${v}" class="nav-link ${view===v?'active':''}" ${view===v?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span>${name}</a>`).join('')+(hosted?'':'<a class="nav-link" href="./agents.html"><span class="nav-icon" aria-hidden="true">◎</span>AI 개발팀</a>');
   const banner=state.mode==='demo'?'<div class="banner"><span class="dot"></span><strong>예시 데이터</strong><span>시연용 가상 공고이며 실제 채용 정보가 아닙니다.</span></div>':`<div class="banner live"><span class="dot"></span><strong>실제 데이터</strong><span>${loadError?escape(loadError):live.length?'수집된 공고의 마감 시각과 자격은 원문에서 확인하세요.':'등록된 실제 공고가 아직 없습니다.'}</span></div>`;
-  const pages={overview,calendar:()=>deadlineDesk(entries().filter(o=>matchesPreferences(o,state.profile)),tracked(),state.profile,desk,escape,statusSelect),jobs:listing,contests:listing,sources:sourceView,applications,tasks:taskView,projects:projectView,settings};
+  const pages={overview,calendar:()=>deadlineDesk(entries().filter(o=>matchesPreferences(o,state.profile)),tracked(),state.profile,desk,escape,statusSelect),jobs:listing,contests:listing,programs:listing,sources:sourceView,applications,tasks:taskView,projects:projectView,settings};
   content.innerHTML=banner+pages[view]();
-  if(['jobs','contests'].includes(view))renderResults();
+  if(['jobs','contests','programs'].includes(view))renderResults();
   if(view==='sources')renderSourceResults();
 }
 function setView(){
   const target=location.hash.slice(1);
   view=VIEWS.some(v=>v[0]===target)?target:'overview';
-  filters={query:'',track:'all',includeClosed:false,sort:'match',all:false};
+  filters={query:'',track:'all',includeClosed:false,sort:view==='programs'?'deadline':'match',all:view==='programs'};
   document.querySelector('.shell').classList.remove('menu-open');$('#mobile-menu').setAttribute('aria-expanded','false');
   render();
 }
 window.addEventListener('hashchange',setView);
 $('#mobile-menu').addEventListener('click',()=>{const open=document.querySelector('.shell').classList.toggle('menu-open');$('#mobile-menu').setAttribute('aria-expanded',String(open));});
-$('#mode').addEventListener('change',e=>{desk={kind:desk.kind};state.mode=e.target.value;filters={query:'',track:'all',includeClosed:false,sort:'match',all:false};persist('데이터 모드를 변경했습니다.');render();});
+$('#mode').addEventListener('change',e=>{desk={kind:desk.kind};state.mode=e.target.value;filters={query:'',track:'all',includeClosed:false,sort:view==='programs'?'deadline':'match',all:view==='programs'};persist('데이터 모드를 변경했습니다.');render();});
 content.addEventListener('input',e=>{if(e.target.id==='search'){filters.query=e.target.value;renderResults();}});
 content.addEventListener('change',async e=>{
   const el=e.target;
@@ -272,12 +273,12 @@ await sourcesRequest;
 
 // Refresh only passive views. Never replace an active form or status selector.
 setInterval(async()=>{
-  if(document.hidden||state.mode!=='live'||!['overview','calendar','jobs','contests'].includes(view))return;
+  if(document.hidden||state.mode!=='live'||!['overview','calendar','jobs','contests','programs'].includes(view))return;
   try{
     const response=await fetch('./data/opportunities.json',{cache:'no-store'});
     if(!response.ok)return;
     const payload=await response.json();
-    if(payload.schemaVersion!==1||state.mode!=='live'||!['overview','calendar','jobs','contests'].includes(view))return;
+    if(payload.schemaVersion!==1||state.mode!=='live'||!['overview','calendar','jobs','contests','programs'].includes(view))return;
     if(document.activeElement?.matches('select,input,textarea')||content.querySelector('details[open]'))return;
     const next=normalizeOpportunities(payload.items);
     if(payload.updatedAt===updated&&(payload.cloudUpdatedAt||null)===cloudUpdated&&JSON.stringify(next)===JSON.stringify(live))return;
