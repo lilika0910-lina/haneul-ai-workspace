@@ -1,5 +1,50 @@
 {
   "schemaVersion": 1,
-  "updatedAt": null,
-  "items": []
+  "updatedAt": "2026-12-21T05:20:07.008Z",
+  "items": [
+    {
+      "id": "cloud-alio-308092",
+      "kind": "job",
+      "category": "intern",
+      "organization": "대한무역투자진흥공사(KOTRA)",
+      "title": "2027년 1기 체험형 청년인턴 모집",
+      "location": "서울·인천·전북 등 전국 여러 근무지",
+      "track": "공공·행정",
+      "deadline": "2026-12-30",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308092",
+      "verifiedAt": "2026-12-21",
+      "tags": [
+        "인턴",
+        "공공·행정"
+      ],
+      "summary": "경영·회계·사무 분야의 체험형 청년인턴.",
+      "eligibility": "대한민국 국적, 만 34세 이하, 공고일 기준 고졸 이상 및 채용일부터 근무 가능. 필수 TOEIC과 KOTRA 청년인턴 근무 이력 관련 제한은 공고 확인.",
+      "education": "고졸 이상",
+      "preferred": "영어 말하기 성적, 자격증, 봉사활동 및 일부 사회형평 요건 우대.",
+      "submission": "온라인 입사지원서 및 자기소개서. 증빙 제출 방법은 공고문 확인.",
+      "closingEvidence": "잡알리오 공식 상세 페이지 채용기간: 2026-12-17~2026-12-30.",
+      "zeroExperience": true
+    },
+    {
+      "id": "cloud-sangju-festival-20270115",
+      "kind": "contest",
+      "category": "contest",
+      "organization": "상주시",
+      "title": "상주시 대표축제 대국민 아이디어 공모전",
+      "location": "전국 · 온라인 접수",
+      "track": "사업기획·전략",
+      "deadline": "2027-01-15",
+      "closeTime": "18:00",
+      "sourceUrl": "https://www.sangjufestival.com/",
+      "verifiedAt": "2026-12-21",
+      "tags": [
+        "공모전",
+        "축제기획"
+      ],
+      "summary": "상주시의 정체성을 반영한 대표축제의 콘텐츠, 공간, 홍보, 예산, 운영 및 성과지표를 포함한 실행 기획안을 공모.",
+      "eligibility": "만 19세 이상 개인·팀, 법인·단체 참가 가능. 법인·기관·단체는 관련 증빙 필요.",
+      "submission": "참가신청서·제안서 요약본·축제 종합기획안 등 지정 양식을 전용 누리집으로 제출.",
+      "closingEvidence": "공식 접수처 접수기간: 2026-10-01 09:00~2027-01-15 18:00."
+    }
+  ]
 }
