@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T06:42:12.406Z",
+  "updatedAt": "2026-12-21T06:59:05.812Z",
   "items": [
     {
       "id": "cloud-alio-307880",
@@ -572,6 +572,94 @@
       "eligibility": "임용일 기준 만 15~34세, 전일 근무 가능, 학사 수준의 학력 또는 동등 역량. 분야별 전공·역량 요건이 있으며 이전 연구소 체험형 인턴 근무자는 지원 불가.",
       "closingEvidence": "잡알리오 공시 접수 기간 2026-12-16~2027-01-05.",
       "submission": "연구소 채용 사이트에서 온라인 지원"
+    },
+    {
+      "kind": "program",
+      "category": "startup",
+      "verifiedAt": "2026-12-21",
+      "id": "cloud-iksan-53647",
+      "organization": "익산시 청년일자리과",
+      "title": "2027년 익산청년시청 창업보육실 입주기업 모집",
+      "location": "전북 익산",
+      "track": "창업보육·입주",
+      "deadline": "2026-12-24",
+      "closeTime": "18:00",
+      "tags": [
+        "창업지원",
+        "입주",
+        "예비창업"
+      ],
+      "sourceUrl": "https://youthforest.iksan.go.kr/board/view.iksan?boardId=BBS_0000015&dataSid=53647&menuCd=DOM_000000105002001000",
+      "summary": "익산청년시청 내 창업보육실 9실 입주 모집.",
+      "eligibility": "전국 만 18~39세 예비창업자 또는 창업 5년 이내 기업. 세부 조건은 첨부 공고 참조.",
+      "submission": "신청서 및 공고 지정 서류를 이메일 제출.",
+      "closingEvidence": "익산청년시청 상세 공지: 2026-12-09~12-24 18:00."
+    },
+    {
+      "kind": "program",
+      "category": "startup",
+      "verifiedAt": "2026-12-21",
+      "id": "cloud-bizinfo-128437",
+      "organization": "경주시청년센터",
+      "title": "경주시 청년 新골든 창업특구 2차 추가모집",
+      "location": "경북 경주",
+      "track": "지역 창업·사업화",
+      "deadline": "2026-12-31",
+      "tags": [
+        "창업지원",
+        "사업화",
+        "예비창업"
+      ],
+      "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128437",
+      "summary": "경주 원도심 청년 창업 사업화와 공간 개선을 지원.",
+      "eligibility": "경주시 주민등록 (예비)창업 청년. 개인 만 19~39세, 팀은 대표가 청년이고 팀원 절반 이상이 청년이어야 함.",
+      "benefits": "팀당 최대 3,000만원 이내. 홍보·재료·인테리어·필수 장비 등.",
+      "submission": "공고에 안내된 주소로 이메일 접수.",
+      "closingEvidence": "기업마당 공식 사업 상세에 2026-12-11~12-31로 공시됨. 시각 미확인."
+    },
+    {
+      "kind": "program",
+      "category": "startup",
+      "verifiedAt": "2026-12-21",
+      "id": "cloud-jinju-124",
+      "organization": "진주시 농업기술센터",
+      "title": "2027년 진주시 청년창업농 맞춤형 지원사업",
+      "location": "경남 진주",
+      "track": "농업창업",
+      "deadline": "2026-12-22",
+      "closeTime": "18:00",
+      "tags": [
+        "창업지원",
+        "청년농업",
+        "지역 제한"
+      ],
+      "sourceUrl": "https://young.jinju.go.kr/young/business/read/124",
+      "summary": "시설·노지농업, 체험·가공 등 청년농업인의 창업 계획을 평가해 지원.",
+      "eligibility": "진주시 거주 만 18세 이상 50세 미만 청년농업인 또는 해당 청년농업인으로 구성된 농업법인.",
+      "submission": "진주시 농업기술센터 농업정책과에 방문하여 신청서와 증빙 제출.",
+      "closingEvidence": "진주시 청년온라인플랫폼: 2026-12-03 09:00~12-22 18:00."
+    },
+    {
+      "kind": "program",
+      "category": "policy",
+      "verifiedAt": "2026-12-21",
+      "id": "cloud-busan-2692",
+      "organization": "부산광역시 영도구",
+      "title": "2026년 영도구 청년 자격증 응시료 지원",
+      "location": "부산 영도구",
+      "track": "청년 취업·응시료",
+      "deadline": "2026-12-31",
+      "tags": [
+        "청년정책",
+        "취업지원",
+        "지역 제한"
+      ],
+      "sourceUrl": "https://young.busan.go.kr/policySupport/view.nm?bizSid=SUP0000002692&lang=ko&menuCd=13&url=policySupport",
+      "summary": "청년의 어학·국가기술자격 시험 응시료를 지원.",
+      "eligibility": "영도구 주민등록 1년 이상인 만 19~39세 미취업·미창업 청년.",
+      "benefits": "어학 9종 및 국가기술자격 시험 응시료를 1인 합산 최대 10만원 지원.",
+      "submission": "영도구 홈페이지 내 응시료 지원 메뉴에서 신청서와 증빙 제출.",
+      "closingEvidence": "부산청년플랫폼 모집중 표시와 2026-01-05~12-31 신청 기간 확인."
     }
   ]
 }
