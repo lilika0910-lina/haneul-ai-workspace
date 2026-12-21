@@ -176,3 +176,30 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 .sidebar{overflow-y:auto}
 @media(max-width:1080px){.desk-layout{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:500px){.desk button{padding:7px}.days button{padding:6px 3px;height:62px}.dots{gap:2px}.dots i{width:5px;height:5px}.desk h1{font-size:21px}.desk-stats div{padding:9px}}
+
+/* Match cards: compact evidence above the fold, source details on demand. */
+.fit-tabs{display:flex;gap:.55rem;overflow:auto;padding:.85rem 1rem .2rem}
+.fit-tabs button{white-space:nowrap;flex:none;padding:.48rem .72rem;background:#fffdf8;color:#262626;border:1px solid #d2cfc7;border-radius:5px}
+.fit-tabs button[aria-pressed=true]{background:#191a1b;color:#fff;border-color:#191a1b}
+.fit-list{list-style:none;margin:0;padding:.2rem 1rem 1rem;display:grid;gap:1rem;min-width:0}
+.fit-card{min-width:0;background:#fcfaf2;border:1px solid #d9d4c8;border-left:5px solid #2b40a2;border-radius:7px;padding:clamp(.75rem,2vw,1.25rem);overflow-wrap:anywhere}
+.fit-card h3{font-size:clamp(1.05rem,2vw,1.35rem);margin:.4rem 0}
+.fit-card p{margin:.45rem 0}
+.fit-head{display:flex;justify-content:space-between;align-items:center;gap:.7rem;color:#514f48}
+.fit-head small{display:none}
+.fit-rank{color:#aa4127;font-size:1.35rem;margin-right:.4rem}
+.fit-meta,.fit-card details p{font-size:.88rem;color:#55534c}
+.fit-highlight mark{background:#ffec9a;color:#26231d;padding:.02em .14em;box-decoration-break:clone}
+.fit-why{color:#252c4a;font-weight:600}
+.fit-chips{display:flex;flex-wrap:wrap;gap:.33rem;margin:.65rem 0}
+.fit-chips>*{border:1px solid #cfc9be;border-radius:4px;background:#fffdf8;padding:.18rem .38rem;font-size:.83rem}
+.fit-chips .fit-score{border-color:#191a1b}
+.fit-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;border-block:1px solid #ded9ce;padding:.65rem 0}
+.fit-actions a{padding:.4rem .6rem;border:1px solid #cfc9be;border-radius:4px;background:white;font-weight:600}
+.fit-card details summary{cursor:pointer;font-weight:700;margin-top:.6rem}
+.fit-card details dl{display:grid;grid-template-columns:minmax(5.5rem,auto) 1fr;gap:.35rem .7rem;margin:.65rem 0}
+.fit-card dd{margin:0}
+.fit-card dt{color:#55534c}
+.fit-setting-types{display:flex;flex-wrap:wrap;gap:.75rem}
+#settings-form .fit-setting-types label,#settings-form label.check{display:flex;align-items:center;gap:.4rem}
+#settings-form input[type=checkbox]{width:auto}

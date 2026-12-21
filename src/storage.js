@@ -6,7 +6,10 @@ export function readState(storage=globalThis.localStorage) {
     const saved=JSON.parse(storage.getItem(KEY)||'null');
     if(!saved||typeof saved!=='object') return base;
     if(['demo','live'].includes(saved.mode)) base.mode=saved.mode;
-    for(const k of ['keywords','regions']) if(Array.isArray(saved.profile?.[k])) base.profile[k]=saved.profile[k].filter(x=>typeof x==='string');
+    for(const k of ['keywords','regions','skills','portfolioTopics','types']) if(Array.isArray(saved.profile?.[k])) base.profile[k]=saved.profile[k].filter(x=>typeof x==='string');
+    if(saved.profile?.experience==='zero')base.profile.experience='zero';
+    if(saved.profile?.regionOnly===true)base.profile.regionOnly=true;
+    if(Number.isInteger(saved.profile?.minFit)&&saved.profile.minFit>=0&&saved.profile.minFit<=100)base.profile.minFit=saved.profile.minFit;
     for(const mode of ['demo','live']){
       const tracked=saved.tracking?.[mode];
       if(tracked&&typeof tracked==='object') for(const [id,row] of Object.entries(tracked)) {

@@ -41,8 +41,9 @@ export function deadlineDesk(items,tracking,profile,state,escape,statusSelect){
       <h3>${escape(x.title)}</h3>
       <p>${escape(x.location)} · ${escape(x.track)} · ${x.deadline} ${escape(x.closeTime||'시각 미확인')} 마감</p>
       <p><mark>${escape(x.summary||x.tags.join(' · '))}</mark></p>
-      <div class="desk-row"><strong>키워드 ${match.points}/100</strong>${statusSelect(x.id,tracking[x.id]?.status||'')}</div>
-      <p class="why"><b>${x.isDemo?'예시 매칭 포인트':x.reason?'GPT 매칭 포인트':'관심 키워드'}</b>　${escape(x.reason||match.matched.join(', ')||'일치하는 키워드 없음')}</p>
+      <div class="desk-row"><strong>적합도 ${match.points}/100</strong>${statusSelect(x.id,tracking[x.id]?.status||'')}</div>
+      <p class="why"><b>매칭 근거</b>　${escape(match.summary)}</p>
+      <div class="fit-chips fit-breakdown">${match.breakdown.map(a=>`<span>${escape(a.label)} <b>${a.points}/${a.max}</b></span>`).join('')}</div>
       <details><summary>자격 · 제출물 · 준비 팁</summary><dl>${[['지원 자격',x.eligibility],['제출물',x.submission],['준비 팁',x.tip],['포트폴리오',x.portfolio],['마감 근거',x.closingEvidence]].map(([k,v])=>`<dt>${k}</dt><dd>${escape(v||'정보 없음')}</dd>`).join('')}</dl></details>
       ${url?`<a class="text-link" href="${escape(url)}" target="_blank" rel="noopener noreferrer">공고 원문 ↗</a> · ${escape(x.verifiedAt)} 수집 · 마감과 자격은 원문 확인`:'가상 예시 공고'}
     </article>`;

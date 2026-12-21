@@ -5,10 +5,11 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {admitted,collect} from '../scripts/collect.mjs';
 const x={reason:'매칭',summary:'요약',tip:'준비',portfolio:'산출물',zeroExperience:true,sourceId:'job-alio',category:'entry',title:'테스트 신입',organization:'가상',location:'전국',track:'기획',deadline:'2099-01-01',sourceUrl:'https://example.org/post',eligibility:'신입',closingEvidence:'2099-01-01'};
-test('GPT fields, zero experience and deadline gate',()=>{
+test('collector keeps opportunities independently of personal preferences',()=>{
   const check=patch=>admitted({...x,...patch},[{id:x.sourceId,kinds:['entry']}],'2026-12-20');
-  assert.equal(check({deadline:'2026-12-20'}).reason,'매칭');
-  for(const patch of [{deadline:'2026-12-19'},{zeroExperience:false},{sourceUrl:'file:///test'},{reason:''}])assert.equal(check(patch),null);
+  assert.equal(check({deadline:'2026-12-20'}).zeroExperience,true);
+  assert.equal(check({zeroExperience:false,reason:''}).zeroExperience,false);
+  for(const patch of [{deadline:'2026-12-19'},{summary:''},{sourceUrl:'file:///test'},{closingEvidence:''}])assert.equal(check(patch),null);
 });
 test('subscription CLI doubles: deduplicate and preserve on failure',async t=>{
   const dir=await mkdtemp(join(tmpdir(),'collector-'));
@@ -16,7 +17,10 @@ test('subscription CLI doubles: deduplicate and preserve on failure',async t=>{
   await mkdir(join(dir,'data'));
   await copyFile('data/sources.json',join(dir,'data/sources.json'));
   let fail=false;
-  const run=async(name,args)=>{
+  await mkdir(join(dir,'private'));
+  await import('node:fs/promises').then(m=>m.writeFile(join(dir,'private/match-profile.txt'),'PRIVATE_MATCH_TEST_SENTINEL'));
+  const run=async(name,args,opts)=>{
+    if(args[0]==='exec')assert.doesNotMatch(opts.input,/PRIVATE_MATCH_TEST_SENTINEL/);
     assert.equal(name,'codex');
     return {code:fail?1:0,stderr:'',stdout:args[0]==='login'?'Logged in using ChatGPT':JSON.stringify({items:[x,...Array.from({length:9},(_,i)=>({...x,sourceUrl:x.sourceUrl+i})),x]})};
   };
