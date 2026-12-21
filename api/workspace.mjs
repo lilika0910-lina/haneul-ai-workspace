@@ -2,6 +2,8 @@ import {readFile} from 'node:fs/promises';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {normalizeOpportunities,validDate,validId,STATUSES,dateISO} from '../src/model.js';
 
+import {normalizeCandidates} from '../src/candidates.js';
+
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'};
 const json=(body,status=200)=>Response.json(body,{status,headers});
 const digest=s=>createHash('sha256').update(s).digest();
@@ -53,7 +55,10 @@ export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@verc
         const payload=await response.json();
         const value=payload.encoding==='base64'&&typeof payload.content==='string'?JSON.parse(Buffer.from(payload.content,'base64').toString('utf8')):payload;
         if(value.schemaVersion!==1){console.warn('Cloud opportunity feed contained an unexpected payload format.');return json({error:'클라우드 공고를 읽을 수 없습니다.'},502);}
-        return json({schemaVersion:1,updatedAt:value.updatedAt,cloudUpdatedAt:value.updatedAt,items:normalizeOpportunities(value.items).filter(x=>x.deadline&&x.deadline>=dateISO()).map(({reason,tip,portfolio,...publicRecord})=>publicRecord)});
+        const today=dateISO(), all=normalizeOpportunities(value.items);
+        const items=all.filter(x=>x.deadline&&x.deadline>=today).map(({reason,tip,portfolio,...publicRecord})=>publicRecord);
+        const candidates=normalizeCandidates(value.candidates,all,today);
+        return json({schemaVersion:1,updatedAt:value.updatedAt,cloudUpdatedAt:value.updatedAt,items,candidates});
       }catch(e){console.warn('Cloud opportunity feed processing failed:',e?.name||'Error');return json({error:'클라우드 공고를 읽을 수 없습니다.'},502);}
     }
     if(resource!=='tracking')return json({error:'Not found'},404);

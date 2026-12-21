@@ -2,6 +2,8 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {dateISO,normalizeOpportunities} from '../src/model.js';
 
+import {normalizeCandidates} from '../src/candidates.js';
+
 const remote='https://github.com/lilika0910-lina/haneul-ai-workspace.git';
 const remoteBranch='refs/heads/cloud-opportunities';
 const localRef='refs/remotes/haneul-cloud/opportunities';
@@ -10,7 +12,8 @@ const git=promisify(execFile);
 export function readCloudPayload(text){
   const value=JSON.parse(text);
   if(value?.schemaVersion!==1||!(value.updatedAt===null||typeof value.updatedAt==='string'&&Number.isFinite(Date.parse(value.updatedAt))))throw Error('Invalid feed version or timestamp');
-  return {updatedAt:value.updatedAt,items:normalizeOpportunities(value.items)};
+  const items=normalizeOpportunities(value.items);
+  return {updatedAt:value.updatedAt,items,...(Array.isArray(value.candidates)?{candidates:normalizeCandidates(value.candidates,items)}:{})};
 }
 export function createCloudFeed(cwd,{run=git,now=Date.now}={}){
   let current={updatedAt:null,items:[]}, attempt=-Infinity, pending;

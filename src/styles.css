@@ -203,3 +203,11 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 .fit-setting-types{display:flex;flex-wrap:wrap;gap:.75rem}
 #settings-form .fit-setting-types label,#settings-form label.check{display:flex;align-items:center;gap:.4rem}
 #settings-form input[type=checkbox]{width:auto}
+
+.candidate-jump,.pending-section{margin:0 1rem 1rem;padding:.85rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.candidate-jump,.pending-pages{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.pending-section h2{margin:.2rem 0;font-size:1.05rem}.pending-section p,.pending-list small{color:var(--sub);font-size:.85rem}.pending-list{list-style:none;padding:0;margin:0 0 .6rem}
+.pending-list li{display:flex;align-items:center;justify-content:space-between;gap:.7rem;padding:.7rem 0;border-top:1px solid var(--line)}
+.pending-list div{min-width:0;overflow-wrap:anywhere}.pending-list small{display:block;margin-top:.2rem}.pending-list a{flex-shrink:0;color:var(--blue);font-size:.86rem}
+.pending-pages{justify-content:center}.pending-pages .ghost:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:480px){.pending-list li{align-items:flex-start}.candidate-jump,.pending-section{margin-inline:.6rem;padding:.6rem}}

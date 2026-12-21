@@ -1,4 +1,5 @@
 import {normalizeOpportunities,dateISO} from '../src/model.js';
+import {normalizeCandidates} from '../src/candidates.js';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
@@ -35,6 +36,7 @@ const server=createServer(async(req,res)=>{
       void cloud.refresh();
       const remote=cloud.current;
       data.items=combineCloud(data.items,remote.items);
+      if(remote.candidates)data.candidates=normalizeCandidates(remote.candidates,data.items);
       data.cloudUpdatedAt=remote.updatedAt;
       data.updatedAt=[data.updatedAt,remote.updatedAt].filter(Boolean).sort().pop();
       body=JSON.stringify(data);

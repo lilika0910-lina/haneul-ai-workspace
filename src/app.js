@@ -3,6 +3,7 @@ let desk={kind:'intern'};
 import {VIEWS,STATUSES,newState,dateISO,daysLeft,deadlineLabel,score,filterItems,normalizeOpportunities,safeURL} from './model.js';
 import {SOURCE_KINDS,SOURCE_GROUPS,SOURCE_ACCESS,validateSources,filterSources} from './sources.js';
 import {MATCH_TYPES,matchType,matchesPreferences} from './fit.js';
+import {normalizeCandidates,candidateSources} from './candidates.js';
 import {demoItems} from './demo.js';
 import {readState,saveState} from './storage.js';
 import {cloudTracking,downloadTracking,readTrackingBackup} from './hosted-tracking.js';
@@ -27,12 +28,12 @@ async function syncTracking(){
 }
 
 const content=$('#content'), notice=$('#notice');
-let live=[], updated=null, cloudUpdated=null, loadError='';
+let live=[], candidates=[], candidatePage=1, updated=null, cloudUpdated=null, loadError='';
 let sources=[], sourceError='', sourcesLoading=true;
 let sourceKind='all',sourceGroup='all';
 const demo=demoItems();
 let view='overview';
-let filters={query:'',track:'all',includeClosed:false,sort:view==='programs'?'deadline':'match',all:view==='programs'};
+let filters={query:'',track:'all',includeClosed:false,verification:'all',sort:view==='programs'?'deadline':'match',all:true};
 const entries=()=>state.mode==='demo'?demo:live;
 const tracked=()=>state.tracking[state.mode];
 const tasks=()=>state.tasks[state.mode];
@@ -98,10 +99,26 @@ function overview(){
 const viewType=()=>view==='jobs'?'job':view==='programs'?'program':'contest';
 function listing(){
   return `${title(view==='jobs'?'채용 공고':view==='programs'?'창업·정책':'공모전',view==='programs'?'창업지원과 청년정책의 지원 대상, 신청 조건, 마감일을 확인하세요.':'전체 수집 공고를 보거나, 설정한 내 조건만 적용해 볼 수 있어요.')}
-  <section class="panel fit-panel"><div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="기업명, 공고명, 키워드 검색" aria-label="공고 검색" value="${escape(filters.query)}"></label><label>보기 <select id="fit-scope"><option value="mine">내 조건 적용</option><option value="all" ${filters.all?'selected':''}>전체 공고</option></select></label><label>정렬 <select id="sort"><option value="match" ${filters.sort==='match'?'selected':''}>적합도순</option><option value="deadline" ${filters.sort==='deadline'?'selected':''}>마감 임박순</option></select></label><label class="check"><input id="closed" type="checkbox" ${filters.includeClosed?'checked':''}> 마감 포함</label>${link('settings','내 조건 설정')}</div><div id="results"></div></section>`;
+  <section class="panel fit-panel"><div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="기업명, 공고명, 키워드 검색" aria-label="공고 검색" value="${escape(filters.query)}"></label><label>보기 <select id="fit-scope"><option value="mine">내 조건 적용</option><option value="all" ${filters.all?'selected':''}>전체 공고</option></select></label>${state.mode==='live'?'<label>검증 상태 <select id="verification"><option value="all">전체 수집</option><option value="verified">원문 확인 완료</option><option value="pending">원문 확인 중</option></select></label>':''}<label>정렬 <select id="sort"><option value="match" ${filters.sort==='match'?'selected':''}>적합도순</option><option value="deadline" ${filters.sort==='deadline'?'selected':''}>마감 임박순</option></select></label><label class="check"><input id="closed" type="checkbox" ${filters.includeClosed?'checked':''}> 마감 포함</label>${link('settings','내 조건 설정')}</div><div id="results"></div></section>`;
+}
+const CANDIDATE_PAGE_SIZE=25;
+function pendingList(rows){
+  const pages=Math.max(1,Math.ceil(rows.length/CANDIDATE_PAGE_SIZE));
+  candidatePage=Math.min(Math.max(1,candidatePage),pages);
+  const slice=rows.slice((candidatePage-1)*CANDIDATE_PAGE_SIZE,candidatePage*CANDIDATE_PAGE_SIZE);
+  return '<section class="pending-section"><h2>원문 확인 중 · '+rows.length+'건</h2><p>출처 목록에서 찾은 공고예요. 현재 접수 여부·자격이 아직 확정되지 않아 적합도, 마감 달력, 알림에 넣지 않아요.</p>'+
+    (slice.length?'<ul class="pending-list">'+slice.map(o=>'<li><div><strong>'+escape(o.title)+'</strong><small>'+escape([candidateSources[o.source].label,o.organization,o.deadline?'목록 마감 '+o.deadline:'마감 미확인'].filter(Boolean).join(' · '))+'</small></div><a href="'+escape(o.sourceUrl)+'" target="_blank" rel="noopener noreferrer">출처 공고 ↗</a></li>').join('')+'</ul>':empty('이 조건에 해당하는 원문 확인 중 공고가 없습니다.'))+
+    (pages>1?'<div class="pending-pages"><button class="ghost" data-candidate-page="'+(candidatePage-1)+'" '+(candidatePage===1?'disabled':'')+'>이전</button><span>'+candidatePage+' / '+pages+'</span><button class="ghost" data-candidate-page="'+(candidatePage+1)+'" '+(candidatePage===pages?'disabled':'')+'>다음</button></div>':'')+
+    '</section>';
 }
 function renderResults(){
   const node=$('#results');if(!node)return;
+  const verification=$('#verification');if(verification)verification.value=filters.verification;
+  const query=filters.query.trim().toLowerCase();
+  const pool=state.mode==='live'?candidates.filter(o=>o.kind===viewType()):[];
+  const pending=pool.filter(o=>!query||[o.title,o.organization,candidateSources[o.source].label].join(' ').toLowerCase().includes(query)).sort((a,b)=>filters.sort==='deadline'?(a.deadline||'9999').localeCompare(b.deadline||'9999'):0);
+  const pendingOnly=state.mode==='live'&&filters.verification==='pending';
+  const showPending=state.mode==='live'&&filters.verification!=='verified'&&filters.all&&(pendingOnly||pool.length>0);
   const open=new Set([...node.querySelectorAll('details[open]')].map(d=>d.dataset.fit));
   const items=filterItems(entries(),{...filters,track:'all',kind:viewType(),usePreferences:!filters.all},state.profile);
   const tracks=new Map();
@@ -109,12 +126,14 @@ function renderResults(){
   if(filters.track!=='all'&&!tracks.has(filters.track))filters.track='all';
   const visible=items.filter(o=>filters.track==='all'||filters.track===o.track);
   const chips=[['all','전체',items.length],...[...tracks].map(([k,v])=>[k,k,v])];
-  node.innerHTML=`<div class="fit-tabs" role="group" aria-label="분야 필터">${chips.map(([k,label,n])=>`<button data-fit-track="${escape(k)}" aria-pressed="${filters.track===k}">${escape(label)} <span>${n}</span></button>`).join('')}</div><p class="result-count">표시 <strong>${visible.length}</strong> / 수집 ${entries().filter(o=>o.kind===(viewType())).length}건</p>${opportunityCards(visible)}`;
+  const verifiedMarkup=`<div class="fit-tabs" role="group" aria-label="분야 필터">${chips.map(([k,label,n])=>`<button data-fit-track="${escape(k)}" aria-pressed="${filters.track===k}">${escape(label)} <span>${n}</span></button>`).join('')}</div><p class="result-count">원문 확인 완료 <strong>${visible.length}</strong> / 전체 확인 완료 ${entries().filter(o=>o.kind===(viewType())).length}건</p>${opportunityCards(visible)}`;
+  node.innerHTML=(state.mode==='live'&&filters.all&&filters.verification==='all'&&pool.length?'<div class="candidate-jump"><b>원문 확인 완료 '+items.length+'건</b> <button class="ghost" data-open-pending>원문 확인 중 '+pending.length+'건 보기 →</button></div>':'')+(pendingOnly?'':verifiedMarkup)+(showPending?pendingList(pending):'')+
+    (state.mode==='live'&&!filters.all&&filters.verification!=='verified'?'<p class="result-count">원문 확인 중 공고에는 내 조건을 아직 적용할 수 없어요. 보기를 ‘전체 공고’로 바꾸면 확인할 수 있어요.</p>':'');
   for(const d of node.querySelectorAll('details[data-fit]'))if(open.has(d.dataset.fit))d.open=true;
 }
 function sourceView(){
   return `${title('수집 출처','인턴·신입 채용, 공모전, 창업·정책의 공식 확인 경로입니다.')}
-  <section class="panel settings-panel"><div class="panel-head"><h2>공고 선정 기준</h2></div><p>매일 한국시간 오전 9시에 인턴·신입, 공모전·해커톤, 창업지원 및 청년정책 신청 공고를 탐색합니다. 채용은 일반전형과 전남·전북이 포함된 지역인재 제한전형을 수집합니다. 직무 선호는 설정에서 화면에 적용합니다.</p><p>포털 목록은 탐색에 사용합니다. 게시 전 기업·기관·주최자의 상세 원문에서 신청 기간과 필수 자격을 확인합니다. 공모전과 보조금·입주·사업화 지원은 구분합니다.</p></section>
+  <section class="panel settings-panel"><div class="panel-head"><h2>공고 선정 기준</h2></div><p>매일 한국시간 오전 9시에 인턴·신입, 공모전·해커톤, 창업지원 및 청년정책 신청 공고를 탐색합니다. 채용은 일반전형과 전남·전북이 포함된 지역인재 제한전형을 수집합니다. 직무 선호는 설정에서 화면에 적용합니다.</p><p>포털에서 찾은 공고는 ‘원문 확인 중’으로 따로 보여줍니다. 기업·기관·주최자의 상세 원문에서 신청 기간과 필수 자격을 확인한 공고만 마감 달력에 넣습니다. 공모전과 보조금·입주·사업화 지원은 구분합니다.</p></section>
   <section class="panel"><div class="filters"><label>공고 유형 <select id="source-kind"><option value="all">전체</option>${Object.entries(SOURCE_KINDS).map(([k,v])=>`<option value="${k}" ${k===sourceKind?'selected':''}>${v}</option>`).join('')}</select></label><label>출처 구분 <select id="source-group"><option value="all">전체</option>${Object.entries(SOURCE_GROUPS).map(([k,v])=>`<option value="${k}" ${k===sourceGroup?'selected':''}>${v}</option>`).join('')}</select></label></div><div id="source-results"></div></section>`;
 }
 function renderSourceResults(){
@@ -177,18 +196,20 @@ function render(){
 function setView(){
   const target=location.hash.slice(1);
   view=VIEWS.some(v=>v[0]===target)?target:'overview';
-  filters={query:'',track:'all',includeClosed:false,sort:view==='programs'?'deadline':'match',all:view==='programs'};
+  candidatePage=1;
+  filters={query:'',track:'all',includeClosed:false,verification:'all',sort:view==='programs'?'deadline':'match',all:true};
   document.querySelector('.shell').classList.remove('menu-open');$('#mobile-menu').setAttribute('aria-expanded','false');
   render();
 }
 window.addEventListener('hashchange',setView);
 $('#mobile-menu').addEventListener('click',()=>{const open=document.querySelector('.shell').classList.toggle('menu-open');$('#mobile-menu').setAttribute('aria-expanded',String(open));});
-$('#mode').addEventListener('change',e=>{desk={kind:desk.kind};state.mode=e.target.value;filters={query:'',track:'all',includeClosed:false,sort:view==='programs'?'deadline':'match',all:view==='programs'};persist('데이터 모드를 변경했습니다.');render();});
-content.addEventListener('input',e=>{if(e.target.id==='search'){filters.query=e.target.value;renderResults();}});
+$('#mode').addEventListener('change',e=>{desk={kind:desk.kind};state.mode=e.target.value;filters={query:'',track:'all',includeClosed:false,verification:'all',sort:view==='programs'?'deadline':'match',all:true};persist('데이터 모드를 변경했습니다.');render();});
+content.addEventListener('input',e=>{if(e.target.id==='search'){filters.query=e.target.value;candidatePage=1;renderResults();}});
 content.addEventListener('change',async e=>{
   const el=e.target;
   if(el.id==='source-kind'||el.id==='source-group'){if(el.id==='source-kind')sourceKind=el.value;else sourceGroup=el.value;renderSourceResults();return;}
-  if(el.id==='fit-scope'){filters.all=el.value==='all';filters.track='all';renderResults();return;}
+  if(el.id==='verification'){filters.verification=el.value;candidatePage=1;if(el.value==='pending'){filters.all=true;$('#fit-scope').value='all';}renderResults();return;}
+  if(el.id==='fit-scope'){filters.all=el.value==='all';if(!filters.all&&filters.verification==='pending')filters.verification='all';candidatePage=1;filters.track='all';renderResults();return;}
   if(el.id==='sort'||el.id==='closed'){
     if(el.id==='closed')filters.includeClosed=el.checked;else filters[el.id]=el.value;
     renderResults();return;
@@ -235,6 +256,8 @@ content.addEventListener('submit',e=>{
 content.addEventListener('click',e=>{
   const el=e.target.closest('button');if(!el)return;
   if(el.id==='export-tracking'){if(hosted&&!trackingReady){notify('클라우드 상태를 아직 읽지 못했습니다. 연결을 확인해 주세요.');return;}downloadTracking(state.tracking.live);return;}
+  if(el.hasAttribute('data-open-pending')){filters.verification='pending';candidatePage=1;renderResults();$('#verification')?.focus();return;}
+  if(el.hasAttribute('data-candidate-page')){candidatePage=Number(el.dataset.candidatePage);renderResults();$('.pending-section')?.scrollIntoView({block:'start'});$('.pending-pages button:not([disabled])')?.focus({preventScroll:true});return;}
   if(el.hasAttribute('data-fit-track')){filters.track=el.dataset.fitTrack;renderResults();[...content.querySelectorAll('[data-fit-track]')].find(b=>b.dataset.fitTrack===filters.track)?.focus();return;}
   if(view==='calendar'){
     const month=content.querySelector('[data-day][aria-pressed=true]')?.dataset.day.slice(0,7);
@@ -266,7 +289,7 @@ try{
   if(!resp.ok)throw Error('데이터 응답 오류');
   const payload=await resp.json();
   if(payload.schemaVersion!==1)throw Error('지원하지 않는 데이터 버전');
-  live=normalizeOpportunities(payload.items);updated=payload.updatedAt;cloudUpdated=payload.cloudUpdatedAt||null;
+  live=normalizeOpportunities(payload.items);candidates=normalizeCandidates(payload.candidates,live);updated=payload.updatedAt;cloudUpdated=payload.cloudUpdatedAt||null;
 } catch {loadError='실제 데이터 파일을 불러오지 못했습니다. 서버 실행 및 데이터 형식을 확인하세요.';}
 render();
 await sourcesRequest;
@@ -281,7 +304,8 @@ setInterval(async()=>{
     if(payload.schemaVersion!==1||state.mode!=='live'||!['overview','calendar','jobs','contests','programs'].includes(view))return;
     if(document.activeElement?.matches('select,input,textarea')||content.querySelector('details[open]'))return;
     const next=normalizeOpportunities(payload.items);
-    if(payload.updatedAt===updated&&(payload.cloudUpdatedAt||null)===cloudUpdated&&JSON.stringify(next)===JSON.stringify(live))return;
-    live=next;updated=payload.updatedAt;cloudUpdated=payload.cloudUpdatedAt||null;loadError='';render();
+    const nextCandidates=normalizeCandidates(payload.candidates,next);
+    if(JSON.stringify(nextCandidates)===JSON.stringify(candidates)&&payload.updatedAt===updated&&(payload.cloudUpdatedAt||null)===cloudUpdated&&JSON.stringify(next)===JSON.stringify(live))return;
+    live=next;candidates=nextCandidates;updated=payload.updatedAt;cloudUpdated=payload.cloudUpdatedAt||null;loadError='';render();
   }catch{ /* Keep the last readable collection during a server restart. */ }
 },60000);
