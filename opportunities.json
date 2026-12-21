@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T06:59:05.812Z",
+  "updatedAt": "2026-12-21T07:07:29.508Z",
   "items": [
     {
       "id": "cloud-alio-307880",
@@ -660,6 +660,238 @@
       "benefits": "어학 9종 및 국가기술자격 시험 응시료를 1인 합산 최대 10만원 지원.",
       "submission": "영도구 홈페이지 내 응시료 지원 메뉴에서 신청서와 증빙 제출.",
       "closingEvidence": "부산청년플랫폼 모집중 표시와 2026-01-05~12-31 신청 기간 확인."
+    },
+    {
+      "id": "cloud-alio-308210",
+      "kind": "job",
+      "category": "entry",
+      "organization": "대한법률구조공단",
+      "title": "임대차분쟁조정위원회 실무관 (서울·대체인력)",
+      "location": "서울",
+      "track": "공공·행정",
+      "deadline": "2027-01-05",
+      "tags": [
+        "신입",
+        "공공·행정"
+      ],
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308210",
+      "verifiedAt": "2026-12-21",
+      "summary": "임대차분쟁조정위원회 서울 실무관의 휴직 대체 계약직.",
+      "eligibility": "만 18세 이상이고 정년(60세)에 해당하지 않는 사람. 학력·거주지 제한 없음.",
+      "submission": "공단 온라인 채용 접수와 공고에서 별도 안내한 서류 제출 절차 확인.",
+      "closingEvidence": "잡알리오 원서 접수 12/21~1/5.",
+      "zeroExperience": true,
+      "education": "학력무관"
+    },
+    {
+      "id": "cloud-alio-307939",
+      "kind": "job",
+      "category": "entry",
+      "organization": "한국법제연구원",
+      "title": "제4차 행정원·연구원 (휴직 대체)",
+      "location": "세종",
+      "track": "공공·행정",
+      "deadline": "2026-12-23",
+      "tags": [
+        "신입",
+        "공공·행정"
+      ],
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=307939",
+      "verifiedAt": "2026-12-21",
+      "summary": "행정원·연구원 휴직 대체 비정규직 채용.",
+      "eligibility": "학사 이상 학위 취득자이며 직무 지식 또는 경험 보유. 전공 무관, 2027년 2월 1일부터 근무 가능해야 함.",
+      "submission": "연구원 온라인 채용시스템 지원.",
+      "closingEvidence": "잡알리오 접수 기간 12/8~12/23.",
+      "education": "학사 이상 취득"
+    },
+    {
+      "id": "cloud-alio-307950",
+      "kind": "job",
+      "category": "intern",
+      "organization": "강원랜드",
+      "title": "제2차 신입직 채용형 인턴 (사무행정 전국전형)",
+      "location": "강원 정선",
+      "track": "공공·행정",
+      "deadline": "2026-12-23",
+      "closeTime": "16:00",
+      "tags": [
+        "인턴",
+        "공공·행정"
+      ],
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=307950",
+      "verifiedAt": "2026-12-21",
+      "summary": "하이원리조트 사무행정 전국전형. 인턴 평가를 거쳐 정규직 전환 여부 결정.",
+      "eligibility": "만 60세 미만, 학력 제한 없음. 병역 및 지정 입사일 근무 요건 확인. 별도 제한전형은 이 카드에서 제외.",
+      "submission": "강원랜드 채용 홈페이지 온라인 접수.",
+      "closingEvidence": "잡알리오 상세에 12/8 16:00~12/23 16:00 명시.",
+      "zeroExperience": true,
+      "education": "학력무관"
+    },
+    {
+      "id": "cloud-cj-J20261217040699",
+      "kind": "job",
+      "category": "entry",
+      "organization": "CJ 4DPLEX",
+      "title": "인사 운영 지원 (신입 계약직)",
+      "location": "서울 마포구",
+      "track": "인사·조직문화",
+      "deadline": "2026-12-27",
+      "tags": [
+        "신입",
+        "인사·조직문화"
+      ],
+      "sourceUrl": "https://recruit.cj.net/recruit/ko/recruit/recruit/bestDetail.fo?direct=N&zz_jo_num=J20261217040699",
+      "verifiedAt": "2026-12-21",
+      "summary": "채용 운영·홍보 콘텐츠와 조직문화 업무를 지원하는 6개월 계약직.",
+      "eligibility": "인사·조직문화에 관심이 있고 MS Office와 AI·영상 제작 도구를 사용할 수 있는 사람. 인사 실무 경험은 우대.",
+      "submission": "CJ 채용 페이지에서 지원.",
+      "closingEvidence": "CJ 채용 원문 접수 기간 12/17~12/27.",
+      "zeroExperience": true,
+      "benefits": "세전 월 기본급 240만원, 식대 월 16만원 별도."
+    },
+    {
+      "id": "cloud-heritage-safety-2027",
+      "kind": "contest",
+      "category": "contest",
+      "organization": "국가유산청",
+      "title": "2027 국가유산 재난안전 공모전",
+      "location": "전국",
+      "track": "영상·포스터",
+      "deadline": "2026-12-28",
+      "closeTime": "18:00",
+      "tags": [
+        "공모전",
+        "영상·포스터"
+      ],
+      "sourceUrl": "https://www.xn--o39a5rglg9hq5qvyiili2xdbobhzaca.com/summary",
+      "verifiedAt": "2026-12-21",
+      "summary": "국가유산 재난안전 주제의 동영상·포스터 작품 공모.",
+      "eligibility": "대한민국 국민 누구나. 개인 또는 대표자 포함 3인 이내 팀.",
+      "submission": "공식 공모 홈페이지에서 작품 부문별 규격에 맞춰 제출.",
+      "closingEvidence": "공모요강의 접수 11/23~12/28 18:00 확인."
+    },
+    {
+      "id": "cloud-kiwoom-hackathon-2027",
+      "kind": "contest",
+      "category": "contest",
+      "organization": "키움증권",
+      "title": "제1회 AI 트레이딩 에이전트 해커톤",
+      "location": "전국",
+      "track": "AI·데이터",
+      "deadline": "2027-01-22",
+      "tags": [
+        "공모전",
+        "AI·데이터"
+      ],
+      "sourceUrl": "https://openapi.kiwoom.com/hackathon/hackathonIntro?dummyVal=0",
+      "verifiedAt": "2026-12-21",
+      "summary": "주식 모의투자를 주제로 한 AI 에이전트 해커톤.",
+      "eligibility": "국내 대학·대학원 재학생과 휴학생. 개인 또는 최대 3인 팀.",
+      "submission": "신청서와 제안서 제출. 첫 신청 단계에서 코드는 요구하지 않음.",
+      "closingEvidence": "공식 대회 안내에 12/17~2027년 1/22 진행 중으로 표시.",
+      "benefits": "총상금 1,000만원"
+    },
+    {
+      "id": "cloud-daesung-aim-4",
+      "kind": "contest",
+      "category": "contest",
+      "organization": "대성쎌틱에너시스·대성히트에너시스",
+      "title": "제1회 대성 AI 영상 광고 공모전",
+      "location": "전국",
+      "track": "AI 영상·광고",
+      "deadline": "2027-01-17",
+      "closeTime": "23:59",
+      "tags": [
+        "공모전",
+        "AI 영상·광고"
+      ],
+      "sourceUrl": "https://www.aimk.ai/contest/4",
+      "verifiedAt": "2026-12-21",
+      "summary": "브랜드 과제에 맞는 AI 광고 영상 또는 숏폼 출품.",
+      "eligibility": "국민 누구나 개인 또는 팀으로 참가 가능. 생성형 AI 활용 비율과 저작권 등 요강 적용.",
+      "submission": "작품 영상과 참가 정보를 공식 페이지의 신청서로 제출.",
+      "closingEvidence": "공식 페이지 접수 12/21~1/17 23:59."
+    },
+    {
+      "id": "cloud-hanseo-130369",
+      "kind": "contest",
+      "category": "contest",
+      "organization": "한서대학교·서천군",
+      "title": "청년이음 서천 청년정책 아이디어 공모전",
+      "location": "충남 서천",
+      "track": "정책 아이디어",
+      "deadline": "2026-12-25",
+      "closeTime": "18:00",
+      "tags": [
+        "공모전",
+        "정책 아이디어"
+      ],
+      "sourceUrl": "https://www.hanseo.ac.kr/boardCnts/view.do?boardID=299&boardSeq=130369&lev=0&m=040102&opType=N&page=1&s=hs&searchType=null&statusYN=W",
+      "verifiedAt": "2026-12-21",
+      "summary": "주거·교통·일자리·창업·문화 등 서천 청년정책 아이디어 제안.",
+      "eligibility": "학생 부문은 한서대 재학생, 청년 부문은 서천군에 주소를 두고 생활하거나 근무하는 18~45세 청년.",
+      "submission": "주최 측 상세 페이지 안내에 따라 제안서 및 신청 서류 제출.",
+      "closingEvidence": "한서대 공고 접수 12/7 10:00~12/25 18:00."
+    },
+    {
+      "id": "cloud-bizinfo-128490",
+      "kind": "program",
+      "category": "startup",
+      "organization": "서울특별시 노원구",
+      "title": "노원 청년가게 2호점·16호점 카페 청년창업자 모집",
+      "location": "서울 노원구",
+      "track": "창업 공간·입점",
+      "deadline": "2026-12-30",
+      "tags": [
+        "창업지원",
+        "창업 공간·입점"
+      ],
+      "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128490",
+      "verifiedAt": "2026-12-21",
+      "summary": "노원 청년가게 두 곳의 카페 입점 창업자 모집.",
+      "eligibility": "공고일 기준 만 19~39세. 주 5일·하루 8시간 이상 운영, 계약 후 6개월 안에 팀원 전원이 노원구 주소 이전 필요.",
+      "submission": "공고 지정 이메일로 신청.",
+      "closingEvidence": "기업마당 공식 상세 접수 12/16~12/30."
+    },
+    {
+      "id": "cloud-bizinfo-128482",
+      "kind": "program",
+      "category": "startup",
+      "organization": "광주정보문화산업진흥원",
+      "title": "문화기술 활용 콘텐츠 고도화·실증지원",
+      "location": "광주",
+      "track": "콘텐츠 사업화·실증",
+      "deadline": "2027-01-04",
+      "tags": [
+        "창업지원",
+        "콘텐츠 사업화·실증"
+      ],
+      "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128482",
+      "verifiedAt": "2026-12-21",
+      "summary": "실감형 콘텐츠 제작·실증과 스튜디오 등 인프라 연계 지원.",
+      "eligibility": "실감·방송영상·문화콘텐츠 분야 법인. 단독 또는 컨소시엄 주관기업은 공고 시작일 기준 광주에 본사 또는 지사가 있어야 함.",
+      "submission": "공고 안내에 따라 e나라도움 온라인 접수.",
+      "closingEvidence": "기업마당 공식 상세 접수 12/11~2027년 1/4."
+    },
+    {
+      "id": "cloud-jeju-2073934",
+      "kind": "program",
+      "category": "startup",
+      "organization": "서귀포시 스타트업타운",
+      "title": "2027년 서귀포시 스타트업타운 3기 입주기업 모집",
+      "location": "제주 서귀포",
+      "track": "창업보육·입주",
+      "deadline": "2027-01-03",
+      "tags": [
+        "창업지원",
+        "창업보육·입주"
+      ],
+      "sourceUrl": "https://www.ofjeju.kr/communication/notifications/notice.htm?act=view&seq=2073934",
+      "verifiedAt": "2026-12-21",
+      "summary": "입주기업 7팀 모집, 청년 스타트업 우선 배정.",
+      "eligibility": "창업 3년 초과~7년 이내 도약기 스타트업. 첨부 공고에 적힌 추가 요건 확인.",
+      "submission": "스타트업베이 공식 공고에 연결된 신청서로 접수.",
+      "closingEvidence": "제주콘텐츠진흥원 공지에 12/18 공고, 1/3 마감 확인."
     }
   ]
 }
