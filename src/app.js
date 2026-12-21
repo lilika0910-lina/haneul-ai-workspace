@@ -11,9 +11,12 @@ const $=s=>document.querySelector(s);
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const state=readState();
 const hosted=Boolean(document.querySelector('meta[name="workspace-hosted"]'));
+const hostedPublic=Boolean(document.querySelector('meta[name="workspace-public"]'));
+const ownerMode=hosted&&(!hostedPublic||new URLSearchParams(location.search).get('owner')==='1');
+const ownerLink='<a class="text-link" href="./api/workspace?resource=sign-in">내 지원 상태 로그인 →</a>';
 let trackingBusy=false, trackingReady=false;
 async function syncTracking(){
-  if(!hosted||trackingBusy)return;
+  if(!ownerMode||trackingBusy)return;
   trackingBusy=true;
   try{
     state.tracking.live=await cloudTracking();
@@ -46,6 +49,7 @@ function persist(message){
   notify(saveState(state)?message:message+' (브라우저 저장을 사용할 수 없어 새로고침 시 변경사항이 사라질 수 있습니다.)');
 }
 function statusSelect(id,status){
+  if(hostedPublic&&!ownerMode&&state.mode==='live')return ownerLink;
   return `<label class="sr-only" for="status-${escape(id)}">지원 상태</label><select class="status-select" id="status-${escape(id)}" data-status="${escape(id)}"><option value="">미등록</option>${STATUSES.map(s=>`<option value="${s}" ${s===status?'selected':''}>${s}</option>`).join('')}</select>`;
 }
 function urgency(item) {
@@ -125,6 +129,7 @@ function renderSourceResults(){
   node.innerHTML=`<p class="result-count">등록 출처 <strong>${filtered.length}</strong> / ${sources.length}개</p>${groups||empty('조건에 맞는 출처가 없습니다.')}`;
 }
 function applications(){
+  if(hostedPublic&&!ownerMode&&state.mode==='live')return title('지원 현황','내 기록은 로그인 후에만 볼 수 있어요.')+ownerLink;
   const rows=Object.entries(tracked());
   return `${title('지원 현황','관심 공고부터 면접까지 상태를 관리하세요.')}
   <section class="panel"><div class="panel-head"><h2>등록된 공고 <span class="count">${rows.length}</span></h2>${link('jobs','공고 찾아보기')}</div>
@@ -155,7 +160,7 @@ function settings(){
     <label class="check"><input type="checkbox" name="experience" value="zero" ${p.experience==='zero'?'checked':''}> 필수 근무경력 없음이 확인된 채용만 표시</label>
     <label>최소 적합도<input type="number" name="minFit" min="0" max="100" value="${p.minFit}"><small>0은 제한 없음. 근거가 없는 항목에는 가점을 주지 않아요.</small></label>
     <div class="form-actions"><button class="primary" type="submit">설정 저장</button><button class="ghost" type="button" id="restore-profile">기본값 복원</button></div></form></section>
-  <section class="panel settings-panel"><div class="panel-head"><h2>데이터 및 저장 방식</h2></div><p>실제 공고 <strong>${live.length}건</strong> · 데이터 갱신 ${updated?escape(updated.slice(0,10)):'아직 없음'}</p><p>클라우드 수집 데이터: ${cloudUpdated?escape(new Date(cloudUpdated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))+' (한국시간)':'아직 읽어온 데이터 없음'}</p><p>${hosted?'실제 지원 상태는 비공개 웹을 열 때 기기 간 동기화됩니다. 추천 설정, 예시 기록, 할 일과 프로젝트는 기기별로 저장됩니다.':'이 주소의 기록은 현재 브라우저에 저장됩니다. 비공개 웹으로 옮기려면 여기에서 지원 상태를 내려받으세요.'}</p><div class="form-actions"><button class="ghost" type="button" id="export-tracking">실제 지원 상태 내려받기</button>${hosted?`<label>기존 지원 상태 가져오기<input type="file" id="import-tracking" accept=".json,application/json"><small>이미 웹에 등록된 상태는 덮어쓰지 않습니다.</small></label>`:''}</div></section>`;
+  <section class="panel settings-panel"><div class="panel-head"><h2>데이터 및 저장 방식</h2></div><p>실제 공고 <strong>${live.length}건</strong> · 데이터 갱신 ${updated?escape(updated.slice(0,10)):'아직 없음'}</p><p>클라우드 수집 데이터: ${cloudUpdated?escape(new Date(cloudUpdated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))+' (한국시간)':'아직 읽어온 데이터 없음'}</p><p>${hosted?'실제 지원 상태는 비공개 웹을 열 때 기기 간 동기화됩니다. 추천 설정, 예시 기록, 할 일과 프로젝트는 기기별로 저장됩니다.':'이 주소의 기록은 현재 브라우저에 저장됩니다. 비공개 웹으로 옮기려면 여기에서 지원 상태를 내려받으세요.'}</p><div class="form-actions">${hostedPublic&&!ownerMode?ownerLink:'<button class="ghost" type="button" id="export-tracking">실제 지원 상태 내려받기</button>'}${ownerMode?`<label>기존 지원 상태 가져오기<input type="file" id="import-tracking" accept=".json,application/json"><small>이미 웹에 등록된 상태는 덮어쓰지 않습니다.</small></label>`:''}</div></section>`;
 }
 function render(){
   $('#mode').value=state.mode;
@@ -187,7 +192,7 @@ content.addEventListener('change',async e=>{
     if(el.id==='closed')filters.includeClosed=el.checked;else filters[el.id]=el.value;
     renderResults();return;
   }
-  if(el.id==='import-tracking'&&hosted){
+  if(el.id==='import-tracking'&&ownerMode){
     if(trackingBusy){el.value='';notify('동기화가 끝난 뒤 다시 선택해 주세요.');return;}
     trackingBusy=true;el.disabled=true;
     try{
@@ -250,7 +255,7 @@ content.addEventListener('click',e=>{
 });
 if(hosted){try{if(localStorage.getItem('haneul-workspace:v1')===null)state.mode='live';}catch{state.mode='live';}}
 setView();
-if(hosted){void syncTracking();window.addEventListener('focus',syncTracking);}
+if(ownerMode){void syncTracking();window.addEventListener('focus',syncTracking);}
 const sourcesRequest=fetch('./data/sources.json',{cache:'no-store'}).then(async resp=>{
   if(!resp.ok)throw Error('출처 데이터 응답 오류');
   sources=validateSources(await resp.json());

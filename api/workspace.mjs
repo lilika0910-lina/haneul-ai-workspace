@@ -32,12 +32,16 @@ async function loadBlob(sdk){
 }
 export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@vercel/blob'),home=()=>readFile(new URL('../index.html',import.meta.url),'utf8')}={}){
   return async req=>{
-    if(!env.WORKSPACE_PASSWORD||env.WORKSPACE_PASSWORD.length<24)return json({error:'비공개 워크스페이스 설정을 기다리고 있습니다.'},503);
-    if(!authorized(req,env.WORKSPACE_PASSWORD))return new Response('Sign in to the workspace.',{status:401,headers:{...headers,'WWW-Authenticate':'Basic realm="Haneul Workspace", charset="UTF-8"'}});
     const url=new URL(req.url);
     const resource=url.searchParams.get('resource')||({'/':'home','/index.html':'home','/data/opportunities.json':'feed'}[url.pathname]);
+    const publicRead=env.OPEN_PUBLIC_FEED==='1'&&req.method==='GET'&&['home','feed'].includes(resource);
+    if(!publicRead){
+      if(!env.WORKSPACE_PASSWORD||env.WORKSPACE_PASSWORD.length<24)return json({error:'비공개 워크스페이스 설정을 기다리고 있습니다.'},503);
+      if(!authorized(req,env.WORKSPACE_PASSWORD))return new Response('Sign in to the workspace.',{status:401,headers:{...headers,'WWW-Authenticate':'Basic realm="Haneul Workspace", charset="UTF-8"'}});
+    }
+    if(resource==='sign-in'&&req.method==='GET')return new Response(null,{status:303,headers:{...headers,Location:'/?owner=1#applications'}});
     if(resource==='home'&&req.method==='GET'){
-      const markup=(await home()).replace('</head>','<meta name="workspace-hosted" content="1"></head>');
+      const markup=(await home()).replace('</head>','<meta name="workspace-hosted" content="1">' + (publicRead?'<meta name="workspace-public" content="1">':'')+'</head>');
       return new Response(markup,{headers:{...headers,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; img-src 'self' data:"}});
     }
     if(resource==='feed'&&req.method==='GET'){
@@ -47,7 +51,7 @@ export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@verc
         if(!response.ok)throw Error('Feed unavailable');
         const value=await response.json();
         if(value.schemaVersion!==1)throw Error('Unsupported feed version');
-        return json({schemaVersion:1,updatedAt:value.updatedAt,cloudUpdatedAt:value.updatedAt,items:normalizeOpportunities(value.items).filter(x=>x.deadline&&x.deadline>=dateISO())});
+        return json({schemaVersion:1,updatedAt:value.updatedAt,cloudUpdatedAt:value.updatedAt,items:normalizeOpportunities(value.items).filter(x=>x.deadline&&x.deadline>=dateISO()).map(({reason,tip,portfolio,...publicRecord})=>publicRecord)});
       }catch{return json({error:'클라우드 공고를 읽을 수 없습니다.'},502);}
     }
     if(resource!=='tracking')return json({error:'Not found'},404);
