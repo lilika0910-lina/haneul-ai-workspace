@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T06:39:51.837Z",
+  "updatedAt": "2026-12-21T06:42:12.406Z",
   "items": [
     {
       "id": "cloud-alio-307880",
@@ -551,6 +551,27 @@
       ],
       "submission": "온라인 신청서, 2027년 2월에 응모작 별도 접수",
       "benefits": "장려상 이상 입상 시 DB손해보험·DB증권 입사지원 우대"
+    },
+    {
+      "id": "cloud-alio-308118",
+      "kind": "job",
+      "category": "intern",
+      "organization": "국가수리과학연구소",
+      "title": "2026-07 체험형 청년인턴 공개채용",
+      "location": "대전",
+      "track": "공공·행정 / 연구",
+      "deadline": "2027-01-05",
+      "tags": [
+        "인턴",
+        "공공·행정",
+        "연구"
+      ],
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308118",
+      "verifiedAt": "2026-12-21",
+      "summary": "인사총무팀과 수학문화연구팀, 공공기반연구부에서 체험형 인턴을 모집. 같은 공고의 박사후연구원 모집은 별도.",
+      "eligibility": "임용일 기준 만 15~34세, 전일 근무 가능, 학사 수준의 학력 또는 동등 역량. 분야별 전공·역량 요건이 있으며 이전 연구소 체험형 인턴 근무자는 지원 불가.",
+      "closingEvidence": "잡알리오 공시 접수 기간 2026-12-16~2027-01-05.",
+      "submission": "연구소 채용 사이트에서 온라인 지원"
     }
   ]
 }
