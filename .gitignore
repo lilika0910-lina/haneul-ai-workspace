@@ -7,3 +7,5 @@ coverage/
 *.log
 private/
 .agent-local/
+public/
+.vercel/

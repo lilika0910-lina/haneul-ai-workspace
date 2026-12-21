@@ -13,10 +13,10 @@ test('한국 날짜 및 D-day 계산',()=>{
  assert.equal(deadlineLabel('2026-12-19',date),'마감');
  assert.equal(deadlineLabel(null,date),'기한 미정');
 });
-test('예시와 실제 데이터 구분 / 키워드 점수 최대 100',()=>{
+test('예시와 실제 데이터 구분 / 직무 점수는 다른 항목과 분리',()=>{
  const list=demoItems(date);
  assert.ok(list.every(x=>x.isDemo&&x.sourceUrl===null));
- assert.equal(score(list[0]).points,100);
+ assert.equal(score(list[0]).points,35);
  assert.throws(()=>normalizeOpportunities(list),/출처/);
 });
 test('검색, 분야, 마감 필터, 정렬',()=>{
