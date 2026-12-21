@@ -4,7 +4,9 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {readLatest} from './agents/status.mjs';
+import {createCloudFeed,combineCloud} from './cloud-feed.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
+const cloud=createCloudFeed(root);
 const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8'};
 const server=createServer(async(req,res)=>{
   try{
@@ -23,13 +25,19 @@ const server=createServer(async(req,res)=>{
         if(e.code!=='ENOENT')throw e;
         return null;
       });
+      const data=JSON.parse(body);
       if(extra){
-        const data=JSON.parse(body),local=JSON.parse(extra);
+        const local=JSON.parse(extra);
         const seen=new Set(data.items.flatMap(x=>[x.id,x.sourceUrl]));
         data.items.push(...normalizeOpportunities(local.items).filter(x=>x.deadline>=dateISO()&&!seen.has(x.id)&&!seen.has(x.sourceUrl)));
         data.updatedAt=[data.updatedAt,local.updatedAt].filter(Boolean).sort().pop();
-        body=JSON.stringify(data);
       }
+      void cloud.refresh();
+      const remote=cloud.current;
+      data.items=combineCloud(data.items,remote.items);
+      data.cloudUpdatedAt=remote.updatedAt;
+      data.updatedAt=[data.updatedAt,remote.updatedAt].filter(Boolean).sort().pop();
+      body=JSON.stringify(data);
     }
     res.writeHead(200,{'Content-Type':types[path.extname(relative)],'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});
     res.end(body);
@@ -58,6 +66,7 @@ export const ready=new Promise(resolve=>{
     resolve(false);
   });
   server.listen(port,'127.0.0.1',()=>{
+    void cloud.refresh();
     console.log('Haneul Workspace: http://127.0.0.1:'+port+'/#calendar');
     resolve(true);
   });

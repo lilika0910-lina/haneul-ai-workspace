@@ -10,7 +10,7 @@ const $=s=>document.querySelector(s);
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const state=readState();
 const content=$('#content'), notice=$('#notice');
-let live=[], updated=null, loadError='';
+let live=[], updated=null, cloudUpdated=null, loadError='';
 let sources=[], sourceError='', sourcesLoading=true;
 let sourceKind='all',sourceGroup='all';
 const demo=demoItems();
@@ -141,7 +141,7 @@ function settings(){
     <label class="check"><input type="checkbox" name="experience" value="zero" ${p.experience==='zero'?'checked':''}> 필수 근무경력 없음이 확인된 채용만 표시</label>
     <label>최소 적합도<input type="number" name="minFit" min="0" max="100" value="${p.minFit}"><small>0은 제한 없음. 근거가 없는 항목에는 가점을 주지 않아요.</small></label>
     <div class="form-actions"><button class="primary" type="submit">설정 저장</button><button class="ghost" type="button" id="restore-profile">기본값 복원</button></div></form></section>
-  <section class="panel settings-panel"><div class="panel-head"><h2>데이터 및 저장 방식</h2></div><p>실제 공고 <strong>${live.length}건</strong> · 데이터 갱신 ${updated?escape(updated.slice(0,10)):'아직 없음'}</p><p>실제 공고와 예시 데이터는 분리되어 있습니다. 지원 상태, 할 일, 프로젝트, 설정은 현재 브라우저에 저장됩니다. 다른 기기와 동기화되지 않습니다.</p><p>프로젝트 폴더에서 npm.cmd run collect 실행 후 새로고침하세요.</p></section>`;
+  <section class="panel settings-panel"><div class="panel-head"><h2>데이터 및 저장 방식</h2></div><p>실제 공고 <strong>${live.length}건</strong> · 데이터 갱신 ${updated?escape(updated.slice(0,10)):'아직 없음'}</p><p>클라우드 수집 데이터: ${cloudUpdated?escape(new Date(cloudUpdated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))+' (한국시간)':'아직 읽어온 데이터 없음'}</p><p>실제 공고와 예시 데이터는 분리되어 있습니다. 지원 상태, 할 일, 프로젝트, 설정은 현재 브라우저에 저장됩니다. 다른 기기와 동기화되지 않습니다.</p><p>프로젝트 폴더에서 npm.cmd run collect 실행 후 새로고침하세요.</p></section>`;
 }
 function render(){
   $('#mode').value=state.mode;
@@ -223,7 +223,7 @@ try{
   if(!resp.ok)throw Error('데이터 응답 오류');
   const payload=await resp.json();
   if(payload.schemaVersion!==1)throw Error('지원하지 않는 데이터 버전');
-  live=normalizeOpportunities(payload.items);updated=payload.updatedAt;
+  live=normalizeOpportunities(payload.items);updated=payload.updatedAt;cloudUpdated=payload.cloudUpdatedAt||null;
 } catch {loadError='실제 데이터 파일을 불러오지 못했습니다. 서버 실행 및 데이터 형식을 확인하세요.';}
 render();
 await sourcesRequest;
@@ -238,7 +238,7 @@ setInterval(async()=>{
     if(payload.schemaVersion!==1||state.mode!=='live'||!['overview','calendar','jobs','contests'].includes(view))return;
     if(document.activeElement?.matches('select,input,textarea')||content.querySelector('details[open]'))return;
     const next=normalizeOpportunities(payload.items);
-    if(payload.updatedAt===updated&&JSON.stringify(next)===JSON.stringify(live))return;
-    live=next;updated=payload.updatedAt;loadError='';render();
+    if(payload.updatedAt===updated&&(payload.cloudUpdatedAt||null)===cloudUpdated&&JSON.stringify(next)===JSON.stringify(live))return;
+    live=next;updated=payload.updatedAt;cloudUpdated=payload.cloudUpdatedAt||null;loadError='';render();
   }catch{ /* Keep the last readable collection during a server restart. */ }
 },60000);
