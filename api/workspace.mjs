@@ -47,12 +47,14 @@ export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@verc
     if(resource==='feed'&&req.method==='GET'){
       if(!env.GITHUB_FEED_TOKEN)return json({error:'공고 피드가 아직 연결되지 않았습니다.'},503);
       try{
-        const response=await fetcher(feedURL,{headers:{Authorization:'Bearer '+env.GITHUB_FEED_TOKEN,Accept:'application/vnd.github.raw+json'},redirect:'error',signal:AbortSignal.timeout(8000)});
-        if(!response.ok)throw Error('Feed unavailable');
-        const value=await response.json();
-        if(value.schemaVersion!==1)throw Error('Unsupported feed version');
+        const token=env.GITHUB_FEED_TOKEN.trim();
+        const response=await fetcher(feedURL,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'},redirect:'error',signal:AbortSignal.timeout(8000)});
+        if(!response.ok){console.warn('Cloud opportunity feed GitHub HTTP status:',response.status);return json({error:'클라우드 공고를 읽을 수 없습니다.'},502);}
+        const payload=await response.json();
+        const value=payload.encoding==='base64'&&typeof payload.content==='string'?JSON.parse(Buffer.from(payload.content,'base64').toString('utf8')):payload;
+        if(value.schemaVersion!==1){console.warn('Cloud opportunity feed contained an unexpected payload format.');return json({error:'클라우드 공고를 읽을 수 없습니다.'},502);}
         return json({schemaVersion:1,updatedAt:value.updatedAt,cloudUpdatedAt:value.updatedAt,items:normalizeOpportunities(value.items).filter(x=>x.deadline&&x.deadline>=dateISO()).map(({reason,tip,portfolio,...publicRecord})=>publicRecord)});
-      }catch{return json({error:'클라우드 공고를 읽을 수 없습니다.'},502);}
+      }catch(e){console.warn('Cloud opportunity feed processing failed:',e?.name||'Error');return json({error:'클라우드 공고를 읽을 수 없습니다.'},502);}
     }
     if(resource!=='tracking')return json({error:'Not found'},404);
     if(!['GET','POST'].includes(req.method))return json({error:'Method not allowed'},405);
