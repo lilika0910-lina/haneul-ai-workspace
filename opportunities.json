@@ -1,71 +1,7 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T00:06:17.700Z",
+  "updatedAt": "2026-12-22T23:59:49.276Z",
   "items": [
-    {
-      "id": "cloud-alio-307880",
-      "kind": "job",
-      "category": "intern",
-      "organization": "한국환경연구원",
-      "title": "2026년 제19차 인턴직 채용",
-      "location": "세종",
-      "track": "공공·행정",
-      "deadline": "2026-12-22",
-      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=307880",
-      "summary": "청년인턴 행정 지원.",
-      "eligibility": "공고상 청년 연령 요건과 전일근무 가능 조건 충족. 기관 인턴 이력 등 제한은 원문 확인.",
-      "closingEvidence": "공식 상세 공고에서 마감 2026-12-22 확인.",
-      "verifiedAt": "2026-12-21",
-      "tags": [
-        "인턴",
-        "공공·행정"
-      ],
-      "education": "학력무관",
-      "preferred": "보훈대상자·장애인·이전지역 인재"
-    },
-    {
-      "id": "cloud-naver-30005802",
-      "kind": "job",
-      "category": "intern",
-      "organization": "네이버웹툰",
-      "title": "캐릭터 AI 모델 기획 및 테스트 (체험형 인턴)",
-      "location": "경기 성남 정자동·원격 병행",
-      "track": "AI·서비스 기획",
-      "deadline": "2026-12-22",
-      "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005802&lang=ko",
-      "summary": "캐릭터 AI 모델 기획과 테스트, 이미지 자료 세팅·품질 확인 및 출시 지원.",
-      "eligibility": "최소 3개월 풀타임과 2027년 1월 초 시작 가능. 캐릭터·콘텐츠 기반 AI 서비스 업무 조건은 원문 확인.",
-      "closingEvidence": "공식 상세 공고에서 마감 2026-12-22 23:59 (한국시간) 확인.",
-      "verifiedAt": "2026-12-21",
-      "tags": [
-        "인턴",
-        "AI·서비스 기획"
-      ],
-      "closeTime": "23:59",
-      "zeroExperience": true
-    },
-    {
-      "id": "cloud-naver-30005803",
-      "kind": "job",
-      "category": "intern",
-      "organization": "네이버웹툰",
-      "title": "Cuts 그로스 마케팅 지원 (체험형 인턴)",
-      "location": "경기 성남 정자동·원격 병행",
-      "track": "마케팅",
-      "deadline": "2026-12-22",
-      "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005803&lang=ko",
-      "summary": "숏폼 서비스와 콘텐츠 지표 관리, 그로스 마케팅 운영 지원.",
-      "eligibility": "3개월 이상 풀타임 근무 가능. 숏폼 서비스 이해 및 제시된 직무 요건 확인.",
-      "closingEvidence": "공식 상세 공고에서 마감 2026-12-22 23:59 (한국시간) 확인.",
-      "verifiedAt": "2026-12-22",
-      "tags": [
-        "인턴",
-        "마케팅"
-      ],
-      "closeTime": "23:59",
-      "submission": "온라인 지원서, 실무 인터뷰에 사전과제 포함",
-      "zeroExperience": true
-    },
     {
       "id": "cloud-kream-30005821",
       "kind": "job",
@@ -619,28 +555,6 @@
     },
     {
       "kind": "program",
-      "category": "startup",
-      "verifiedAt": "2026-12-21",
-      "id": "cloud-jinju-124",
-      "organization": "진주시 농업기술센터",
-      "title": "2027년 진주시 청년창업농 맞춤형 지원사업",
-      "location": "경남 진주",
-      "track": "농업창업",
-      "deadline": "2026-12-22",
-      "closeTime": "18:00",
-      "tags": [
-        "창업지원",
-        "청년농업",
-        "지역 제한"
-      ],
-      "sourceUrl": "https://young.jinju.go.kr/young/business/read/124",
-      "summary": "시설·노지농업, 체험·가공 등 청년농업인의 창업 계획을 평가해 지원.",
-      "eligibility": "진주시 거주 만 18세 이상 50세 미만 청년농업인 또는 해당 청년농업인으로 구성된 농업법인.",
-      "submission": "진주시 농업기술센터 농업정책과에 방문하여 신청서와 증빙 제출.",
-      "closingEvidence": "진주시 청년온라인플랫폼: 2026-12-03 09:00~12-22 18:00."
-    },
-    {
-      "kind": "program",
       "category": "policy",
       "verifiedAt": "2026-12-21",
       "id": "cloud-busan-2692",
@@ -988,28 +902,6 @@
       "closingEvidence": "공식 상세 공고에서 접수 기간과 2026-12-30 마감 확인."
     },
     {
-      "id": "cloud-gnjnu-2525",
-      "kind": "contest",
-      "category": "contest",
-      "organization": "전남대학교 앵커사업단",
-      "title": "커뮤니버시티 AI 공모전",
-      "location": "광주·온라인",
-      "track": "대학 부문 / 일반 부문",
-      "deadline": "2026-12-22",
-      "sourceUrl": "https://www.g-riseon.or.kr/239/A06001/apply.do?q=YWN0JTNEdmlldyUyNnNjaF9jYXRlMSUzREEwNjAwMSUyNnNlcSUzRDk0",
-      "summary": "전남대학교의 명소, 역사, 상징을 AI 숏폼 영상으로 재해석하는 공모.",
-      "eligibility": "대학 부문: 전남대 광주캠퍼스 재학생(학부·대학원), 졸업생 제외. 일반 부문: 구 광주광역시 지역민. 개인 또는 3인 이하 팀.",
-      "tags": [
-        "공모전",
-        "AI",
-        "숏폼"
-      ],
-      "submission": "공고 안내에 따라 이메일 접수.",
-      "verifiedAt": "2026-12-22",
-      "closingEvidence": "공식 상세 공고에서 접수 기간과 2026-12-22 18:00 (한국시간) 마감 확인.",
-      "closeTime": "18:00"
-    },
-    {
       "id": "cloud-kstartup-180014",
       "kind": "program",
       "category": "startup",
@@ -1031,9 +923,348 @@
       "closingEvidence": "공식 상세 공고에서 접수 기간과 2027-01-17 23:59 (한국시간) 마감 확인.",
       "closeTime": "23:59",
       "benefits": "독립형 공간 최초 1년. 임대료와 보증금 별도(평형·공고문 확인)."
+    },
+    {
+      "verifiedAt": "2026-12-23",
+      "id": "cloud-alio-308283",
+      "kind": "job",
+      "category": "intern",
+      "organization": "주택도시보증공사(HUG)",
+      "title": "2027년 상반기 체험형 청년인턴 (일반전형)",
+      "location": "전주·광주·서울·부산 등",
+      "track": "공공·금융·행정",
+      "deadline": "2026-12-31",
+      "closeTime": "14:00",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308283",
+      "tags": [
+        "인턴",
+        "금융",
+        "행정",
+        "전북",
+        "광주"
+      ],
+      "summary": "일반전형 117명. 금융·기금·안심신탁: 전주 1명, 광주 2명 등 보증상품·주거금융 관련 안내 및 상담 지원. 2027.2.3~8.2, 주40시간.",
+      "eligibility": "접수 마감일 만15~34세(병역 연장 예외), 기존 HUG 체험형 청년인턴 근무 이력 없음, 2월 3일부터 즉시 근무 가능. 일반전형만 표시. 지원분야 중복 불가.",
+      "education": "학력 제한 없음",
+      "zeroExperience": true,
+      "closingEvidence": "공식 ALIO 첨부 공고문 2~5쪽: 12.22~12.31 14시.",
+      "benefits": "월 230만원 세전, 4대보험, 6개월 계약(전환형 아님)",
+      "submission": "공사 채용사이트 온라인 지원; 서류 및 NCS 면접."
+    },
+    {
+      "verifiedAt": "2026-12-23",
+      "id": "cloud-navercloud-30005847",
+      "kind": "job",
+      "category": "intern",
+      "organization": "네이버클라우드",
+      "title": "금융 클라우드 사업기획 및 B2B 마케팅 지원 (체험형 인턴)",
+      "location": "경기 성남시 분당구",
+      "track": "사업기획·마케팅",
+      "deadline": "2026-12-30",
+      "closeTime": "18:00",
+      "sourceUrl": "https://recruit.navercloudcorp.com/rcrt/view.do?annoId=30005847",
+      "tags": [
+        "인턴",
+        "금융",
+        "AI",
+        "마케팅",
+        "리서치"
+      ],
+      "summary": "금융권 생성형 AI 도입 사례 및 경쟁 서비스 조사, 클라우드 비용 비교, 세미나 기획 및 AI 업무 효율화 도구 검증. 2027년 1~4월 중 약 3개월.",
+      "eligibility": "국내외 정규대학 학사 재학생 또는 졸업자, 약 3개월 주5일(10~19시) 전일근무 가능.",
+      "education": "학사 재학생 또는 졸업자",
+      "zeroExperience": true,
+      "preferred": "금융·클라우드·AI 리서치, 콘텐츠 기획, AI 업무 자동화 경험",
+      "submission": "온라인 지원, 서류 통과 후 사전과제 및 인터뷰",
+      "closingEvidence": "공식 ATS에서 12.21~12.30 18:00 및 지원 버튼 확인.",
+      "benefits": "체험형, 정규직 전환 전제 아님"
+    },
+    {
+      "verifiedAt": "2026-12-23",
+      "id": "cloud-alio-308269",
+      "kind": "job",
+      "category": "entry",
+      "organization": "국토연구원",
+      "title": "제12차 위촉직 일반행정·사무지원 채용",
+      "location": "세종",
+      "track": "공공·행정",
+      "deadline": "2027-01-05",
+      "closeTime": "18:00",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308269",
+      "tags": [
+        "신입",
+        "행정",
+        "사무",
+        "기간제"
+      ],
+      "summary": "일반행정 휴직 대체 1명, 사무지원 2명. 행정은 2027.12.31까지, 사무지원 24개월 미만. 3개월 수습.",
+      "eligibility": "해당 분야 업무수행 능력, 공고상 결격사유 없음. 학력무관. 남성 병역 조건 적용.",
+      "education": "학력무관",
+      "zeroExperience": true,
+      "preferred": "관련 전공 및 업무경력, 장애인·보훈 등 우대",
+      "submission": "기관 온라인 접수, 서류 및 면접",
+      "closingEvidence": "ALIO 공식 상세 접수 12.22~1.5 18:00."
+    },
+    {
+      "verifiedAt": "2026-12-23",
+      "id": "cloud-alio-308262",
+      "kind": "job",
+      "category": "entry",
+      "organization": "한국통계진흥원",
+      "title": "제10차 직원 채용 (경영기획실 총무·기록물 기간제)",
+      "location": "서울",
+      "track": "공공·행정",
+      "deadline": "2027-01-05",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308262",
+      "tags": [
+        "신입",
+        "총무",
+        "기록물",
+        "기간제"
+      ],
+      "summary": "경영기획실 총무·기록물 기간제 1명 모집. 서류 및 면접.",
+      "eligibility": "학력무관, 업무를 수행할 지식과 역량, 공고상 결격사유 없음. 관련 자격증·경력은 우대.",
+      "education": "학력무관",
+      "preferred": "업무경력·분야 관련 자격증 및 법정 가점",
+      "submission": "채용공고 시스템 온라인 접수",
+      "closingEvidence": "ALIO 상세에서 12.22~1.5 공고 및 응시요건 확인. 시각 미기재."
+    },
+    {
+      "verifiedAt": "2026-12-23",
+      "id": "cloud-kstartup-180017",
+      "kind": "program",
+      "category": "startup",
+      "organization": "서울시립대학교 창업지원단",
+      "title": "2027 서울 임팩트 트랙 창업경진대회 및 캠퍼스타운 입주기업 모집",
+      "location": "서울 동대문구",
+      "track": "창업·입주",
+      "deadline": "2026-12-27",
+      "closeTime": "23:59",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180017",
+      "tags": [
+        "창업",
+        "사업화",
+        "입주",
+        "청년"
+      ],
+      "summary": "예비·초기 청년 창업기업 입주 및 사업화 지원. 2027.3~2028.2 입주, 평가 후 연장 가능.",
+      "eligibility": "대표자 39세 이하, 예비창업 또는 업력 7년 미만(신사업 분야 10년 이하, 외국인 유학생 연령예외). 입주계약 후 30일 내 입주, 3개월 내 주소 이전, 예비창업자 6개월 내 사업자등록. 월 12일 이상 공간 사용 및 프로그램 3회 이상 참여.",
+      "submission": "공식 공고 온라인 접수, 신청서·사업계획서·신분증·동의서 및 해당 증빙",
+      "benefits": "사무공간, 사업화 지원금, 멘토링·투자연계. 입주비 무료, 상황에 따라 관리비 발생 가능.",
+      "closingEvidence": "K-Startup 기관 게시 상세에서 12.21 00:00~12.27 23:59 확인."
+    },
+    {
+      "verifiedAt": "2026-12-23",
+      "id": "cloud-mofa-1347835",
+      "kind": "contest",
+      "category": "contest",
+      "organization": "주캄보디아 대한민국대사관·캄보디아 외교부",
+      "title": "한·캄보디아 재수교 30주년 기념 로고 공모전",
+      "location": "캄보디아 거주자 대상",
+      "track": "디자인",
+      "deadline": "2027-01-01",
+      "closeTime": "02:00",
+      "sourceUrl": "https://www.mofa.go.kr/kh-ko/brd/m_3101/view.do?seq=1347835",
+      "tags": [
+        "공모전",
+        "로고",
+        "디자인"
+      ],
+      "summary": "재수교 30주년 로고 디자인 모집. 숫자 30 포함, 시상식은 프놈펜 대면 참석 요청 예정.",
+      "eligibility": "캄보디아 거주 한국 또는 캄보디아 국적자. 순수 창작물.",
+      "submission": "참가 신청서와 벡터 원본 및 PDF 이메일 제출",
+      "benefits": "1등 스마트폰(1,200달러 상당), 2등 태블릿, 3등 무선 이어폰",
+      "closingEvidence": "공식 대사관 공고 12.8 게시, 12.31 ICT 24:00 = 1.1 KST 02:00."
     }
   ],
   "candidates": [
+    {
+      "id": "linkareer-373008",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/373008",
+      "title": "[한국과학기술원] 2026년 12월 KAIST 기간제 근로자 모집 공고(본원_인턴)",
+      "organization": "한국과학기술원",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2027-01-04",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-373003",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/373003",
+      "title": "[신한투자증권] 대학생 체험형 인턴사원 공개채용_AI솔루션부",
+      "organization": "신한투자증권",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2027-01-04",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-373000",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/373000",
+      "title": "[분당서울대학교병원] 26년 12월 신입(사무직) 직원 채용공고",
+      "organization": "분당서울대학교병원",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2026-12-31",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372997",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372997",
+      "title": "[네이버랩스] Frontend Engineer (3D Graphics, 인턴십)",
+      "organization": "네이버랩스",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372996",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372996",
+      "title": "[스노우] EPIK 템플릿 콘텐츠 기획/운영 체험형 인턴",
+      "organization": "스노우",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2027-01-04",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372988",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372988",
+      "title": "[JTI코리아] 2027년 상반기 Traineeship",
+      "organization": "JTI코리아",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2027-01-04",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372970",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372970",
+      "title": "[미쓰이스미토모해상] 체험형 인턴사원 채용",
+      "organization": "미쓰이스미토모해상화재보험",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372933",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372933",
+      "title": "[포컴퍼니] [Abib] 러시아 온라인 AMD (채용연계형 인턴)",
+      "organization": "포컴퍼니",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372919",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372919",
+      "title": "[NAVER CLOUD] 음성·언어처리 AI 기술 연구 (체험형 인턴)",
+      "organization": "네이버클라우드 주식회사",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2026-12-30",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372903",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372903",
+      "title": "[리버티랩스] Research Assistant(인턴)",
+      "organization": "리버티랩스",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2026-12-24",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372889",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372889",
+      "title": "[효성중공업] 창원공장 기능직 채용연계형 인턴 채용",
+      "organization": "효성중공업",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2026-12-27",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372883",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372883",
+      "title": "[넥스트젠에이아이] 글로벌 뷰티 콘텐츠 마케터 (전환형 인턴)",
+      "organization": "넥스트젠에이아이",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2027-01-08",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372866",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372866",
+      "title": "andar 상품기획팀 6개월 체험형 인턴 채용",
+      "organization": "(주)안다르",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372803",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372803",
+      "title": "[NAVER CLOUD] AI Factory(MLOps) 플랫폼 서비스 기획 (체험형 인턴)",
+      "organization": "네이버클라우드 주식회사",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2026-12-30",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372799",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372799",
+      "title": "[비케이브] 리(Lee) 디자인실 소재정리 및 여성피팅 인턴채용 (12/28 마감)",
+      "organization": "비케이브",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2026-12-28",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372785",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372785",
+      "title": "[NAVER CLOUD] 실시간 음성 대화 모델 기술 연구 (체험형 인턴)",
+      "organization": "네이버클라우드 주식회사",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2026-12-30",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372770",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372770",
+      "title": "[LS메탈플러스(주)] 경력사원 및 채용연계형 인턴 채용",
+      "organization": "엘에스메탈",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2026-12-30",
+      "lastSeen": "2026-12-23"
+    },
     {
       "id": "linkareer-372719",
       "source": "linkareer",
@@ -1043,7 +1274,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-23",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "linkareer-372676",
@@ -1054,7 +1285,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-03",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "linkareer-372674",
@@ -1065,18 +1296,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-28",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372659",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372659",
-      "title": "[NAVER CLOUD] 실시간 음성 대화 모델 기술 연구 (체험형 인턴)",
-      "organization": "NAVER",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-30",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "linkareer-372648",
@@ -1087,7 +1307,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-30",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "linkareer-372643",
@@ -1098,7 +1318,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-03",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "linkareer-372640",
@@ -1109,7 +1329,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-03",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "linkareer-372621",
@@ -1120,7 +1340,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-10",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "linkareer-372617",
@@ -1131,7 +1351,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-07",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "linkareer-372616",
@@ -1142,7 +1362,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-30",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "linkareer-372610",
@@ -1153,7 +1373,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-27",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "linkareer-372608",
@@ -1164,7 +1384,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-28",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "linkareer-372592",
@@ -1175,7 +1395,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-27",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "linkareer-372578",
@@ -1186,7 +1406,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-03",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "linkareer-372577",
@@ -1197,7 +1417,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-03",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "linkareer-372576",
@@ -1208,7 +1428,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-03",
-      "lastSeen": "2026-12-22"
+      "lastSeen": "2026-12-23"
     },
     {
       "id": "linkareer-372575",
@@ -1219,6 +1439,2140 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-373025",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/373025",
+      "title": "[신입] 퍼포먼스 마케터 (마케팅 에이전시)",
+      "organization": "서스테이너블컨설팅",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-08",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-373004",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/373004",
+      "title": "[아트박스] 매장기획본부 VMD팀 신입 및 경력사원 모집",
+      "organization": "아트박스",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-11",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372995",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372995",
+      "title": "[서강대학교] 2027년 정규직 신입직원 채용 공고",
+      "organization": "서강대학교",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2026-12-31",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372986",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372986",
+      "title": "[히타치하이테크코리아] 2027년 정기채용(신입/경력)",
+      "organization": "히타치하이테크코리아",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372985",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372985",
+      "title": "[한국석유공업] KP한석화학 LAB BIZ팀 영업직 채용(신입)",
+      "organization": "한국석유공업",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2026-12-31",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372984",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372984",
+      "title": "[대한전기산업연합회] 2027년도 정기채용",
+      "organization": "대한전기산업연합회",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372983",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372983",
+      "title": "[한동대학교] 2026 정규직원 채용공고",
+      "organization": "한동대학교",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2026-12-28",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372982",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372982",
+      "title": "[LT소재] 2027년 상반기 각 부문별 경력 및 신입사원 채용",
+      "organization": "LT소재",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372979",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372979",
+      "title": "[한주] 2027년도 신규직원 채용",
+      "organization": "한주",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2026-12-28",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372973",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372973",
+      "title": "[GC녹십자웰빙] 병의원영업(MR)_강원도(신입/경력)",
+      "organization": "녹십자웰빙",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372972",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372972",
+      "title": "[GC녹십자웰빙] 병의원영업(MR)_충청(신입)",
+      "organization": "녹십자웰빙",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372969",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372969",
+      "title": "[현대종합금속] 내수영업 대전사무소 신입사원 모집",
+      "organization": "현대종합금속",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372968",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372968",
+      "title": "[한국펀드평가] 기관컨설팅1본부 신입/경력 채용",
+      "organization": "한국펀드평가",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-10",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372948",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372948",
+      "title": "[연합자산관리] UAMCO 신입 공개채용",
+      "organization": "연합자산관리",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372929",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372929",
+      "title": "[현대렌탈케어] B2B영업 신입사원 채용",
+      "organization": "현대렌탈케어",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372905",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372905",
+      "title": "[이엘피] [영업1팀]디스플레이/반도체 검사장비 기술영업 신입사원 모집",
+      "organization": "이엘피",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-03-22",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372898",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372898",
+      "title": "[동국제약] 화장품 구매 (위탁외주 관리) 채용",
+      "organization": "동국제약",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2026-12-30",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372896",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372896",
+      "title": "[IR큐더스] HR 매니저(채용·복리후생·총무) 신입 채용",
+      "organization": "아이알큐더스",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2026-12-31",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372886",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372886",
+      "title": "[HDC현대EP] 당진사업장 연구개발 생산직 채용공고(정규직)",
+      "organization": "HDC현대EP",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2026-12-27",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372882",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372882",
+      "title": "[오리온] 익산공장 생산QC(공정품질) 채용",
+      "organization": "오리온",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2026-12-27",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372854",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372854",
+      "title": "[포스타입] [신입/경력] 파트너십 매니저",
+      "organization": "포스타입",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-31",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372851",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372851",
+      "title": "[인플루언서 마케팅] 뷰티·라이프스타일 크리에이터 파트너십 담당 (신입)",
+      "organization": "아티스트앤스튜디오",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-02-01",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372836",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372836",
+      "title": "[정규직] 대형GA 교육기획 지원담당 신입사원 모집",
+      "organization": "(주)글로벌금융판매",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-21",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372833",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372833",
+      "title": "[한독] [신입/경력] Rare Disease Franchise Marketing",
+      "organization": "한독",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-10",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372820",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372820",
+      "title": "26년 외부 12차 버거킹 운영관리직 채용_신입사원전용",
+      "organization": "비케이알",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-04",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372813",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372813",
+      "title": "[테크젠] 생산직",
+      "organization": "테크젠",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2026-12-27",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372810",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372810",
+      "title": "[JW홀딩스] People&Culture매니저 신입/경력 채용",
+      "organization": "JW홀딩스",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372944",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372944",
+      "title": "[참가자 모집] CAU AI 창업 해커톤",
+      "organization": "(주)스타트런",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372893",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372893",
+      "title": "제13회 아트인더글라스 공모",
+      "organization": "와이넬",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-29",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372885",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372885",
+      "title": "[충북국제개발협력센터 ODA 공모전] 충청북도 지역자원을 활용한 '국제개발협력 아이디어 공모전'",
+      "organization": "청주대학교 산학협력단 충북국제개발협력센터",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-02-07",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372865",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372865",
+      "title": "2027 중환자실 사랑방 기고문 및 사진 공모",
+      "organization": "대한중환자의학회",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-31",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372857",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372857",
+      "title": "[한국증권금융 꿈나눔재단] 희망 Dream Next 2027 음악영재 선발 오디션 (SEED 2기 장학생 모집)",
+      "organization": "한국증권금융 꿈나눔재단",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-14",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372856",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372856",
+      "title": "한솔제지 제9회 인스퍼어워드(9th INSPER Awards)",
+      "organization": "한솔제지(주)",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-02-04",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372800",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372800",
+      "title": "[황금가지] 제10회 ZA 문학 공모전",
+      "organization": "황금가지",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-02-28",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372797",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372797",
+      "title": "[예술경영지원센터] 2027 지역전시 유통지원 <유형1 전시콘텐츠-공간매칭 지원> 전시콘텐츠 모집",
+      "organization": "예술경영지원센터",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-08",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372771",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372771",
+      "title": "2027 상주곶감축제 상주곶감 디저트 다식 경연대회",
+      "organization": "상주시곶감축제추진위원회",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2026-12-31",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372710",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372710",
+      "title": "탄소공(Zero)감(減) 비법 공모",
+      "organization": "서울특별시 도봉구",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-18",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372701",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372701",
+      "title": "시민의회 활성화 프로젝트 공모전",
+      "organization": "시민의회전국포럼",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-31",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372700",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372700",
+      "title": "제1회 포천백운계곡 동장군축제 전국어린이 그림대회 공모전",
+      "organization": "희망싹협동조합",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-15",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372699",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372699",
+      "title": "2027 제주들불축제 전국 아이디어 공모",
+      "organization": "제주들불축제사무국",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2026-12-28",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372692",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372692",
+      "title": "2027 국제청소년환경미디어콘테스트",
+      "organization": "FEE KOREA",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-02-26",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372691",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372691",
+      "title": "제15회 디아스포라영화제 출품작 공모",
+      "organization": "인천광역시",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-15",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372690",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372690",
+      "title": "2027 고래마라톤",
+      "organization": "울산광역시 남구육상연맹",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-04-11",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372681",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372681",
+      "title": "2027 상주곶감축제 상주 곶감 디저트 다식 경연대회",
+      "organization": "상주시",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2026-12-31",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372636",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372636",
+      "title": "[사단법인 한국학교발명협회] 2027 제11회 ACO 아시아창의력올림피아드 참가자 모집 (말레이시아 쿠알라룸푸르)",
+      "organization": "사단법인 한국학교발명협회",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-10",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372611",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372611",
+      "title": "대성 AI영상광고 공모전",
+      "organization": "대성히트에너시스",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-17",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372551",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372551",
+      "title": "2026 부산형 앵커 대학생 AI 홍보 콘텐츠 공모전",
+      "organization": "부산앵커센터",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-15",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372531",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372531",
+      "title": "제5회 서울예술상 스팍 포커스상 후보작 공모",
+      "organization": "서울문화재단",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372522",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372522",
+      "title": "제3회 화성시 영아티스트 콩쿠르 참가자 모집",
+      "organization": "(사)도이치음악협회",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-03-07",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372407",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372407",
+      "title": "(18만원-돈의 설계자 시즌1. 가칭)을 위한 웹툰 캐릭터 & 네이밍 공모전",
+      "organization": "(주)스페이스피플",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-02-25",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372369",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372369",
+      "title": "2027년 혜안재단 제2기 미래장학생 모집",
+      "organization": "재단법인 혜안재단",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-20",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372277",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372277",
+      "title": "DEEPX NPU Physical AI Challenge 2027 (Make it Real)",
+      "organization": "과학기술정보통신부, NC AI, KTNF, 메가존, AiMX, 스카이칩스, 스마트인재개발원",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-08",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372275",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372275",
+      "title": "2026 Winter | 제4회 ICANEWS 국제 논문대회",
+      "organization": "ICANEWS Global Research",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2026-12-27",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372238",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372238",
+      "title": "[VIVID] AI 영상 창작 공모전 RE:PLAY 2.5 (총상금 800만원)",
+      "organization": "ARKaiN(아캐인)",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-11",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372231",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372231",
+      "title": "2027년 서귀포시 스타트업타운 입주기업 3기 모집 (~01/03)",
+      "organization": "재단법인 넥스트챌린지",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372228",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372228",
+      "title": "청년이음 | 서천 청년정책 아이디어 공모전",
+      "organization": "서천군",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2026-12-25",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372188",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372188",
+      "title": "2026 남이섬 AI 영상 광고 숏폼 겨울 공모전",
+      "organization": "남이섬",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-31",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372187",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372187",
+      "title": "DEEPX NPU Physical AI Challenge 2027 (Make it Real)",
+      "organization": "(주)딥엑스",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-08",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372183",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372183",
+      "title": "영월문화관광재단 CI 로고 디자인 공모전",
+      "organization": "링커리어",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-12",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372178",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372178",
+      "title": "[주한 네덜란드 대사관] 네덜란드인 박연 조선 도착 400주년 기념 로고 디자인 공모전",
+      "organization": "주한 네덜란드 대사관",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-15",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372177",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372177",
+      "title": "[주한이스라엘대사관] 마스코트 캐릭터 공모전",
+      "organization": "주한이스라엘대사관",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-15",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372136",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372136",
+      "title": "[동우농산/그린너트] 팔로워 0명도 OK! 숏폼 크리에이터 모집",
+      "organization": "동우농산(주)",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2026-12-23",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372086",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372086",
+      "title": "2026, 2027 브릴리언트 인터내셔널 뮤직 콩쿠르",
+      "organization": "브릴리언트 인터내셔널 뮤직 콩쿠르",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-23",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372084",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372084",
+      "title": "인간관계 유통기한",
+      "organization": "루프웍스",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-24",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372082",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372082",
+      "title": "2026학년도 나는 이렇게 공부했다! 회계·세법 비밀 노트 공모전",
+      "organization": "세종사이버대학교",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2026-12-31",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372078",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372078",
+      "title": "2027 YRE '청소년 환경 리포터' 한국 콘테스트",
+      "organization": "재단법인환경교육재단한국사무소",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-02-26",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372076",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372076",
+      "title": "프뢰벨 창립 50주년 기념 가족사랑 공모전",
+      "organization": "프뢰벨",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372075",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372075",
+      "title": "TH ENM 걸그룹 오디션",
+      "organization": "TH ENM",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2026-12-28",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372074",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372074",
+      "title": "'숏~폼나는 빙판생활' 숏폼 공모전",
+      "organization": "서울특별시체육회",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-02-09",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372072",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372072",
+      "title": "2027년 1월 시인투데이 월간 작품상·신인상 공모",
+      "organization": "한국문예미디어",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-20",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372071",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372071",
+      "title": "[부산국제단편영화제] 오퍼레이션 키노 16기 참가자 모집",
+      "organization": "부산국제단편영화제",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2026-12-27",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372070",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372070",
+      "title": "제25회 시작신인상 공모전",
+      "organization": "(주)천년의시작",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-10",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372069",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372069",
+      "title": "GenRank.com 개발·영상 공모전 2027",
+      "organization": "주식회사 어크로스",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-11",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-371996",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/371996",
+      "title": "[총상금 1,000만원] GenRank.com 개발·영상 공모전 2027",
+      "organization": "주식회사 어크로스",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-11",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-371980",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/371980",
+      "title": "제21회 쿨투라 신인상 모집",
+      "organization": "쿨투라",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-371963",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/371963",
+      "title": "EY한영-JA Growth to Professional 2027 대학생 참가자 모집",
+      "organization": "사단법인제이에이코리아",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-371962",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/371962",
+      "title": "파워그래핀동전패치 단상자 디자인 공모전",
+      "organization": "주식회사 금산패드",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2026-12-30",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-371960",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/371960",
+      "title": "2026 청년 1인가구 건강레시피북 활용 조리 영상 공모전",
+      "organization": "보건복지부",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2026-12-23",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-371943",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/371943",
+      "title": "프뢰벨 가족사랑 공모전",
+      "organization": "프뢰벨",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-01-03",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-371937",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/371937",
+      "title": "아이스크림 중·고등학교 선생님 아이디어 공모전",
+      "organization": "아이스크림미디어",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2027-02-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-371935",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/371935",
+      "title": "[동우농산/그린너트] 팔로워 0명도 OK! 숏폼 크리에이터 모집",
+      "organization": "동우농산",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2026-12-23",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-371932",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/371932",
+      "title": "[환경재단] 함께 쓰는 기후 웹소설 이벤트",
+      "organization": "환경재단",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": "2026-12-31",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308294",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308294",
+      "title": "제2026-4회 IBS 융합과학 연구클러스터 연구직 채용공고",
+      "organization": "기초과학연구원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-08",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308293",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308293",
+      "title": "우체국물류지원단 경인지사 부천, 고양, 안양, 수원사업소 기간제(운전직) 채용 공고",
+      "organization": "(재)우체국물류지원단",
+      "kind": "job",
+      "category": null,
+      "deadline": "2026-12-29",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308281",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308281",
+      "title": "우체국물류지원단 대전지사 기간제(사무직, 육아휴직 대체) 채용 공고",
+      "organization": "(재)우체국물류지원단",
+      "kind": "job",
+      "category": null,
+      "deadline": "2026-12-29",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308272",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308272",
+      "title": "2027년 한국토지주택공사(LH) 체험형 청년인턴 신규채용 공고",
+      "organization": "한국토지주택공사",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2027-01-06",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308180",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308180",
+      "title": "한전KDN(주) 원전사업처 원·발전ICT분야 전문위원 채용공고",
+      "organization": "한전KDN",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-06",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308295",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308295",
+      "title": "범죄피해자 국선전담 계약직 소속변호사 신규채용 재공고(강원권,전북권)",
+      "organization": "대한법률구조공단",
+      "kind": "job",
+      "category": null,
+      "deadline": "2026-12-31",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308292",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308292",
+      "title": "2027년 한국남동발전(주) 별정직(펜싱 감독 및 선수) 채용공고",
+      "organization": "한국남동발전(주)",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-06",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308291",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308291",
+      "title": "2027년 한국남동발전(주) 신입사원 채용공고",
+      "organization": "한국남동발전(주)",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-06",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308290",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308290",
+      "title": "[대전] 충남대학교병원 2026년 12월 영상커뮤니케이션 홍보전담자 직원 채용공고",
+      "organization": "충남대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308289",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308289",
+      "title": "계약직 연구원B(감염병정보통계연구팀) 채용 재공고",
+      "organization": "국립중앙의료원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-04",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308288",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308288",
+      "title": "계약직 주말약사A, B(약제부) 채용 재공고",
+      "organization": "국립중앙의료원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-04",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308287",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308287",
+      "title": "계약직 병동지원-휴직대체(간호부-감염내과) 채용 재공고",
+      "organization": "국립중앙의료원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-04",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308286",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308286",
+      "title": "계약직 간호사-휴직대체(간호부) 채용 재공고",
+      "organization": "국립중앙의료원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-04",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308284",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308284",
+      "title": "계약직 간호사-휴직대체(간호부-외상센터) 및 간호사(간호부) 채용 재공고",
+      "organization": "국립중앙의료원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-04",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308282",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308282",
+      "title": "2026년 12월 화순전남대학교병원 직원(대체근로자) 공개채용 공고",
+      "organization": "전남대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2026-12-29",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308277",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308277",
+      "title": "2027-07(보건직_신경심리레지던트) 채용 공고",
+      "organization": "강원대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308276",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308276",
+      "title": "[KDI국제정책대학원] 2027년 제2차 위촉직 채용 공고(교육행정)",
+      "organization": "KDI국제정책대학원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-06",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "bizinfo-PBLN_000000000128486",
+      "source": "bizinfo",
+      "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128486",
+      "title": "[부산] 동남권 양자센싱 클러스터 조성사업 기술사업화 연구개발과제 모집 공고",
+      "organization": "부산정보산업진흥원",
+      "kind": "program",
+      "category": "startup",
+      "deadline": "2027-01-07",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "bizinfo-PBLN_000000000128470",
+      "source": "bizinfo",
+      "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128470",
+      "title": "2027년 스케일업 기술사업화 프로그램 사업 2단계(R&D지원) 선정 공고",
+      "organization": "한국산업기술진흥원",
+      "kind": "program",
+      "category": "startup",
+      "deadline": "2027-01-08",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-176076",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176076",
+      "title": "2026년 팁스(TIPS) 창업기업 지원계획 수정 공고",
+      "organization": "창업진흥원",
+      "kind": "program",
+      "category": "startup",
+      "deadline": "2026-12-31",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-175783",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=175783",
+      "title": "2026년 중앙부처 및 지자체 창업지원사업 통합공고",
+      "organization": "창업진흥원",
+      "kind": "program",
+      "category": "startup",
+      "deadline": "2026-12-31",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372999",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372999",
+      "title": "[올거나이즈] Sales Manager Internship (6개월 / 정규직 전환형)",
+      "organization": "올거나이즈",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372956",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372956",
+      "title": "[태피툰(Tappytoon)] [캐릭터챗] 영문 에디터 인턴 (전환형)",
+      "organization": "콘텐츠퍼스트",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372949",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372949",
+      "title": "[라카코스메틱스] 베트남 인플루언서 마케팅 인턴",
+      "organization": "라카코스메틱스",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372941",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372941",
+      "title": "[미국인턴/워싱턴] Bridge Law & Associates, PLLC 린우드 법률사무 보조 인턴 채용",
+      "organization": "Bridge Law & Associates, PLLC",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372940",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372940",
+      "title": "[미국인턴/캘리포니아] Entro USA, Inc. 커머스 패션디자인·의류 생산관리 보조 인턴 채용",
+      "organization": "Entro USA, Inc.",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372926",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372926",
+      "title": "[실리콘투] RA 담당자",
+      "organization": "실리콘투",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372921",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372921",
+      "title": "[크라시앙] 일본 SNS/영상 콘텐츠 마케터 (인턴)",
+      "organization": "메디쿼터스",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372920",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372920",
+      "title": "[실리콘투] 리테일 영업담당자 인턴 (러시아)",
+      "organization": "실리콘투",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372892",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372892",
+      "title": "[미국] LA 위치한 여성 캐쥬얼 패션 기업 Import Production Team / 디자인팀 모집",
+      "organization": "Promesa USA",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372878",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372878",
+      "title": "[마케팅] 홍콩 뷰티 온라인 MD 채용연계형 인턴사원 모집",
+      "organization": "주식회사 에이피알",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372849",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372849",
+      "title": "[미국] 직원수 45명 규모의 패션회사 패션 디자이너 / 프로덕션팀 채용",
+      "organization": "Entro USA, Inc.",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372802",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372802",
+      "title": "[더파운더즈] [ANUA] 글로벌 화장품 브랜드컴플라이언스 단기 인턴",
+      "organization": "더파운더즈",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372739",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372739",
+      "title": "[디웨일] [인턴/채용형] B2B 세일즈컨설턴트 및 사업개발",
+      "organization": "디웨일",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372733",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372733",
+      "title": "[인티그레이션] [브랜드팀] [인턴] 어카운트 매니저 (정규직 전환형)",
+      "organization": "인티그레이션",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372688",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372688",
+      "title": "[메드넥스트] 글로벌 디지털 헬스케어 스타트업 CEO 직속 전략 인턴 모집 (한국/일본 근무)",
+      "organization": "메드넥스트",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372663",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372663",
+      "title": "뉴믹스 글로벌(대만) 인플루언서 마케팅 인턴 (6개월)",
+      "organization": "그란데클립 에프앤비 유한책임회사",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372654",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372654",
+      "title": "[DESILO] HR Operation Intern",
+      "organization": "DESILO",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372638",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372638",
+      "title": "[CS] 국내 CX 운영/기획 채용연계형 인턴사원 모집",
+      "organization": "주식회사 에이피알",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372627",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372627",
+      "title": "[오늘의집] 이천물류센터 입출고 관리자 (전환형 인턴)",
+      "organization": "버킷플레이스",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372591",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372591",
+      "title": "[미국인턴/네브래스카] DS Ofood 오마하 경영관리부 인턴 채용",
+      "organization": "DS Ofood",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372590",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372590",
+      "title": "[미국인턴/캘리포니아] PHIL Inter Pharma USA 창고·생산 인턴 채용 (공항 픽업·초기 숙소 제공)",
+      "organization": "PHIL Inter Pharma USA",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372587",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372587",
+      "title": "[미국인턴/캘리포니아] Joyce Food Distribution Inc. 풀러턴 세일즈 부서 업무보조 인턴 채용",
+      "organization": "Joyce Food Distribution Inc.",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372586",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372586",
+      "title": "[미국인턴/캘리포니아] KT Express 가디나 수출입 오퍼레이터·현장 창고 인턴 채용",
+      "organization": "KT Express",
+      "kind": "job",
+      "category": "intern",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372980",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372980",
+      "title": "[라이드플럭스] 자율주행 플랫폼 기구 설계 엔지니어 모집 (채용연계형 인턴/신입)",
+      "organization": "라이드플럭스",
+      "kind": "job",
+      "category": "entry",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372937",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372937",
+      "title": "[클로버추얼패션 (CLO Virtual Fashion)] Software Engineer (Cloth Simulation / Game Runtime), Marvelous Desig",
+      "organization": "클로버추얼패션",
+      "kind": "job",
+      "category": "entry",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372916",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372916",
+      "title": "[실리콘투] 오프라인 MD (moida Italy RM) (경력 무관)",
+      "organization": "실리콘투",
+      "kind": "job",
+      "category": "entry",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372895",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372895",
+      "title": "[아이알큐더스] 사내 IT 시스템 운영·지원 (신입~3년)",
+      "organization": "아이알큐더스",
+      "kind": "job",
+      "category": "entry",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372888",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372888",
+      "title": "[ASM] Field Service Engineer(New graduates/Pyeongtaek)",
+      "organization": "에이에스엠케이",
+      "kind": "job",
+      "category": "entry",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372881",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372881",
+      "title": "[올릿] 태국 마케터/MD (경력/신입)",
+      "organization": "올릿",
+      "kind": "job",
+      "category": "entry",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372862",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372862",
+      "title": "[Siemens Electronic Design Automation] Account Manager",
+      "organization": "한국지멘스일렉트로닉디자인오토메이션",
+      "kind": "job",
+      "category": "entry",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372841",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372841",
+      "title": "학산문화사 제4회 장르불문 웹툰 공모전",
+      "organization": "학산문화사",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-180022",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180022",
+      "title": "호서대학교 서울창업보육센터 신규입주모집 공고",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-180012",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180012",
+      "title": "2027년 서귀포시 스타트업타운(STARTUPTOWN) 입주기업 3기 모집 ( ~ 01/03 까지)",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-180002",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180002",
+      "title": "중앙대학교 지역연계 창업역량 강화 프로그램 참가팀 모집",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-180004",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180004",
+      "title": "[강동구 청년해냄센터] 취약분야 상시 컨설팅 1월 참가자 모집 공고",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-180005",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180005",
+      "title": "2026 실험실 창업기업 투자유치 역량 고도화 데모데이 투자자 모집",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-180007",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180007",
+      "title": "홍익대학교(세종) 지역 청년&학생 창업 부트캠프「HIVE : Local Value Creator」 신청자 모집",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-180003",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180003",
+      "title": "2027년 창원시 1인창조기업지원센터 입주기업 모집 공고",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-180011",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180011",
+      "title": "2027년 ICT 학점연계 프로젝트 인턴십 참여 기업 모집",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179997",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179997",
+      "title": "동작구 청석창업지원센터 공유오피스 입주기업(창업자 및 예비창업자) 모집 공고",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179991",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179991",
+      "title": "2027. 야탑유스센터 청년성장지원『이룸』카페 초기창업팀 모집",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179976",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179976",
+      "title": "(상시) 한전KDN 서울본부 창업지원공간 'KDN 이음밸리' 입주기업 모집",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179910",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179910",
+      "title": "동국대학교 창업보육센터(서울) 신규 입주기업 모집 공고",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179985",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179985",
+      "title": "국민대학교 AX-Startup 부트캠프 3기 참가자 모집(AI 실무교육)",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179980",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179980",
+      "title": "2027년 안양산업진흥원 제1차 신규 입주기업 모집 공고",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179969",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179969",
+      "title": "2027년 서울창업성장센터 운영사업 입주기업 모집 공고",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179930",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179930",
+      "title": "충북대학교 『글로벌(G)테크벤처센터(BI) 』 입주기업 모집",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179938",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179938",
+      "title": "2026년 한라대학교 창업보육센터 12월 신규입주기업 모집 공고",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179935",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179935",
+      "title": "2026 예비창업패키지 INU 창업준비 아카데미(2기) 교육생 모집공고",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179920",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179920",
+      "title": "2027년 창업혁신공간 남서부권(안양) 신규 입주기업 모집",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179921",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179921",
+      "title": "2026년「스마트제조창업 팩토리관」입주기업 추가 모집 공고",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179853",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179853",
+      "title": "[강동구 청년해냄센터] 취약분야 상시 컨설팅 12월 참가자 모집 공고",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179866",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179866",
+      "title": "[안양대학교 창업보육센터] 2026년 하반기 신규 입주기업 모집",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179704",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179704",
+      "title": "2026년 청주미래누리터(공공지식산업센터) 입주기업 모집공고",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179685",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179685",
+      "title": "2027년 청년농산업 창업지원센터 보육생 모집",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179656",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179656",
+      "title": "[대전창조경제혁신센터] 2026년 웰컴 스테이 지원사업 참여기업 모집 재공고",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-179595",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179595",
+      "title": "2026년 충청남도 로컬 창업 특화 교육생 모집",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-178489",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178489",
+      "title": "[제주창조경제혁신센터]「상시매칭 오픈이노베이션 플랫폼」수요기업 및 스타트업 상시 모집",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-178527",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178527",
+      "title": "[안양대학교 창업보육센터] 2026년 하반기 신규 입주기업 모집",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-178453",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178453",
+      "title": "[영산대학교 창업보육센터] 2026년 신규입주기업 모집 공고",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-178445",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445",
+      "title": "2026년 서울 기후테크 기업 및 예비창업자를 위한 멘토링 지원사업 안내",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "kstartup-178214",
+      "source": "kstartup",
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178214",
+      "title": "한국폴리텍Ⅱ대학 창업보육센터 입주기업 상시 모집",
+      "organization": "",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-113011",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=113011",
+      "title": "대성 AI영상광고 공모전",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-112768",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112768",
+      "title": "가지고 있던 원고, 복붙했더니 내 책이 나왔다!",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-112589",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112589",
+      "title": "뉴테이크 AI 영상 공모전 - NEW TAKE ON AI",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-112588",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112588",
+      "title": "창업천재를 찾습니다. 3억원의 주인공이 되세요",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-112262",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112262",
+      "title": "폰트 출시 기념 ㅂㅇㅅㅁ 디자인 공모전",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-112240",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112240",
+      "title": "제1회 ALONA 웹소설 공모전",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-112034",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112034",
+      "title": "2026 미미홈 꾸미기 콘테스트 (미미홈꾸)",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-111812",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=111812",
+      "title": "공모전 준비 중이라면? AI 교정 서비스 [교정의 신]과 함께!",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-110179",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=110179",
+      "title": "7th Da-Ho Award Asian International Short Film Competition(단편영화 공모전)",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-109996",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=109996",
+      "title": "제4회 현대문학x미래엔 청소년문학상 공모전",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-113048",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=113048",
+      "title": "2027년 iM대학생홍보대사 모집",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-113034",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=113034",
+      "title": "미디어로 지역문제를 해결하다! 2027 대담한제작단 2기 모집",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-113028",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=113028",
+      "title": "2027 상주곶감축제 상주 곶감 디저트 다식 경연대회",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-113026",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=113026",
+      "title": "2027년 청소년기획단(H.A.N.D) 신규 단원 모집",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-113020",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=113020",
+      "title": "밴드 미온수 2기 멤버 모집",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-112998",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112998",
+      "title": "탄소공(Zero)감(減) 비법 공모",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-112995",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112995",
+      "title": "제3회 화성시 영아티스트 콩쿠르 참가자 모집",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-112994",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112994",
+      "title": "(일정 및 내용 수정중) 2027 제11회 ACO 아시아창의력올림피아드 참가자 모집 (말레이시아 쿠알라룸푸르)",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "wevity-112993",
+      "source": "wevity",
+      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112993",
+      "title": "VIVID RE:PLAY 2.5 AI 영상 창작 공모전",
+      "organization": "",
+      "kind": "contest",
+      "category": "contest",
+      "deadline": null,
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308275",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308275",
+      "title": "2027-06(보건직_임상심리레지던트) 채용 공고",
+      "organization": "강원대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308274",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308274",
+      "title": "2027-05(대체근로자) 채용 공고",
+      "organization": "강원대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308273",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308273",
+      "title": "2027-04(업무협력직) 채용 공고",
+      "organization": "강원대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308271",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308271",
+      "title": "2027-03(일반직·원무직) 채용 공고",
+      "organization": "강원대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308270",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308270",
+      "title": "한전KPS 월성3사업소 26년도 제4차 단기노무원 채용",
+      "organization": "한전KPS(주)",
+      "kind": "job",
+      "category": null,
+      "deadline": "2026-12-24",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308268",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308268",
+      "title": "2027-02(약무직) 채용 공고",
+      "organization": "강원대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308267",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308267",
+      "title": "2027-01(2027년 졸업예정간호사) 채용 공고",
+      "organization": "강원대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308266",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308266",
+      "title": "[제27-03-01호]한국해양과학기술원 2027년 1차 직원(육아휴직 대체인력) 채용",
+      "organization": "한국해양과학기술원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-06",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308265",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308265",
+      "title": "[대구보훈병원] 의사직(소화기내과, 호흡기내과, 순환기내과, 응급의학과, 외과, 비뇨의학과, 입원전담의) 채용 공고",
+      "organization": "한국보훈복지의료공단",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-12",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "linkareer-372659",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/372659",
+      "title": "[NAVER CLOUD] 실시간 음성 대화 모델 기술 연구 (체험형 인턴)",
+      "organization": "NAVER",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2026-12-30",
       "lastSeen": "2026-12-22"
     },
     {
@@ -1563,523 +3917,6 @@
       "lastSeen": "2026-12-22"
     },
     {
-      "id": "linkareer-372710",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372710",
-      "title": "탄소공(Zero)감(減) 비법 공모",
-      "organization": "서울특별시 도봉구",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-18",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372701",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372701",
-      "title": "시민의회 활성화 프로젝트 공모전",
-      "organization": "시민의회전국포럼",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-31",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372700",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372700",
-      "title": "제1회 포천백운계곡 동장군축제 전국어린이 그림대회 공모전",
-      "organization": "희망싹협동조합",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-15",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372699",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372699",
-      "title": "2027 제주들불축제 전국 아이디어 공모",
-      "organization": "제주들불축제사무국",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-28",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372692",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372692",
-      "title": "2027 국제청소년환경미디어콘테스트",
-      "organization": "FEE KOREA",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-02-26",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372691",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372691",
-      "title": "제15회 디아스포라영화제 출품작 공모",
-      "organization": "인천광역시",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-15",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372690",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372690",
-      "title": "2027 고래마라톤",
-      "organization": "울산광역시 남구육상연맹",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-04-11",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372681",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372681",
-      "title": "2027 상주곶감축제 상주 곶감 디저트 다식 경연대회",
-      "organization": "상주시",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-31",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372636",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372636",
-      "title": "[사단법인 한국학교발명협회] 2027 제11회 ACO 아시아창의력올림피아드 참가자 모집 (말레이시아 쿠알라룸푸르)",
-      "organization": "사단법인 한국학교발명협회",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-10",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372611",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372611",
-      "title": "대성 AI영상광고 공모전",
-      "organization": "대성히트에너시스",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-17",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372551",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372551",
-      "title": "2026 부산형 앵커 대학생 AI 홍보 콘텐츠 공모전",
-      "organization": "부산앵커센터",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-15",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372531",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372531",
-      "title": "제5회 서울예술상 스팍 포커스상 후보작 공모",
-      "organization": "서울문화재단",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-05",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372522",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372522",
-      "title": "제3회 화성시 영아티스트 콩쿠르 참가자 모집",
-      "organization": "(사)도이치음악협회",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-03-07",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372407",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372407",
-      "title": "(18만원-돈의 설계자 시즌1. 가칭)을 위한 웹툰 캐릭터 & 네이밍 공모전",
-      "organization": "(주)스페이스피플",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-02-25",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372369",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372369",
-      "title": "2027년 혜안재단 제2기 미래장학생 모집",
-      "organization": "재단법인 혜안재단",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-20",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372277",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372277",
-      "title": "DEEPX NPU Physical AI Challenge 2027 (Make it Real)",
-      "organization": "과학기술정보통신부, NC AI, KTNF, 메가존, AiMX, 스카이칩스, 스마트인재개발원",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-08",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372275",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372275",
-      "title": "2026 Winter | 제4회 ICANEWS 국제 논문대회",
-      "organization": "ICANEWS Global Research",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-27",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372238",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372238",
-      "title": "[VIVID] AI 영상 창작 공모전 RE:PLAY 2.5 (총상금 800만원)",
-      "organization": "ARKaiN(아캐인)",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-11",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372231",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372231",
-      "title": "2027년 서귀포시 스타트업타운 입주기업 3기 모집 (~01/03)",
-      "organization": "재단법인 넥스트챌린지",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-03",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372228",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372228",
-      "title": "청년이음 | 서천 청년정책 아이디어 공모전",
-      "organization": "서천군",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-25",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372188",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372188",
-      "title": "2026 남이섬 AI 영상 광고 숏폼 겨울 공모전",
-      "organization": "남이섬",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-31",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372187",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372187",
-      "title": "DEEPX NPU Physical AI Challenge 2027 (Make it Real)",
-      "organization": "(주)딥엑스",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-08",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372183",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372183",
-      "title": "영월문화관광재단 CI 로고 디자인 공모전",
-      "organization": "링커리어",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-12",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372178",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372178",
-      "title": "[주한 네덜란드 대사관] 네덜란드인 박연 조선 도착 400주년 기념 로고 디자인 공모전",
-      "organization": "주한 네덜란드 대사관",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-15",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372177",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372177",
-      "title": "[주한이스라엘대사관] 마스코트 캐릭터 공모전",
-      "organization": "주한이스라엘대사관",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-15",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372136",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372136",
-      "title": "[동우농산/그린너트] 팔로워 0명도 OK! 숏폼 크리에이터 모집",
-      "organization": "동우농산(주)",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-23",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372086",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372086",
-      "title": "2026, 2027 브릴리언트 인터내셔널 뮤직 콩쿠르",
-      "organization": "브릴리언트 인터내셔널 뮤직 콩쿠르",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-23",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372084",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372084",
-      "title": "인간관계 유통기한",
-      "organization": "루프웍스",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-24",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372082",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372082",
-      "title": "2026학년도 나는 이렇게 공부했다! 회계·세법 비밀 노트 공모전",
-      "organization": "세종사이버대학교",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-31",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372079",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372079",
-      "title": "2027년도 종로청년창업센터 입주기업 모집 안내",
-      "organization": "종로구",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-22",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372078",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372078",
-      "title": "2027 YRE '청소년 환경 리포터' 한국 콘테스트",
-      "organization": "재단법인환경교육재단한국사무소",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-02-26",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372076",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372076",
-      "title": "프뢰벨 창립 50주년 기념 가족사랑 공모전",
-      "organization": "프뢰벨",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-03",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372075",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372075",
-      "title": "TH ENM 걸그룹 오디션",
-      "organization": "TH ENM",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-28",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372074",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372074",
-      "title": "'숏~폼나는 빙판생활' 숏폼 공모전",
-      "organization": "서울특별시체육회",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-02-09",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372072",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372072",
-      "title": "2027년 1월 시인투데이 월간 작품상·신인상 공모",
-      "organization": "한국문예미디어",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-20",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372071",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372071",
-      "title": "[부산국제단편영화제] 오퍼레이션 키노 16기 참가자 모집",
-      "organization": "부산국제단편영화제",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-27",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372070",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372070",
-      "title": "제25회 시작신인상 공모전",
-      "organization": "(주)천년의시작",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-10",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372069",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372069",
-      "title": "GenRank.com 개발·영상 공모전 2027",
-      "organization": "주식회사 어크로스",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-11",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-371996",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371996",
-      "title": "[총상금 1,000만원] GenRank.com 개발·영상 공모전 2027",
-      "organization": "주식회사 어크로스",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-11",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-371980",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371980",
-      "title": "제21회 쿨투라 신인상 모집",
-      "organization": "쿨투라",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-05",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-371963",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371963",
-      "title": "EY한영-JA Growth to Professional 2027 대학생 참가자 모집",
-      "organization": "사단법인제이에이코리아",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-03",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-371962",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371962",
-      "title": "파워그래핀동전패치 단상자 디자인 공모전",
-      "organization": "주식회사 금산패드",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-30",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-371960",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371960",
-      "title": "2026 청년 1인가구 건강레시피북 활용 조리 영상 공모전",
-      "organization": "보건복지부",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-23",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-371943",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371943",
-      "title": "프뢰벨 가족사랑 공모전",
-      "organization": "프뢰벨",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-03",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-371937",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371937",
-      "title": "아이스크림 중·고등학교 선생님 아이디어 공모전",
-      "organization": "아이스크림미디어",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-02-05",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-371935",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371935",
-      "title": "[동우농산/그린너트] 팔로워 0명도 OK! 숏폼 크리에이터 모집",
-      "organization": "동우농산",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-23",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-371932",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371932",
-      "title": "[환경재단] 함께 쓰는 기후 웹소설 이벤트",
-      "organization": "환경재단",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-31",
-      "lastSeen": "2026-12-22"
-    },
-    {
       "id": "linkareer-371896",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/371896",
@@ -2344,28 +4181,6 @@
       "lastSeen": "2026-12-22"
     },
     {
-      "id": "bizinfo-PBLN_000000000128486",
-      "source": "bizinfo",
-      "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128486",
-      "title": "[부산] 동남권 양자센싱 클러스터 조성사업 기술사업화 연구개발과제 모집 공고",
-      "organization": "부산정보산업진흥원",
-      "kind": "program",
-      "category": "startup",
-      "deadline": "2027-01-07",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "bizinfo-PBLN_000000000128470",
-      "source": "bizinfo",
-      "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128470",
-      "title": "2027년 스케일업 기술사업화 프로그램 사업 2단계(R&D지원) 선정 공고",
-      "organization": "한국산업기술진흥원",
-      "kind": "program",
-      "category": "startup",
-      "deadline": "2027-01-08",
-      "lastSeen": "2026-12-22"
-    },
-    {
       "id": "bizinfo-PBLN_000000000128456",
       "source": "bizinfo",
       "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128456",
@@ -2374,94 +4189,6 @@
       "kind": "program",
       "category": "startup",
       "deadline": "2027-02-26",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-176076",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=176076",
-      "title": "2026년 팁스(TIPS) 창업기업 지원계획 수정 공고",
-      "organization": "창업진흥원",
-      "kind": "program",
-      "category": "startup",
-      "deadline": "2026-12-31",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-175783",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=175783",
-      "title": "2026년 중앙부처 및 지자체 창업지원사업 통합공고",
-      "organization": "창업진흥원",
-      "kind": "program",
-      "category": "startup",
-      "deadline": "2026-12-31",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372638",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372638",
-      "title": "[CS] 국내 CX 운영/기획 채용연계형 인턴사원 모집",
-      "organization": "주식회사 에이피알",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372627",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372627",
-      "title": "[오늘의집] 이천물류센터 입출고 관리자 (전환형 인턴)",
-      "organization": "버킷플레이스",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372591",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372591",
-      "title": "[미국인턴/네브래스카] DS Ofood 오마하 경영관리부 인턴 채용",
-      "organization": "DS Ofood",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372590",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372590",
-      "title": "[미국인턴/캘리포니아] PHIL Inter Pharma USA 창고·생산 인턴 채용 (공항 픽업·초기 숙소 제공)",
-      "organization": "PHIL Inter Pharma USA",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372587",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372587",
-      "title": "[미국인턴/캘리포니아] Joyce Food Distribution Inc. 풀러턴 세일즈 부서 업무보조 인턴 채용",
-      "organization": "Joyce Food Distribution Inc.",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372586",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372586",
-      "title": "[미국인턴/캘리포니아] KT Express 가디나 수출입 오퍼레이터·현장 창고 인턴 채용",
-      "organization": "KT Express",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
       "lastSeen": "2026-12-22"
     },
     {
@@ -2729,153 +4456,10 @@
       "lastSeen": "2026-12-22"
     },
     {
-      "id": "kstartup-180002",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180002",
-      "title": "중앙대학교 지역연계 창업역량 강화 프로그램 참가팀 모집",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-180004",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180004",
-      "title": "[강동구 청년해냄센터] 취약분야 상시 컨설팅 1월 참가자 모집 공고",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-180005",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180005",
-      "title": "2026 실험실 창업기업 투자유치 역량 고도화 데모데이 투자자 모집",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-180007",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180007",
-      "title": "홍익대학교(세종) 지역 청년&학생 창업 부트캠프「HIVE : Local Value Creator」 신청자 모집",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
       "id": "kstartup-180008",
       "source": "kstartup",
       "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180008",
       "title": "2027년도 종로청년창업센터 입주기업 모집 안내",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-180003",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180003",
-      "title": "2027년 창원시 1인창조기업지원센터 입주기업 모집 공고",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-180011",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180011",
-      "title": "2027년 ICT 학점연계 프로젝트 인턴십 참여 기업 모집",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179997",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179997",
-      "title": "동작구 청석창업지원센터 공유오피스 입주기업(창업자 및 예비창업자) 모집 공고",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179991",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179991",
-      "title": "2027. 야탑유스센터 청년성장지원『이룸』카페 초기창업팀 모집",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179976",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179976",
-      "title": "(상시) 한전KDN 서울본부 창업지원공간 'KDN 이음밸리' 입주기업 모집",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179910",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179910",
-      "title": "동국대학교 창업보육센터(서울) 신규 입주기업 모집 공고",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179985",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179985",
-      "title": "국민대학교 AX-Startup 부트캠프 3기 참가자 모집(AI 실무교육)",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179980",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179980",
-      "title": "2027년 안양산업진흥원 제1차 신규 입주기업 모집 공고",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179969",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179969",
-      "title": "2027년 서울창업성장센터 운영사업 입주기업 모집 공고",
       "organization": "",
       "kind": "program",
       "category": "startup",
@@ -2894,362 +4478,10 @@
       "lastSeen": "2026-12-22"
     },
     {
-      "id": "kstartup-179930",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179930",
-      "title": "충북대학교 『글로벌(G)테크벤처센터(BI) 』 입주기업 모집",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179938",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179938",
-      "title": "2026년 한라대학교 창업보육센터 12월 신규입주기업 모집 공고",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179935",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179935",
-      "title": "2026 예비창업패키지 INU 창업준비 아카데미(2기) 교육생 모집공고",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179920",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179920",
-      "title": "2027년 창업혁신공간 남서부권(안양) 신규 입주기업 모집",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179921",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179921",
-      "title": "2026년「스마트제조창업 팩토리관」입주기업 추가 모집 공고",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179853",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179853",
-      "title": "[강동구 청년해냄센터] 취약분야 상시 컨설팅 12월 참가자 모집 공고",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179866",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179866",
-      "title": "[안양대학교 창업보육센터] 2026년 하반기 신규 입주기업 모집",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179704",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179704",
-      "title": "2026년 청주미래누리터(공공지식산업센터) 입주기업 모집공고",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179685",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179685",
-      "title": "2027년 청년농산업 창업지원센터 보육생 모집",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179656",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179656",
-      "title": "[대전창조경제혁신센터] 2026년 웰컴 스테이 지원사업 참여기업 모집 재공고",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-179595",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179595",
-      "title": "2026년 충청남도 로컬 창업 특화 교육생 모집",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-178489",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178489",
-      "title": "[제주창조경제혁신센터]「상시매칭 오픈이노베이션 플랫폼」수요기업 및 스타트업 상시 모집",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-178527",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178527",
-      "title": "[안양대학교 창업보육센터] 2026년 하반기 신규 입주기업 모집",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-178453",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178453",
-      "title": "[영산대학교 창업보육센터] 2026년 신규입주기업 모집 공고",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-178445",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178445",
-      "title": "2026년 서울 기후테크 기업 및 예비창업자를 위한 멘토링 지원사업 안내",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "kstartup-178214",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=178214",
-      "title": "한국폴리텍Ⅱ대학 창업보육센터 입주기업 상시 모집",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-113011",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=113011",
-      "title": "대성 AI영상광고 공모전",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-112768",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112768",
-      "title": "가지고 있던 원고, 복붙했더니 내 책이 나왔다!",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
       "id": "wevity-112682",
       "source": "wevity",
       "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112682",
       "title": "한국벤처투자 스타트업에 날개를 대국민 AI 영상 공모전",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-112589",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112589",
-      "title": "뉴테이크 AI 영상 공모전 - NEW TAKE ON AI",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-112588",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112588",
-      "title": "창업천재를 찾습니다. 3억원의 주인공이 되세요",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-112262",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112262",
-      "title": "폰트 출시 기념 ㅂㅇㅅㅁ 디자인 공모전",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-112240",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112240",
-      "title": "제1회 ALONA 웹소설 공모전",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-112034",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112034",
-      "title": "2026 미미홈 꾸미기 콘테스트 (미미홈꾸)",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-111812",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=111812",
-      "title": "공모전 준비 중이라면? AI 교정 서비스 [교정의 신]과 함께!",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-110179",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=110179",
-      "title": "7th Da-Ho Award Asian International Short Film Competition(단편영화 공모전)",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-109996",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=109996",
-      "title": "제4회 현대문학x미래엔 청소년문학상 공모전",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-113028",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=113028",
-      "title": "2027 상주곶감축제 상주 곶감 디저트 다식 경연대회",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-113026",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=113026",
-      "title": "2027년 청소년기획단(H.A.N.D) 신규 단원 모집",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-113020",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=113020",
-      "title": "밴드 미온수 2기 멤버 모집",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-112995",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112995",
-      "title": "제3회 화성시 영아티스트 콩쿠르 참가자 모집",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-112994",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112994",
-      "title": "(일정 및 내용 수정중) 2027 제11회 ACO 아시아창의력올림피아드 참가자 모집 (말레이시아 쿠알라룸푸르)",
-      "organization": "",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "wevity-112993",
-      "source": "wevity",
-      "sourceUrl": "https://www.wevity.com/index_university.php?c=find&s=_university&gbn=view&ix=112993",
-      "title": "VIVID RE:PLAY 2.5 AI 영상 창작 공모전",
       "organization": "",
       "kind": "contest",
       "category": "contest",
@@ -3375,28 +4607,6 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-03-18",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-372165",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372165",
-      "title": "[한국학중앙연구원] 2027년도 한국학중앙연구원 한국학대학원 교학실 청년인턴 채용 공고",
-      "organization": "한국학중앙연구원",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-24",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-372064",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372064",
-      "title": "[알씨아이파이낸셜서비스코리아(주)] [인턴] 준법감시본부 (Legal&Compliance) 어시스턴트",
-      "organization": "알씨아이파이낸셜서비스코리아(주)",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-22",
       "lastSeen": "2026-12-21"
     },
     {
@@ -3664,17 +4874,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-371462",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371462",
-      "title": "[SM엔터테인먼트] HR 인턴십 모집",
-      "organization": "SM엔터테인먼트",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-22",
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-371461",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/371461",
@@ -3749,17 +4948,6 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-31",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-371337",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371337",
-      "title": "[텔레투게더] 2027년 동계 브랜딩·전략기획 인턴 모집",
-      "organization": "텔레투게더",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-22",
       "lastSeen": "2026-12-21"
     },
     {
@@ -4170,17 +5358,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-370583",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/370583",
-      "title": "[한국학중앙연구원] 2027년도 한국학대학원 교학실 청년인턴 채용 공고",
-      "organization": "한국학중앙연구원",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-24",
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-370576",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/370576",
@@ -4280,17 +5457,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-370341",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/370341",
-      "title": "[네이버웹툰] 캐릭터 AI 모델 기획 및 테스트 (체험형 인턴)",
-      "organization": "네이버웹툰",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-22",
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-370281",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/370281",
@@ -4335,28 +5501,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-370131",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/370131",
-      "title": "[대한법률구조공단] 평택출장소 청년인턴 공개경쟁 채용",
-      "organization": "대한법률구조공단",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-24",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-370123",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/370123",
-      "title": "[크몽] 2027 개발 인턴 채용(정규직 전환형)",
-      "organization": "크몽",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-22",
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-370059",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/370059",
@@ -4365,17 +5509,6 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-27",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-370001",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/370001",
-      "title": "[한국환경연구원] 2026년 제19차 인턴직 채용공고",
-      "organization": "한국환경연구원",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-22",
       "lastSeen": "2026-12-21"
     },
     {
@@ -4398,17 +5531,6 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-369978",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/369978",
-      "title": "[강원랜드] 2027년 하이원 글로벌 아카데미 체험형인턴 모집 공고",
-      "organization": "강원랜드",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-22",
       "lastSeen": "2026-12-21"
     },
     {
@@ -4563,39 +5685,6 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2026-12-23",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-372313",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372313",
-      "title": "[대성산업] IT솔루션영업본부 MCS영업2팀 신입/경력 채용",
-      "organization": "대성산업",
-      "kind": "job",
-      "category": "entry",
-      "deadline": "2026-12-22",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-372307",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372307",
-      "title": "[대성산업] FA솔루션영업본부 하이드로릭솔루션팀 신입/경력 채용",
-      "organization": "대성산업",
-      "kind": "job",
-      "category": "entry",
-      "deadline": "2026-12-22",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-372302",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372302",
-      "title": "[대성산업] FA솔루션영업본부_로보틱스솔루션팀 신입/경력 채용",
-      "organization": "대성산업",
-      "kind": "job",
-      "category": "entry",
-      "deadline": "2026-12-22",
       "lastSeen": "2026-12-21"
     },
     {
@@ -5688,17 +6777,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-371446",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371446",
-      "title": "한솔제지 제9회 인스퍼 어워드 (9th INSPER Awards)",
-      "organization": "한솔제지(주)",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-02-04",
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-371415",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/371415",
@@ -6117,17 +7195,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-370716",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/370716",
-      "title": "춘천시공연예술창업지원센터 4기 입주기업 모집",
-      "organization": "춘천문화재단",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-22",
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-370697",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/370697",
@@ -6488,17 +7555,6 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-24",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-369682",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/369682",
-      "title": "커뮤니버시티 AI 공모전 (우리 삶 속의 열린 대학, AI로 보고 듣고 디자인 하다)",
-      "organization": "전남대학교 앵커사업단",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-22",
       "lastSeen": "2026-12-21"
     },
     {
@@ -7118,17 +8174,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-367813",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/367813",
-      "title": "CICA 미술관 국제전 “Nature 202CICA 미술관 국제전 “Nature 2027” 공모7” 공모",
-      "organization": "CICA 미술관",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-22",
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-367810",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/367810",
@@ -7148,17 +8193,6 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-367619",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/367619",
-      "title": "우리 삶 속의 ⌜생명과 돌봄⌟ 이야기 공모전",
-      "organization": "가톨릭꽃동네대학교",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-22",
       "lastSeen": "2026-12-21"
     },
     {
@@ -7599,17 +8633,6 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2026-12-24",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-365596",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/365596",
-      "title": "[그린대로] AI 서비스 오픈 기념 이벤트",
-      "organization": "크리스피드",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-22",
       "lastSeen": "2026-12-21"
     },
     {
@@ -8259,17 +9282,6 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-08",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-352396",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/352396",
-      "title": "[국토연구원] 연구과제 상시 제안 이벤트",
-      "organization": "국토연구원",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-22",
       "lastSeen": "2026-12-21"
     },
     {
@@ -9576,17 +10588,6 @@
       "sourceUrl": "https://linkareer.com/activity/370172",
       "title": "광고 사업 운영 인턴",
       "organization": "뤼튼테크놀로지스",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-370163",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/370163",
-      "title": "[크라시앙] 일본 SNS/영상 콘텐츠 마케터 (인턴)",
-      "organization": "메디쿼터스",
       "kind": "job",
       "category": "intern",
       "deadline": null,
@@ -11111,12 +12112,57 @@
       "lastSeen": "2026-12-21"
     }
   ],
-  "candidateUpdatedAt": "2026-12-22T00:06:17.700Z",
+  "candidateUpdatedAt": "2026-12-22T23:59:49.276Z",
   "candidateDecisions": [
     {
       "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128454",
       "decidedAt": "2026-12-22",
       "category": "out-of-scope"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/372991",
+      "decidedAt": "2026-12-23",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/372842",
+      "decidedAt": "2026-12-23",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/372806",
+      "decidedAt": "2026-12-23",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/372646",
+      "decidedAt": "2026-12-23",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/372864",
+      "decidedAt": "2026-12-23",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/372689",
+      "decidedAt": "2026-12-23",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/372165",
+      "decidedAt": "2026-12-23",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/370583",
+      "decidedAt": "2026-12-23",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/370131",
+      "decidedAt": "2026-12-23",
+      "category": "duplicate-verified"
     }
   ]
 }
