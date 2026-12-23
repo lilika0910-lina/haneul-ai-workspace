@@ -54,10 +54,10 @@ test('online writes, backup import and conditional conflict retry',async()=>{
 test('public browsing is deliberate and does not give access to private tracking',async()=>{
  const publicEnv={...env,OPEN_PUBLIC_FEED:'1'};
  const handler=makeHandler({env:publicEnv,home:async()=>'<head></head>',fetcher:async()=>Response.json(feed),sdk:()=>{throw Error('anonymous may not reach storage');}});
- const page=await handler(req('home'));assert.equal(page.status,200);assert.match(await page.text(),/workspace-public/);
+ const page=await handler(req('home'));assert.equal(page.status,200);assert.equal(page.headers.get('referrer-policy'),'same-origin');assert.match(await page.text(),/workspace-public/);
  assert.equal((await handler(req('feed'))).status,200);
  assert.equal((await handler(req('tracking'))).status,401);
- const loginPage=await handler(req('sign-in'));assert.equal(loginPage.status,200);assert.match(await loginPage.text(),/type="password"/);
+ const loginPage=await handler(req('sign-in'));assert.equal(loginPage.status,200);assert.equal(loginPage.headers.get('referrer-policy'),'same-origin');assert.match(await loginPage.text(),/type="password"/);
  assert.equal((await handler(req('sign-in',{headers:{authorization:auth}}))).headers.get('location'),'/?owner=1#applications');
 });
 
