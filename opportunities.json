@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T05:05:32.749Z",
+  "updatedAt": "2026-12-23T07:19:29.641Z",
   "items": [
     {
       "id": "cloud-kream-30005821",
@@ -93,17 +93,17 @@
       "track": "공공·행정",
       "deadline": "2026-12-24",
       "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308007",
-      "summary": "서울·대구·부산·광주 행정 보조와 서울 연구·IT·정보보호 보조 직무.",
+      "summary": "일반전형 12명 중 광주지사 행정 보조 5명. 보험 청구심사 등 지사 행정 지원. 2027.1.13~7.12, 6개월 계약, 정규직 전환 없음.",
       "eligibility": "임용일 기준 만 18~34세이고 2027년 1월 13일부터 근무 가능해야 함.",
-      "closingEvidence": "공식 상세 공고에서 마감 2026-12-24 확인.",
-      "verifiedAt": "2026-12-21",
+      "closingEvidence": "공식 채용포털 및 ALIO 첨부 공고문 2쪽: 12/10 16:00~12/24 18:00.",
+      "verifiedAt": "2026-12-23",
       "tags": [
         "인턴",
         "공공·행정"
       ],
       "education": "학력무관",
       "preferred": "청년·지역인재·취업지원대상자 등 직무별 가점",
-      "submission": "기관 홈페이지 온라인 접수",
+      "submission": "기관 채용포털에서 본인확인·온라인 지원서 작성. 별도 지원서 파일 없음.",
       "zeroExperience": true,
       "regionalTalent": [
         {
@@ -115,12 +115,19 @@
       "applicationMethod": "online",
       "applicationMaterials": [
         {
-          "label": "채용공고문",
+          "label": "채용공고문(직무기술서 포함)",
           "url": "https://www.alio.go.kr/download/download.json?fileNo=3093903",
-          "format": "pdf",
-          "type": "guide"
+          "type": "guide",
+          "format": "pdf"
+        },
+        {
+          "label": "공식 온라인 지원 페이지",
+          "url": "https://recruit.posid.or.kr/RLISTV.inbus?idx=1&seq=R27001&type=0",
+          "type": "form",
+          "format": "other"
         }
-      ]
+      ],
+      "closeTime": "18:00"
     },
     {
       "id": "cloud-lotte-22030308",
@@ -350,7 +357,7 @@
       "track": "공공·행정",
       "deadline": "2026-12-30",
       "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308092",
-      "verifiedAt": "2026-12-21",
+      "verifiedAt": "2026-12-23",
       "tags": [
         "인턴",
         "공공·행정"
@@ -367,20 +374,26 @@
         {
           "label": "입사지원서 참고 이미지",
           "url": "https://www.alio.go.kr/download/download.json?fileNo=3094899",
-          "format": "jpg",
-          "type": "form"
+          "type": "form",
+          "format": "jpg"
         },
         {
-          "label": "모집 공고 및 직무기술서",
+          "label": "모집 공고",
           "url": "https://www.alio.go.kr/download/download.json?fileNo=3094619",
-          "format": "pdf",
-          "type": "guide"
+          "type": "guide",
+          "format": "pdf"
         },
         {
           "label": "직무기술서",
           "url": "https://www.alio.go.kr/download/download.json?fileNo=3094621",
-          "format": "pdf",
-          "type": "description"
+          "type": "description",
+          "format": "pdf"
+        },
+        {
+          "label": "공식 온라인 지원 페이지",
+          "url": "https://kotra.applyin.co.kr/jobs/23614",
+          "type": "form",
+          "format": "other"
         }
       ]
     },
@@ -988,10 +1001,19 @@
         "AI"
       ],
       "submission": "온라인 지원.",
-      "verifiedAt": "2026-12-22",
+      "verifiedAt": "2026-12-23",
       "closingEvidence": "공식 상세 공고에서 접수 기간과 2026-12-30 18:00 (한국시간) 마감 확인.",
       "closeTime": "18:00",
-      "preferred": "컴퓨터공학 전공 또는 그에 준하는 이해와 클라우드 사용 경험 우대."
+      "preferred": "컴퓨터공학 전공 또는 그에 준하는 이해와 클라우드 사용 경험 우대.",
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "공식 온라인 지원 페이지",
+          "url": "https://recruit.navercloudcorp.com/rcrt/view.do?annoId=30005848",
+          "type": "form",
+          "format": "other"
+        }
+      ]
     },
     {
       "id": "cloud-alio-308244",
@@ -1178,7 +1200,16 @@
       "preferred": "금융·클라우드·AI 리서치, 콘텐츠 기획, AI 업무 자동화 경험",
       "submission": "온라인 지원, 서류 통과 후 사전과제 및 인터뷰",
       "closingEvidence": "공식 ATS에서 12.21~12.30 18:00 및 지원 버튼 확인.",
-      "benefits": "체험형, 정규직 전환 전제 아님"
+      "benefits": "체험형, 정규직 전환 전제 아님",
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "공식 온라인 지원 페이지",
+          "url": "https://recruit.navercloudcorp.com/rcrt/view.do?annoId=30005847",
+          "type": "form",
+          "format": "other"
+        }
+      ]
     },
     {
       "verifiedAt": "2026-12-23",
@@ -1306,6 +1337,216 @@
       "submission": "참가 신청서와 벡터 원본 및 PDF 이메일 제출",
       "benefits": "1등 스마트폰(1,200달러 상당), 2등 태블릿, 3등 무선 이어폰",
       "closingEvidence": "공식 대사관 공고 12.8 게시, 12.31 ICT 24:00 = 1.1 KST 02:00."
+    },
+    {
+      "id": "cloud-kmac-137639",
+      "organization": "한국능률협회컨설팅(KMAC)",
+      "title": "공공부문 리서치·데이터분석 Project Assistant 모집",
+      "category": "entry",
+      "track": "데이터 분석·공공 리서치",
+      "location": "서울 영등포구",
+      "deadline": "2026-12-25",
+      "closeTime": "23:59",
+      "sourceUrl": "https://kmac.recruiter.co.kr/career/jobs/137639",
+      "summary": "공공 에너지 분야 등 프로젝트 자료조사, 분석, 보고서 검수 및 작성 지원.",
+      "eligibility": "학사 학위(졸업예정자 가능), 해외여행 결격사유 없음.",
+      "preferred": "통계학·사회학 관련 전공, 사회조사분석사 및 유관 업무 경험 우대.",
+      "education": "학사 또는 졸업예정",
+      "benefits": "6개월 계약(협의 가능), 세전 월 230만원.",
+      "submission": "온라인 지원서 작성, 서류 및 실무면접. 별도 공식 파일 없음.",
+      "closingEvidence": "공식 ATS 접수 중, 12/16 00:00~12/25 23:59 확인.",
+      "tags": [
+        "데이터 분석",
+        "공공 리서치",
+        "통계",
+        "신입"
+      ],
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "온라인 지원서",
+          "url": "https://kmac.recruiter.co.kr/v1/applicant/write-resume/login?jobnoticeSn=275538&systemKindCode=MRS2",
+          "type": "form",
+          "format": "other"
+        }
+      ],
+      "kind": "job",
+      "zeroExperience": true,
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "cloud-voltup-248126",
+      "organization": "LG유플러스볼트업",
+      "title": "운영 데이터 체험형 인턴 모집",
+      "category": "intern",
+      "track": "데이터 분석·운영",
+      "location": "서울 강남구",
+      "deadline": "2026-12-23",
+      "closeTime": "23:59",
+      "sourceUrl": "https://lgvoltup.career.greetinghr.com/ko/o/248126",
+      "summary": "전기차 충전소 실적·고장 기록 검증, 운영 데이터 관리, 정부 시스템 등록 및 반복업무 개선.",
+      "eligibility": "학력·전공·경력 무관, 스프레드시트 기본 함수·필터 활용 및 주5일 전일근무 가능.",
+      "preferred": "Excel·AI를 활용한 업무 효율화 경험.",
+      "benefits": "3개월 체험형(최대 6개월), 월 약 270만원 세전(중식비와 주휴수당 포함).",
+      "submission": "온라인 입력 및 이력서·경력기술서·포트폴리오 파일 또는 URL 제출. 공개 양식 파일 없음.",
+      "closingEvidence": "공식 ATS 12/23 23:59 마감, 온라인 지원서 확인.",
+      "tags": [
+        "데이터",
+        "운영",
+        "Excel",
+        "AI",
+        "인턴"
+      ],
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "온라인 지원서",
+          "url": "https://lgvoltup.career.greetinghr.com/ko/o/248126/apply",
+          "type": "form",
+          "format": "other"
+        }
+      ],
+      "applicationQuestions": {
+        "sourceUrl": "https://lgvoltup.career.greetinghr.com/ko/o/248126/apply",
+        "instructions": "공식 온라인 지원서에 자기소개서 2문항. 화면에 문항별 글자 제한이 명시되지 않아 임의로 설정하지 않음. 이력서 등은 별도로 파일/URL 제출.",
+        "items": [
+          {
+            "id": "q1",
+            "label": "자기소개서 ① 지원 동기",
+            "prompt": "지금 LG유플러스볼트업을 선택한 이유와 이 직무가 커리어의 전환점인 이유.",
+            "maxChars": null
+          },
+          {
+            "id": "q2",
+            "label": "자기소개서 ② 입사 초기 문제 해결",
+            "prompt": "입사 후 첫 90일 동안 전문성을 활용해 해결할 비즈니스 문제, 구체적인 목표와 기대 효과.",
+            "maxChars": null
+          }
+        ]
+      },
+      "kind": "job",
+      "zeroExperience": true,
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "cloud-shinhan-4182487",
+      "organization": "신한투자증권",
+      "title": "대학생 체험형 인턴사원 공개채용_AI솔루션부",
+      "category": "intern",
+      "track": "AI·데이터 품질",
+      "location": "서울 영등포구 여의도",
+      "deadline": "2027-01-04",
+      "closeTime": "08:00",
+      "sourceUrl": "https://recruit.shinhaninvest.com/recruit/view.do?annoId=4182487",
+      "summary": "콘텐츠 및 서비스 QA, VOC·데이터 검증·오류 보고, QA 자동화와 서비스 지표 모니터링.",
+      "eligibility": "국내외 4년제 대학 재학·휴학·졸업(예정) 및 3개월 이상 근무 가능.",
+      "preferred": "AI·모바일 서비스 QA, 주식투자, Python 개발 경험 우대.",
+      "benefits": "월 세전 230만원, 3개월 인턴 후 연장 협의, 08~17시.",
+      "submission": "공식 채용사이트 온라인 지원. 별도 공개 지원서 파일 없음.",
+      "closingEvidence": "공식 현행 ATS에서 12/22~1/4 08:00 확인.",
+      "tags": [
+        "인턴",
+        "증권",
+        "금융",
+        "AI",
+        "데이터 검증"
+      ],
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "공식 온라인 지원 페이지",
+          "url": "https://recruit.shinhaninvest.com/recruit/view.do?annoId=4182487",
+          "type": "form",
+          "format": "other"
+        }
+      ],
+      "kind": "job",
+      "zeroExperience": true,
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "cloud-alio-308276",
+      "organization": "KDI국제정책대학원",
+      "title": "2027년 제2차 위촉직 채용(교육행정)",
+      "category": "entry",
+      "track": "공공·교육행정",
+      "location": "세종",
+      "deadline": "2027-01-06",
+      "closeTime": "10:00",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308276",
+      "summary": "교육행정 위촉직 1명, 국제협력·입학홍보·동문사업·데이터 관리 및 행정 지원. 임용일~2027.5.31.",
+      "eligibility": "학력·전공 무관, 정년 미만 및 전일제 근무 가능. 공고의 결격사유 확인.",
+      "preferred": "영어능통, 관련 업무 경험, 컴퓨터 활용 우수자. 비수도권 인재 서류 만점 3% 가점.",
+      "benefits": "기간제, 주5일 09~18시, 4대보험.",
+      "submission": "공식 온라인 이력서 및 자기소개서, 별도 파일 없음.",
+      "closingEvidence": "공식 공고문 PDF 접수 12/22~1/6 10:00.",
+      "tags": [
+        "공공기관",
+        "행정",
+        "교육",
+        "지역인재"
+      ],
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "채용공고문",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3096005",
+          "type": "guide",
+          "format": "pdf"
+        },
+        {
+          "label": "교육행정 직무기술서",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3096006",
+          "type": "description",
+          "format": "pdf"
+        }
+      ],
+      "regionalTalent": [
+        {
+          "scope": "noncapital",
+          "mechanism": "bonus",
+          "evidence": "공식 공고문 1쪽: 비수도권 및 이전지역 인재 서류전형 만점 3% 가점(중복 가점 규칙 적용)."
+        }
+      ],
+      "kind": "job",
+      "zeroExperience": true,
+      "verifiedAt": "2026-12-23"
+    },
+    {
+      "id": "cloud-kiwoomcapital-24046",
+      "kind": "job",
+      "category": "intern",
+      "organization": "키움캐피탈",
+      "title": "신입사원 공개채용(채용형 인턴)",
+      "location": "서울 영등포구 여의도",
+      "track": "금융·경영관리",
+      "deadline": "2027-01-03",
+      "closeTime": "23:59",
+      "sourceUrl": "https://kiwoomcapital.applyin.co.kr/jobs/24046",
+      "summary": "투자금융, 기업금융, 경영관리 신입. 경영관리의 자금·공시·예산·실적 집계 및 AI 업무 개선.",
+      "eligibility": "4년제 학위(2027년 2월 졸업예정 포함). 6주 인턴 근무 가능.",
+      "preferred": "관련 전공, 자격증, 영어 역량 우대.",
+      "benefits": "6주 채용형 인턴 평가 후 우수자 정규직 전환, 세전 월 250만원(식대 포함).",
+      "submission": "공식 온라인 지원. 공고상 생성형 AI로 자기소개서를 대리 작성한 사실이 확인되면 합격·채용 취소: 지원자가 직접 작성해야 함.",
+      "closingEvidence": "공식 ATS 접수 중, 12/21~1/3 23:59 확인.",
+      "tags": [
+        "금융",
+        "경영기획",
+        "경영관리",
+        "채용형 인턴"
+      ],
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "온라인 지원서",
+          "url": "https://kiwoomcapital.applyin.co.kr/jobs/24046/applications/create",
+          "type": "form",
+          "format": "other"
+        }
+      ],
+      "applicationDraftPolicy": "self-authored",
+      "zeroExperience": true,
+      "verifiedAt": "2026-12-23"
     }
   ],
   "candidates": [
@@ -1315,17 +1556,6 @@
       "sourceUrl": "https://linkareer.com/activity/373008",
       "title": "[한국과학기술원] 2026년 12월 KAIST 기간제 근로자 모집 공고(본원_인턴)",
       "organization": "한국과학기술원",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-01-04",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "linkareer-373003",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373003",
-      "title": "[신한투자증권] 대학생 체험형 인턴사원 공개채용_AI솔루션부",
-      "organization": "신한투자증권",
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-04",
@@ -1538,17 +1768,6 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-30",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "linkareer-372643",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372643",
-      "title": "키움캐피탈 신입사원 공개채용",
-      "organization": "키움캐피탈 주식회사",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-01-03",
       "lastSeen": "2026-12-23"
     },
     {
@@ -2748,17 +2967,6 @@
       "kind": "job",
       "category": null,
       "deadline": "2027-01-05",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "alio-308276",
-      "source": "alio",
-      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308276",
-      "title": "[KDI국제정책대학원] 2027년 제2차 위촉직 채용 공고(교육행정)",
-      "organization": "KDI국제정책대학원",
-      "kind": "job",
-      "category": null,
-      "deadline": "2027-01-06",
       "lastSeen": "2026-12-23"
     },
     {
@@ -5655,17 +5863,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-370546",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/370546",
-      "title": "【LG유플러스볼트업】 운영 데이터 체험형 인턴 모집 (3개월, 최대 6개월)",
-      "organization": "엘지유플러스볼트업",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-23",
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-370506",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/370506",
@@ -6367,17 +6564,6 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2026-12-29",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-371800",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371800",
-      "title": "[한국능률협회컨설팅] 공공부문 리서치·데이터분석 Project Assistant 모집",
-      "organization": "한국능률협회컨설팅",
-      "kind": "job",
-      "category": "entry",
-      "deadline": "2026-12-25",
       "lastSeen": "2026-12-21"
     },
     {
@@ -12392,6 +12578,31 @@
     },
     {
       "sourceUrl": "https://linkareer.com/activity/370131",
+      "decidedAt": "2026-12-23",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373003",
+      "decidedAt": "2026-12-23",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308276",
+      "decidedAt": "2026-12-23",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/370546",
+      "decidedAt": "2026-12-23",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/371800",
+      "decidedAt": "2026-12-23",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/372643",
       "decidedAt": "2026-12-23",
       "category": "duplicate-verified"
     }
