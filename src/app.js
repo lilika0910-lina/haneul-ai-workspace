@@ -99,12 +99,12 @@ function overview(){
   const due=list.filter(x=>daysLeft(x.deadline)!==null&&daysLeft(x.deadline)<=7);
   const upcoming=filterItems(entries(),{sort:'deadline'},state.profile).filter(x=>x.deadline).slice(0,5);
   const done=open.filter(x=>['지원 완료','면접','종료'].includes(x.status)).length;
-  return `${title('오늘의 워크스페이스','채용부터 지원 일정까지, 한곳에서 관리하세요.')}
+  return `${title('대시보드','채용부터 지원 일정까지, 한곳에서 관리하세요.')}
     <div class="metrics">${summaryCard('진행 중 채용',list.filter(x=>x.kind==='job').length,'현재 데이터 기준')}${summaryCard('진행 중 공모전',list.filter(x=>x.kind==='contest').length,'현재 데이터 기준')}${summaryCard('7일 이내 마감',due.length,'마감 일정 확인','accent')}${summaryCard('지원 경험',done,'지원 완료 · 면접 · 종료')}</div>
     <div class="columns"><section class="panel main-panel"><div class="panel-head"><div><h2>추천 공고</h2><p>내 조건과 직무·역량·포트폴리오 근거로 정렬</p></div>${link('jobs','전체 채용')}</div>${opportunityCards(list.slice(0,5))}</section>
     <section class="panel side-panel"><div class="panel-head"><div><h2>다가오는 마감</h2><p>${dateISO()} 기준</p></div></div>${upcoming.length?`<ul class="deadline-list">${upcoming.map(o=>`<li><span class="date-pill ${urgency(o)}">${deadlineLabel(o.deadline)}</span><div><strong>${escape(o.title)}</strong><small>${escape(o.organization)} · ${formatDate(o.deadline)}</small></div></li>`).join('')}</ul>`:empty('다가오는 마감 일정이 없습니다.')}
-    <div class="panel-foot">${link('tasks','일정 · 할 일 관리')}</div></section></div>
-    <section class="panel progress-panel"><div class="panel-head"><div><h2>지원 진행 현황</h2><p>등록된 공고 상태</p></div>${link('applications','지원 현황')}</div><div class="stages">${STATUSES.map(s=>`<div><span>${s}</span><strong>${open.filter(x=>x.status===s).length}</strong></div>`).join('')}</div></section>`;
+    <div class="panel-foot">${link('tasks','할일 관리')}</div></section></div>
+    <section class="panel progress-panel"><div class="panel-head"><div><h2>지원 진행 현황</h2><p>등록된 공고 상태</p></div>${link('applications','지원서')}</div><div class="stages">${STATUSES.map(s=>`<div><span>${s}</span><strong>${open.filter(x=>x.status===s).length}</strong></div>`).join('')}</div></section>`;
 }
 const viewType=()=>['jobs','careers'].includes(view)?'job':view==='programs'?'program':'contest';
 function careerControls(){
@@ -113,7 +113,7 @@ function careerControls(){
   return `<div class="career-controls"><p class="career-intro">기관 유형, 실제 근무지, 지역인재 지원 요건을 따로 구분합니다. 근무지가 전북이라고 전북 지역인재 전형인 것은 아니에요.</p><div class="fit-tabs career-tabs" role="group" aria-label="기관 유형">${sectors}</div><div class="career-grid">${select('workRegion','근무지',WORK_REGIONS)}${select('jobType','고용 유형',{all:'전체',intern:'인턴',entry:'신입'})}${select('talentScope','지역인재 범위',{all:'전체',target:'전북·전남·호남·비수도권 모아보기',...TALENT_SCOPES})}${select('mechanism','지역인재 방식',TALENT_MECHANISMS)}</div><div class="career-foot"><small>지역 조건을 확정할 수 없는 공고는 ‘권역 미확인’ 또는 ‘정보 미확인’으로 남겨요. 확인 중인 후보에는 자격을 추정하지 않습니다.</small><button type="button" class="ghost" id="career-reset">필터 초기화</button></div></div>`;
 }
 function listing(){
-  return `${title(view==='careers'?'공기업 · 은행 · 지역인재':view==='jobs'?'채용 공고':view==='programs'?'창업·정책':'공모전',view==='careers'?'공공기관과 금융권의 일반 모집, 지역 우대 및 근무지를 비교하세요.':view==='programs'?'창업지원과 청년정책의 지원 대상, 신청 조건, 마감일을 확인하세요.':'전체 수집 공고를 보거나, 설정한 내 조건만 적용해 볼 수 있어요.')}
+  return `${title(VIEWS.find(v=>v[0]===view)?.[1]||'공모전',view==='careers'?'공공기관과 금융권의 일반 모집, 지역 우대 및 근무지를 비교하세요.':view==='programs'?'창업지원과 청년정책의 지원 대상, 신청 조건, 마감일을 확인하세요.':view==='jobs'?'기존 전체 채용 공고를 확인하세요. 공공기관·금융권은 공기업 탭에서도 볼 수 있어요.':'전체 수집 공고를 보거나, 설정한 내 조건만 적용해 볼 수 있어요.')}
   <section class="panel fit-panel">${view==='careers'?careerControls():''}<div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="기업명, 공고명, 키워드 검색" aria-label="공고 검색" value="${escape(filters.query)}"></label><label>보기 <select id="fit-scope"><option value="mine">내 조건 적용</option><option value="all" ${filters.all?'selected':''}>전체 공고</option></select></label>${state.mode==='live'?'<label>검증 상태 <select id="verification"><option value="all">전체 수집</option><option value="verified">원문 확인 완료</option><option value="pending">원문 확인 중</option></select></label>':''}<label>정렬 <select id="sort"><option value="match" ${filters.sort==='match'?'selected':''}>적합도순</option><option value="deadline" ${filters.sort==='deadline'?'selected':''}>마감 임박순</option></select></label><label class="check"><input id="closed" type="checkbox" ${filters.includeClosed?'checked':''}> 마감 포함</label>${link('settings','내 조건 설정')}</div><div id="results"></div></section>`;
 }
 const CANDIDATE_PAGE_SIZE=25;
@@ -153,7 +153,7 @@ function renderResults(){
   for(const d of node.querySelectorAll('details[data-fit]'))if(open.has(d.dataset.fit))d.open=true;
 }
 function sourceView(){
-  return `${title('수집 출처','인턴·신입 채용, 공모전, 창업·정책의 공식 확인 경로입니다.')}
+  return `${title('수집출처','인턴·신입 채용, 공모전, 창업·정책의 공식 확인 경로입니다.')}
   <section class="panel settings-panel"><div class="panel-head"><h2>공고 선정 기준</h2></div><p>매일 한국시간 오전 9시에 인턴·신입, 공모전·해커톤, 창업지원 및 청년정책 신청 공고를 탐색합니다. 채용은 일반전형과 전남·전북이 포함된 지역인재 제한전형을 수집합니다. 직무 선호는 설정에서 화면에 적용합니다.</p><p>포털에서 찾은 공고는 ‘원문 확인 중’으로 따로 보여줍니다. 기업·기관·주최자의 상세 원문에서 신청 기간과 필수 자격을 확인한 공고만 마감 달력에 넣습니다. 공모전과 보조금·입주·사업화 지원은 구분합니다.</p></section>
   <section class="panel"><div class="filters"><label>공고 유형 <select id="source-kind"><option value="all">전체</option>${Object.entries(SOURCE_KINDS).map(([k,v])=>`<option value="${k}" ${k===sourceKind?'selected':''}>${v}</option>`).join('')}</select></label><label>출처 구분 <select id="source-group"><option value="all">전체</option>${Object.entries(SOURCE_GROUPS).map(([k,v])=>`<option value="${k}" ${k===sourceGroup?'selected':''}>${v}</option>`).join('')}</select></label></div><div id="source-results"></div></section>`;
 }
@@ -170,17 +170,17 @@ function renderSourceResults(){
   node.innerHTML=`<p class="result-count">등록 출처 <strong>${filtered.length}</strong> / ${sources.length}개</p>${groups||empty('조건에 맞는 출처가 없습니다.')}`;
 }
 function applications(){
-  if(hostedPublic&&!ownerMode&&state.mode==='live')return title('지원 현황','내 기록은 로그인 후에만 볼 수 있어요.')+ownerLink;
+  if(hostedPublic&&!ownerMode&&state.mode==='live')return title('지원서','내 기록은 로그인 후에만 볼 수 있어요.')+ownerLink;
   const today=dateISO();
   const rows=Object.entries(tracked()).sort(([,a],[,b])=>Number(Boolean(a.deadline&&a.deadline<today))-Number(Boolean(b.deadline&&b.deadline<today))||(a.deadline||'9999-12-31').localeCompare(b.deadline||'9999-12-31'));
   const ctx={hosted,ownerMode,mode:state.mode};
-  return `${title('지원 현황','관심 공고부터 면접까지 상태를 관리하세요.')}
+  return `${title('지원서','관심 공고부터 면접까지 상태를 관리하세요.')}
   <section class="panel"><div class="panel-head"><h2>등록된 공고 <span class="count">${rows.length}</span></h2>${link('jobs','공고 찾아보기')}</div>
   ${rows.length?`<div class="table-wrap"><table><thead><tr><th>공고</th><th>마감일</th><th>상태</th></tr></thead><tbody>${rows.map(([id,x])=>{const {item,candidate}=resolveTrackedOpportunity(id,entries(),state.mode==='live'?candidates:[]);return `<tr><td><div class="org">${escape(x.organization)}</div><strong>${escape(x.title)}</strong>${trackedMaterialPanel(id,item,candidate,ctx)}</td><td>${deadline({deadline:item?.deadline||x.deadline})}${item?.closeTime?`<small>${escape(item.closeTime)}</small>`:''}</td><td>${statusSelect(id,x.status)}</td></tr>`;}).join('')}</tbody></table></div>`:empty('채용·공모전 화면에서 지원 상태를 선택해 등록하세요.')}</section>`;
 }
 function taskView(){
   const list=[...tasks()].sort((a,b)=>Number(a.done)-Number(b.done)||(a.date||'9999').localeCompare(b.date||'9999'));
-  return `${title('일정 · 할 일','마감일과 준비할 일을 직접 기록하세요.')}
+  return `${title('할일','마감일과 준비할 일을 직접 기록하세요.')}
   <section class="panel"><div class="panel-head"><h2>할 일 추가</h2></div><form id="task-form" class="entry-form"><label>할 일<input name="title" required maxlength="100" placeholder="예: 자기소개서 초안 작성"></label><label>목표일<input name="date" type="date"></label><button class="primary" type="submit">추가</button></form></section>
   <section class="panel"><div class="panel-head"><h2>내 할 일 <span class="count">${list.filter(x=>x.done).length}/${list.length}</span></h2></div>${list.length?`<ul class="task-list">${list.map(t=>`<li><label class="${t.done?'completed':''}"><input type="checkbox" data-task-check="${escape(t.id)}" ${t.done?'checked':''}><span>${escape(t.title)}</span></label><small>${escape(t.date||'날짜 미정')}</small><button class="ghost" data-remove-task="${escape(t.id)}" aria-label="${escape(t.title)} 삭제">삭제</button></li>`).join('')}</ul>`:empty('아직 등록한 할 일이 없습니다.')}</section>`;
 }

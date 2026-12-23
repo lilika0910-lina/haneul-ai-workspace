@@ -48,7 +48,7 @@ export function deadlineDesk(items,tracking,profile,state,escape,statusSelect){
       ${url?`<a class="text-link" href="${escape(url)}" target="_blank" rel="noopener noreferrer">공고 원문 ↗</a> · ${escape(x.verifiedAt)} 수집 · 마감과 자격은 원문 확인`:'가상 예시 공고'}
     </article>`;
   }).join('');
-  return `<section class="desk"><div class="desk-row"><h1>마감 달력</h1><div class="desk-tabs">${tabs}</div></div>
+  return `<section class="desk"><div class="desk-row"><h1>달력</h1><div class="desk-tabs">${tabs}</div></div>
     <div class="desk-stats">${[['마감 예정',list.length],['7일 이내',list.filter(x=>daysLeft(x.deadline,today)<=7).length],['지원 표시',list.filter(applied).length]].map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('')}</div>
     <p>다음 마감　${list.length?`<button data-day="${list[0].deadline}"><mark>${list[0].deadline.slice(5)} · ${escape(list[0].organization)} (${deadlineLabel(list[0].deadline,today)})</mark></button>`:'예정된 공고 없음'}</p>
     <div class="desk-layout"><section class="paper"><div class="desk-row"><h2>${month.replace('-','.')} <small>${rows.length}건</small></h2><div><button data-month="-1" aria-label="이전 달">‹</button><button data-month="0">오늘</button><button data-month="1" aria-label="다음 달">›</button></div></div>

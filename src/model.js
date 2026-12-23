@@ -7,9 +7,18 @@ export const DEFAULT_PROFILE = Object.freeze({
   regions: ['서울', '전북', '인천', '전국']
 });
 export const VIEWS = Object.freeze([
-  ['overview', '대시보드', '▦'], ['calendar','마감 달력','▧'], ['jobs', '채용 공고', '▣'], ['careers','공기업·은행·지역인재','▤'], ['contests', '공모전', '◇'], ['programs', '창업·정책', '☆'], ['sources', '수집 출처', '↗'],
-  ['applications', '지원 현황', '✓'], ['experience', '경험 정리', '▤'], ['tasks', '일정 · 할 일', '◷'],
-  ['projects', '프로젝트', '▤'], ['settings', '설정', '⚙']
+  ["overview","대시보드","▦"],
+  ["calendar","달력","▧"],
+  ["applications","지원서","✓"],
+  ["experience","경험 정리","▤"],
+  ["jobs","사기업","▣"],
+  ["careers","공기업","▤"],
+  ["contests","공모전","◇"],
+  ["programs","창업","☆"],
+  ["tasks","할일","◷"],
+  ["projects","프로젝트","▤"],
+  ["settings","설정","⚙"],
+  ["sources","수집출처","↗"]
 ]);
 export function dateISO(date = new Date()) {
   return new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
