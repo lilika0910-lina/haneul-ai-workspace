@@ -8,7 +8,7 @@ import {SECTORS,WORK_REGIONS,TALENT_SCOPES,TALENT_MECHANISMS,defaultCareerFilter
 import {demoItems} from './demo.js';
 import {readState,saveState} from './storage.js';
 import {cloudTracking,downloadTracking,readTrackingBackup} from './hosted-tracking.js';
-import {materialPanel,openApplicationEditor} from './application-editor.js';
+import {materialPanel,openApplicationEditor,resolveTrackedOpportunity,trackedMaterialPanel,isPendingCandidateId,openNoticeSummary} from './application-editor.js';
 
 const $=s=>document.querySelector(s);
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -168,10 +168,12 @@ function renderSourceResults(){
 }
 function applications(){
   if(hostedPublic&&!ownerMode&&state.mode==='live')return title('지원 현황','내 기록은 로그인 후에만 볼 수 있어요.')+ownerLink;
-  const rows=Object.entries(tracked());
+  const today=dateISO();
+  const rows=Object.entries(tracked()).sort(([,a],[,b])=>Number(Boolean(a.deadline&&a.deadline<today))-Number(Boolean(b.deadline&&b.deadline<today))||(a.deadline||'9999-12-31').localeCompare(b.deadline||'9999-12-31'));
+  const ctx={hosted,ownerMode,mode:state.mode};
   return `${title('지원 현황','관심 공고부터 면접까지 상태를 관리하세요.')}
   <section class="panel"><div class="panel-head"><h2>등록된 공고 <span class="count">${rows.length}</span></h2>${link('jobs','공고 찾아보기')}</div>
-  ${rows.length?`<div class="table-wrap"><table><thead><tr><th>공고</th><th>마감일</th><th>상태</th></tr></thead><tbody>${rows.map(([id,x])=>`<tr><td><div class="org">${escape(x.organization)}</div><strong>${escape(x.title)}</strong></td><td>${escape(x.deadline||'미정')}</td><td>${statusSelect(id,x.status)}${ownerMode&&state.mode==='live'?`<button class="ghost" data-application-editor="${escape(id)}">내 초안</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:empty('채용·공모전 화면에서 지원 상태를 선택해 등록하세요.')}</section>`;
+  ${rows.length?`<div class="table-wrap"><table><thead><tr><th>공고</th><th>마감일</th><th>상태</th></tr></thead><tbody>${rows.map(([id,x])=>{const {item,candidate}=resolveTrackedOpportunity(id,entries(),state.mode==='live'?candidates:[]);return `<tr><td><div class="org">${escape(x.organization)}</div><strong>${escape(x.title)}</strong>${trackedMaterialPanel(id,item,candidate,ctx)}</td><td>${deadline({deadline:item?.deadline||x.deadline})}${item?.closeTime?`<small>${escape(item.closeTime)}</small>`:''}</td><td>${statusSelect(id,x.status)}</td></tr>`;}).join('')}</tbody></table></div>`:empty('채용·공모전 화면에서 지원 상태를 선택해 등록하세요.')}</section>`;
 }
 function taskView(){
   const list=[...tasks()].sort((a,b)=>Number(a.done)-Number(b.done)||(a.date||'9999').localeCompare(b.date||'9999'));
@@ -277,7 +279,8 @@ content.addEventListener('submit',e=>{
 });
 content.addEventListener('click',e=>{
   const el=e.target.closest('button');if(!el)return;
-  if(el.dataset.applicationEditor&&ownerMode&&state.mode==='live'){const id=el.dataset.applicationEditor;const record=own(tracked(),id);const item=entries().find(o=>o.id===id&&o.kind==='job')||(view==='applications'&&record?{...record,id}:null);if(item)void openApplicationEditor(item);return;}
+  if(el.dataset.noticeSummary&&state.mode==='live'){const item=entries().find(o=>o.id===el.dataset.noticeSummary&&o.kind==='job');if(item)openNoticeSummary(item);return;}
+  if(el.dataset.applicationEditor&&ownerMode&&state.mode==='live'){const id=el.dataset.applicationEditor;const record=own(tracked(),id);const item=entries().find(o=>o.id===id&&o.kind==='job')||(view==='applications'&&record&&!isPendingCandidateId(id)?{...record,id}:null);if(item)void openApplicationEditor(item);return;}
   if(view==='careers'&&el.dataset.sector){
     careerFilters.sector=el.dataset.sector;filters.track='all';candidatePage=1;
     for(const button of content.querySelectorAll('[data-sector]'))button.setAttribute('aria-pressed',String(button.dataset.sector===careerFilters.sector));
