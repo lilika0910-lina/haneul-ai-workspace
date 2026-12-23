@@ -1,4 +1,4 @@
-import {normalizeOpportunities,dateISO} from '../src/model.js';
+import {normalizeOpportunities,dateISO,isActiveOpportunity} from '../src/model.js';
 import {normalizeCandidates} from '../src/candidates.js';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
@@ -30,7 +30,7 @@ const server=createServer(async(req,res)=>{
       if(extra){
         const local=JSON.parse(extra);
         const seen=new Set(data.items.flatMap(x=>[x.id,x.sourceUrl]));
-        data.items.push(...normalizeOpportunities(local.items).filter(x=>x.deadline>=dateISO()&&!seen.has(x.id)&&!seen.has(x.sourceUrl)));
+        data.items.push(...normalizeOpportunities(local.items).filter(x=>isActiveOpportunity(x)&&!seen.has(x.id)&&!seen.has(x.sourceUrl)));
         data.updatedAt=[data.updatedAt,local.updatedAt].filter(Boolean).sort().pop();
       }
       void cloud.refresh();
@@ -73,3 +73,4 @@ export const ready=new Promise(resolve=>{
     resolve(true);
   });
 });
+
