@@ -1,5 +1,5 @@
 import {readFile} from 'node:fs/promises';
-import {createHash,timingSafeEqual} from 'node:crypto';
+import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
 import {normalizeOpportunities,validDate,validId,STATUSES,dateISO} from '../src/model.js';
 
 import {normalizeCandidates} from '../src/candidates.js';
@@ -24,6 +24,44 @@ function authorized(req,password){
   const auth=req.headers.get('authorization')||'';
   if(!/^Basic [A-Za-z0-9+/=]{1,2048}$/.test(auth))return false;
   return timingSafeEqual(digest(Buffer.from(auth.slice(6),'base64').toString('utf8')),digest('workspace:'+password));
+}
+const sessionCookie='__Host-haneul-session';
+const sessionTTL=24*60*60;
+const currentTime=()=>Math.floor(Date.now()/1000);
+const signSession=(payload,password)=>createHmac('sha256',password).update('haneul-session-v1:'+payload).digest('hex');
+function getSession(req,password){
+  if(typeof password!=='string'||password.length<24)return false;
+  const pairs=(req.headers.get('cookie')||'').split(';').map(part=>part.trim()).filter(part=>part.startsWith(sessionCookie+'='));
+  if(pairs.length!==1)return false;
+  const raw=pairs[0].slice(sessionCookie.length+1);
+  const m=/^(\d{10})\.([a-f0-9]{32})\.([a-f0-9]{64})$/.exec(raw);
+  if(!m||Number(m[1])<=currentTime()||Number(m[1])>currentTime()+sessionTTL)return false;
+  return timingSafeEqual(Buffer.from(m[3],'hex'),Buffer.from(signSession(m[1]+'.'+m[2],password),'hex'));
+}
+function newSession(password){
+  const payload=(currentTime()+sessionTTL)+'.'+randomBytes(16).toString('hex');
+  return sessionCookie+'='+payload+'.'+signSession(payload,password)+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age='+sessionTTL;
+}
+function loginTarget(url){
+  const draft=url.searchParams.get('draft');
+  return validId(draft)&&draft.length<=140?'/?owner=1&draft='+encodeURIComponent(draft)+'#jobs':'/?owner=1#applications';
+}
+function loginPage(url,status=200,error=''){
+  const draft=url.searchParams.get('draft');
+  const suffix=validId(draft)&&draft.length<=140?'&amp;draft='+encodeURIComponent(draft):'';
+  const html='<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Haneul Workspace 비공개 로그인</title></head><body><main><h1>Haneul Workspace</h1><h2>내 지원 상태 · 비공개 로그인</h2><p>기존에 만든 workspace 비밀번호를 사용하세요. 비밀번호는 저장하거나 GitHub에 전송하지 않습니다.</p>'+(error?'<p role="alert">'+error+'</p>':'')+'<form method="post" action="/api/workspace?resource=sign-in'+suffix+'"><label for="username">아이디</label><input id="username" name="username" autocomplete="username" value="workspace" required maxlength="100"><br><label for="password">비밀번호</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="1024"><br><button type="submit">비공개 로그인</button></form><p><a href="/">공고 보기</a></p></main></body></html>';
+  return new Response(html,{status,headers:{...headers,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"}});
+}
+async function loginForm(req,url,password){
+  if(!ownOrigin(req)||!/^application\/x-www-form-urlencoded(?:;|$)/i.test(req.headers.get('content-type')||''))return json({error:'Invalid request origin or type'},403);
+  try{
+    const reader=req.body?.getReader();if(!reader)throw Error('Body missing');
+    let size=0;const parts=[];
+    for(;;){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>8192){await reader.cancel();return json({error:'Request is too large'},413);}parts.push(value);}
+    const fields=new URLSearchParams(Buffer.concat(parts).toString('utf8'));
+    if(fields.getAll('username').length!==1||fields.get('username')!=='workspace'||fields.getAll('password').length!==1||!timingSafeEqual(digest(fields.get('username')+':'+fields.get('password')),digest('workspace:'+password)))return loginPage(url,401,'아이디 또는 비밀번호가 올바르지 않습니다.');
+    return new Response(null,{status:303,headers:{...headers,Location:loginTarget(url),'Set-Cookie':newSession(password)}});
+  }catch{return json({error:'Invalid login request'},400);}
 }
 function ownOrigin(req){
   return req.headers.get('origin')===new URL(req.url).origin&&req.headers.get('sec-fetch-site')!=='cross-site';
@@ -71,17 +109,26 @@ export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@verc
     const url=new URL(req.url);
     const resource=url.searchParams.get('resource')||({'/':'home','/index.html':'home','/data/opportunities.json':'feed'}[url.pathname]);
     const publicRead=env.OPEN_PUBLIC_FEED==='1'&&req.method==='GET'&&['home','feed'].includes(resource);
-    if(!publicRead){
-      if(!env.WORKSPACE_PASSWORD||env.WORKSPACE_PASSWORD.length<24)return json({error:'비공개 워크스페이스 설정을 기다리고 있습니다.'},503);
-      if(!authorized(req,env.WORKSPACE_PASSWORD))return new Response('Sign in to the workspace.',{status:401,headers:{...headers,'WWW-Authenticate':'Basic realm="Haneul Workspace", charset="UTF-8"'}});
+    const configured=typeof env.WORKSPACE_PASSWORD==='string'&&env.WORKSPACE_PASSWORD.length>=24;
+    const cookieAuth=configured&&getSession(req,env.WORKSPACE_PASSWORD);
+    const owner=configured&&(cookieAuth||authorized(req,env.WORKSPACE_PASSWORD));
+    if(resource==='sign-in'){
+      if(!configured)return json({error:'비공개 워크스페이스 설정을 기다리고 있습니다.'},503);
+      if(req.method==='GET')return owner?new Response(null,{status:303,headers:{...headers,Location:loginTarget(url)}}):loginPage(url);
+      if(req.method==='POST')return loginForm(req,url,env.WORKSPACE_PASSWORD);
+      return json({error:'Method not allowed'},405);
     }
-    if(resource==='sign-in'&&req.method==='GET'){
-      const draft=url.searchParams.get('draft');
-      const target=validId(draft)&&draft.length<=140?'/?owner=1&draft='+encodeURIComponent(draft)+'#jobs':'/?owner=1#applications';
-      return new Response(null,{status:303,headers:{...headers,Location:target}});
+    if(resource==='sign-out'){
+      if(req.method!=='POST')return json({error:'Method not allowed'},405);
+      if(!ownOrigin(req))return json({error:'Invalid request origin'},403);
+      return new Response(null,{status:204,headers:{...headers,'Set-Cookie':sessionCookie+'=; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age=0'}});
+    }
+    if(!publicRead){
+      if(!configured)return json({error:'비공개 워크스페이스 설정을 기다리고 있습니다.'},503);
+      if(!owner)return new Response('Sign in to the workspace.',{status:401,headers:{...headers,'WWW-Authenticate':'Basic realm="Haneul Workspace", charset="UTF-8"'}});
     }
     if(resource==='home'&&req.method==='GET'){
-      const markup=(await home()).replace('</head>','<meta name="workspace-hosted" content="1">' + (publicRead?'<meta name="workspace-public" content="1">':'')+'</head>');
+      const markup=(await home()).replace('</head>','<meta name="workspace-hosted" content="1">' + (publicRead?'<meta name="workspace-public" content="1">':'')+(owner?'<meta name="workspace-owner" content="1">':'')+(cookieAuth?'<meta name="workspace-session" content="1">':'')+'</head>');
       return new Response(markup,{headers:{...headers,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; img-src 'self' data:"}});
     }
     if(resource==='feed'&&req.method==='GET'){
