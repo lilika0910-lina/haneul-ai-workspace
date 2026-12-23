@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T18:17:08.511Z",
+  "updatedAt": "2026-12-23T18:18:17.305Z",
   "items": [
     {
       "id": "cloud-kream-30005821",
@@ -1895,6 +1895,81 @@
         "bank"
       ],
       "applicationMethod": "online"
+    },
+    {
+      "id": "cloud-shinsegae-5519",
+      "kind": "job",
+      "category": "intern",
+      "organization": "신세계야구단(SSG랜더스)",
+      "title": "2027년 겨울인턴 채용 (SNS·디지털마케팅)",
+      "location": "인천 미추홀구",
+      "track": "디지털마케팅·콘텐츠 기획",
+      "deadline": "2027-01-03",
+      "closeTime": "23:59",
+      "tags": [
+        "인턴",
+        "마케팅",
+        "SNS",
+        "콘텐츠 기획",
+        "팬 경험",
+        "서비스 운영"
+      ],
+      "sourceUrl": "https://job.shinsegae.com/rcrut/detail/5519",
+      "verifiedAt": "2026-12-24",
+      "zeroExperience": true,
+      "summary": "구단 SNS 콘텐츠와 경기·이벤트 연계 팬 참여 캠페인을 운영하고 디지털 홍보를 기획.",
+      "eligibility": "4년제 학사 이상(졸업예정 포함). 구단 사업주 등과 특수관계 및 공고상 결격 조건에 해당하지 않아야 함. 직무 및 근무조건은 원본 이미지 확인.",
+      "education": "학사 이상(졸업예정 포함)",
+      "submission": "신세계 채용 시스템에서 온라인 접수. 서류심사 및 1차 면접 등.",
+      "closingEvidence": "고용24 채용 상세와 신세계 공식 채용 목록 공시 12/18~1/3 23:59를 확인. 고용24 연계 인크루트의 기업 원본 모집 포스터도 직접 확인. 회사 페이지는 로그인 화면으로 표시되어 제출 전 재확인.",
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "기업 제공 채용공고 이미지",
+          "url": "https://c.incru.it/biz_file/2026/12/se2_1_20261218191519266.png",
+          "type": "guide",
+          "format": "png"
+        }
+      ]
+    },
+    {
+      "id": "cloud-kakaobank-275700",
+      "kind": "job",
+      "category": "intern",
+      "organization": "카카오뱅크",
+      "title": "데이터센터 운영 관리자 (채용연계형 인턴)",
+      "location": "서울 상암·성남 야탑·용인 죽전",
+      "track": "IT 인프라·데이터센터 운영",
+      "deadline": "2027-01-04",
+      "closeTime": "23:59",
+      "tags": [
+        "인턴",
+        "IT 인프라",
+        "데이터센터",
+        "운영",
+        "정규직 전환 평가"
+      ],
+      "sourceUrl": "https://recruit.kakaobank.com/jobs/275700",
+      "verifiedAt": "2026-12-24",
+      "zeroExperience": true,
+      "summary": "데이터센터 설비·상면 운영, 물리 보안, 장애 대응 및 운영 관제 지원. 데이터 분석 또는 서비스 기획보다 물리적 인프라 중심 직무.",
+      "eligibility": "데이터센터 관제/SLA 이해, 전기·기계·설비·IT 인프라 전공 또는 동등 지식, UPS·항온항습·냉동공조 기초 지식. 졸업자 또는 졸업 요건을 모두 충족한 수료자, 3개월 전일 근무 가능(학업 병행 불가). 회사 결격사유 없음.",
+      "preferred": "데이터센터·전산실 운영 경험, 전기·기계·공조 관련 산업기사 이상 및 관련 실무, 외국어 소통 능력.",
+      "submission": "온라인 접수 후 실무·경영진 면접. 면접 전 학업 병행 불필요 증빙을 요구할 수 있음.",
+      "closingEvidence": "기관 공식 채용 목록과 공식 공고의 검색 색인 본문에서 1/4 23:59 확인. 국립부경대에 게시된 기업 원본 모집 이미지 교차 확인. 현재 공식 상세 화면 본문은 동적 로딩으로 확인되지 않아 제출 전 재확인.",
+      "benefits": "3개월 근무, 2027.2.15 입사(조정 불가). 종료 시 전환 평가.",
+      "employerSectors": [
+        "bank"
+      ],
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "기업 제공 모집 안내 이미지",
+          "url": "https://pknujob.pknu.ac.kr/upload/photo/2026/12/21/63fab1cd-b5de-4e01-b12c-8c2a6ec4e1af.png",
+          "type": "guide",
+          "format": "png"
+        }
+      ]
     }
   ],
   "candidates": [
@@ -2190,17 +2265,6 @@
       "sourceUrl": "https://linkareer.com/activity/372576",
       "title": "[채용전환형 AI 인턴십] Business Development Intern",
       "organization": "라포랩스",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-01-03",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "linkareer-372575",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372575",
-      "title": "[신세계야구단] 2027 SSG랜더스 겨울인턴 채용 (SNS/디지털마케팅)",
-      "organization": "신세계야구단",
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-03",
@@ -4371,17 +4435,6 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-03",
-      "lastSeen": "2026-12-22"
-    },
-    {
-      "id": "linkareer-372552",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372552",
-      "title": "[카카오뱅크] 데이터센터 운영 관리자 (채용연계형 인턴)",
-      "organization": "카카오뱅크",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-01-04",
       "lastSeen": "2026-12-22"
     },
     {
@@ -12876,6 +12929,16 @@
     },
     {
       "sourceUrl": "https://linkareer.com/activity/371887",
+      "decidedAt": "2026-12-24",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/372575",
+      "decidedAt": "2026-12-24",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/372552",
       "decidedAt": "2026-12-24",
       "category": "duplicate-verified"
     }
