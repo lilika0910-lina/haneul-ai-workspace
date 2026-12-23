@@ -8,6 +8,7 @@ import {SECTORS,WORK_REGIONS,TALENT_SCOPES,TALENT_MECHANISMS,defaultCareerFilter
 import {demoItems} from './demo.js';
 import {readState,saveState} from './storage.js';
 import {cloudTracking,downloadTracking,readTrackingBackup} from './hosted-tracking.js';
+import {materialPanel,openApplicationEditor} from './application-editor.js';
 
 const $=s=>document.querySelector(s);
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -76,6 +77,7 @@ function opportunityCards(items){
       <div class="fit-chips"><b class="fit-score">적합도 ${fit.points}/100</b><span>${escape(o.track)}</span>${careerTags.map(x=>'<span class="career-sector">'+escape(x)+'</span>').join('')}${view==='careers'?(talent.length?talent.map(t=>'<span class="career-talent">'+escape(talentLabel(t))+'</span>').join(''):'<span class="career-unknown">지역인재 정보 미확인</span>'):''}${o.education?`<span>${escape(o.education)}</span>`:''}${o.benefits?`<span>${escape(o.benefits)}</span>`:''}</div>
       <p class="fit-why">${escape(fit.summary)}</p>
       <div class="fit-actions"><div>지원 상태 ${statusSelect(o.id,own(tracked(),o.id)?.status||'')}</div>${url?`<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">공고 원문 ↗</a>`:''}</div>
+      ${materialPanel(o,{hosted,ownerMode,mode:state.mode})}
       <div class="fit-chips fit-breakdown" aria-label="적합도 항목">${fit.breakdown.map(x=>`<span>${escape(x.label)} <b>${x.points}/${x.max}</b></span>`).join('')}</div>
       <details data-fit="${escape(o.id)}"><summary>자격 · 매칭 근거 · 준비할 것</summary>
         <dl>${details.map(([label,value])=>`<dt>${label}</dt><dd>${escape(value||'미확인')}</dd>`).join('')}
@@ -169,7 +171,7 @@ function applications(){
   const rows=Object.entries(tracked());
   return `${title('지원 현황','관심 공고부터 면접까지 상태를 관리하세요.')}
   <section class="panel"><div class="panel-head"><h2>등록된 공고 <span class="count">${rows.length}</span></h2>${link('jobs','공고 찾아보기')}</div>
-  ${rows.length?`<div class="table-wrap"><table><thead><tr><th>공고</th><th>마감일</th><th>상태</th></tr></thead><tbody>${rows.map(([id,x])=>`<tr><td><div class="org">${escape(x.organization)}</div><strong>${escape(x.title)}</strong></td><td>${escape(x.deadline||'미정')}</td><td>${statusSelect(id,x.status)}</td></tr>`).join('')}</tbody></table></div>`:empty('채용·공모전 화면에서 지원 상태를 선택해 등록하세요.')}</section>`;
+  ${rows.length?`<div class="table-wrap"><table><thead><tr><th>공고</th><th>마감일</th><th>상태</th></tr></thead><tbody>${rows.map(([id,x])=>`<tr><td><div class="org">${escape(x.organization)}</div><strong>${escape(x.title)}</strong></td><td>${escape(x.deadline||'미정')}</td><td>${statusSelect(id,x.status)}${ownerMode&&state.mode==='live'?`<button class="ghost" data-application-editor="${escape(id)}">내 초안</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:empty('채용·공모전 화면에서 지원 상태를 선택해 등록하세요.')}</section>`;
 }
 function taskView(){
   const list=[...tasks()].sort((a,b)=>Number(a.done)-Number(b.done)||(a.date||'9999').localeCompare(b.date||'9999'));
@@ -275,6 +277,7 @@ content.addEventListener('submit',e=>{
 });
 content.addEventListener('click',e=>{
   const el=e.target.closest('button');if(!el)return;
+  if(el.dataset.applicationEditor&&ownerMode&&state.mode==='live'){const id=el.dataset.applicationEditor;const record=own(tracked(),id);const item=entries().find(o=>o.id===id&&o.kind==='job')||(view==='applications'&&record?{...record,id}:null);if(item)void openApplicationEditor(item);return;}
   if(view==='careers'&&el.dataset.sector){
     careerFilters.sector=el.dataset.sector;filters.track='all';candidatePage=1;
     for(const button of content.querySelectorAll('[data-sector]'))button.setAttribute('aria-pressed',String(button.dataset.sector===careerFilters.sector));
@@ -320,6 +323,13 @@ try{
   live=normalizeOpportunities(payload.items);candidates=normalizeCandidates(payload.candidates,live);updated=payload.updatedAt;cloudUpdated=payload.cloudUpdatedAt||null;
 } catch {loadError='실제 데이터 파일을 불러오지 못했습니다. 서버 실행 및 데이터 형식을 확인하세요.';}
 render();
+const requestedDraft=new URLSearchParams(location.search).get('draft');
+if(ownerMode&&requestedDraft){
+  const item=live.find(o=>o.id===requestedDraft&&o.kind==='job');
+  if(item){state.mode='live';view='jobs';render();void openApplicationEditor(item);}
+  else notify('공고를 찾을 수 없습니다. 공고 목록에서 다시 선택해 주세요.');
+  const nextURL=new URL(location.href);nextURL.searchParams.delete('draft');history.replaceState(null,'',nextURL);
+}
 await sourcesRequest;
 
 // Refresh only passive views. Never replace an active form or status selector.

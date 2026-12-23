@@ -1,5 +1,6 @@
 import {assessFit,EXTRA_PROFILE,matchesPreferences} from './fit.js';
 import {normalizeCareerFields} from './career.js';
+import {normalizeMaterials} from './application-materials.js';
 export const STATUSES = Object.freeze(['관심', '지원 준비', '지원 완료', '면접', '종료']);
 export const DEFAULT_PROFILE = Object.freeze({
   keywords: ['데이터', '통계', '마케팅', '공공기관', '행정', '인턴'],
@@ -67,7 +68,7 @@ export function validateOpportunity(o) {
   if(!Array.isArray(o.tags)||!o.tags.every(t=>typeof t==='string'&&t.trim())) throw Error('태그 형식 오류: '+o.id);
   if(!safeURL(o.sourceUrl)) throw Error('출처는 HTTPS URL이어야 합니다: '+o.id);
   if(!validDate(o.verifiedAt)) throw Error('확인일 오류: '+o.id);
-  const extra={...normalizeCareerFields(o)}; for(const k of ['reason','tip','portfolio','summary','eligibility','submission','closingEvidence','closeTime','education','preferred','benefits'])if(typeof o[k]==='string'&&o[k].trim())extra[k]=o[k].slice(0,600);
+  const extra={...normalizeCareerFields(o),...normalizeMaterials(o)}; for(const k of ['reason','tip','portfolio','summary','eligibility','submission','closingEvidence','closeTime','education','preferred','benefits'])if(typeof o[k]==='string'&&o[k].trim())extra[k]=o[k].slice(0,600);
   if(['intern','entry','contest','startup','policy'].includes(o.category))extra.category=o.category;
   if(typeof o.zeroExperience==='boolean')extra.zeroExperience=o.zeroExperience;
   return {...extra,id:o.id,kind:o.kind,organization:o.organization,title:o.title,location:o.location,track:o.track,deadline:o.deadline,tags:o.tags,sourceUrl:safeURL(o.sourceUrl),verifiedAt:o.verifiedAt};
