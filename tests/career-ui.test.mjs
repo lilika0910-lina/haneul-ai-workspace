@@ -28,7 +28,8 @@ test('career route wires filters to verified results without changing the full j
   await import('../src/app.js');
   listeners['#mode:change']({target:{value:'live'}});
   const result=element('#results');
-  assert.match(element('#content').innerHTML,/공기업 · 은행 · 지역인재/);
+  assert.match(element('#content').innerHTML,/<h1>공기업<\/h1>/);
+  assert.equal(element('#crumb').textContent,'워크스페이스 / 공기업');
   assert.match(result.innerHTML,/한국전기안전공사/);
   assert.match(result.innerHTML,/주택도시보증공사/);
   assert.match(result.innerHTML,/광주은행/);
@@ -40,6 +41,8 @@ test('career route wires filters to verified results without changing the full j
   assert.match(result.innerHTML,/한국전기안전공사/);
   assert.doesNotMatch(result.innerHTML,/주택도시보증공사/);
   globalThis.location.hash='#jobs';windowEvents.hashchange();
+  assert.match(element('#content').innerHTML,/<h1>사기업<\/h1>/);
+  assert.equal(element('#crumb').textContent,'워크스페이스 / 사기업');
   assert.match(result.innerHTML,/가상 일반기업/);
   assert.match(result.innerHTML,/주택도시보증공사/);
   assert.match(result.innerHTML,/광주은행/);
