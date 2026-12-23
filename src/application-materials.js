@@ -7,6 +7,7 @@ function url(value){
 export function normalizeMaterials(item){
   const out={};
   if(['online','file','both'].includes(item.applicationMethod))out.applicationMethod=item.applicationMethod;
+  if(item.applicationDraftPolicy==='self-authored')out.applicationDraftPolicy='self-authored';
   const seen=new Set(), materials=[];
   if(Array.isArray(item.applicationMaterials))for(const m of item.applicationMaterials.slice(0,12)){
     const href=url(m?.url),label=str(m?.label,120);
@@ -18,7 +19,9 @@ export function normalizeMaterials(item){
   if(template)out.applicationQuestions=template;
   return out;
 }
+export function draftAssistanceAllowed(item){return item.applicationDraftPolicy!=='self-authored'&&Boolean(url(item.sourceUrl));}
 export function draftRequest(item){
+  if(!draftAssistanceAllowed(item))return [item.organization+' / '+item.title,'공고 원문: '+(url(item.sourceUrl)||'미확인'),'본인 직접 작성용: 공식 공고의 규정을 확인하세요. 자기소개서 답변을 대신 생성하거나 작성하지 마세요.'].join('\n');
   const materials=normalizeMaterials(item).applicationMaterials||[];
   return [
     '이 공고의 지원서 초안을 준비해줘. 공고 ID: '+item.id,

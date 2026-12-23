@@ -269,3 +269,13 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 .draft-questions>[data-notes],.draft-questions [data-notes]{min-height:90px}
 @media(max-width:480px){.application-dialog{padding:12px}.draft-question{padding:10px}.draft-question textarea{min-height:200px}}
 @media print{.application-dialog .draft-questions{display:none!important}}
+
+/* Tracked applications: keep real formats visible next to each opportunity. */
+.tracking-tools{margin-top:10px;min-width:180px}
+.tracking-tools .application-tools{margin:8px 0 0;padding:8px}
+.tracking-tools .material-link{font-size:.78rem;padding:6px 9px}
+.tracking-tools .material-actions small{flex-basis:100%;line-height:1.5}
+.notice-summary-content{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.65;background:#f7f8fb;border:1px solid #d8dee7;border-radius:8px;padding:12px;margin:12px 0}
+@media print{.notice-summary-content{background:white!important;border:none!important;padding:0;margin:0;font-size:12pt}}
+
+.draft-policy-warning{font-weight:650;color:#973521!important}
