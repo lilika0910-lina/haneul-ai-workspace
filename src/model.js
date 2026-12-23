@@ -19,7 +19,8 @@ export const VIEWS = Object.freeze([
   ["tasks","할일","◷"],
   ["projects","프로젝트","▤"],
   ["settings","설정","⚙"],
-  ["sources","수집출처","↗"]
+  ["sources","수집출처","↗"],
+  ["content","SNS 콘텐츠","▧"]
 ]);
 export function dateISO(date = new Date()) {
   return new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);

@@ -10,6 +10,7 @@ import {readState,saveState} from './storage.js';
 import {cloudTracking,downloadTracking,readTrackingBackup,trackingErrorHint} from './hosted-tracking.js';
 import {materialPanel,openApplicationEditor,resolveTrackedOpportunity,trackedMaterialPanel,isPendingCandidateId,openNoticeSummary} from './application-editor.js';
 import {experienceView,mountExperience} from './experience.js';
+import {contentView,mountContent} from './content-planner.js';
 
 const $=s=>document.querySelector(s);
 const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -212,11 +213,12 @@ function render(){
   $('#crumb').textContent='워크스페이스 / '+active[1];
   $('#nav').innerHTML=VIEWS.map(([v,name,icon])=>`<a href="#${v}" class="nav-link ${view===v?'active':''}" ${view===v?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span>${name}</a>`).join('')+(hosted?'':'<a class="nav-link" href="./agents.html"><span class="nav-icon" aria-hidden="true">◎</span>AI 개발팀</a>');
   const banner=state.mode==='demo'?'<div class="banner"><span class="dot"></span><strong>예시 데이터</strong><span>시연용 가상 공고이며 실제 채용 정보가 아닙니다.</span></div>':`<div class="banner live"><span class="dot"></span><strong>실제 데이터</strong><span>${loadError?escape(loadError):live.length?'수집된 공고의 마감 시각과 자격은 원문에서 확인하세요.':'등록된 실제 공고가 아직 없습니다.'}</span></div>`;
-  const pages={overview,calendar:()=>deadlineDesk(entries().filter(o=>matchesPreferences(o,state.profile)),tracked(),state.profile,desk,escape,statusSelect),jobs:listing,careers:listing,rolling:listing,contests:listing,programs:listing,sources:sourceView,applications,experience:()=>experienceView({hosted,ownerMode,mode:state.mode,ownerLink}),tasks:taskView,projects:projectView,settings};
+  const pages={overview,calendar:()=>deadlineDesk(entries().filter(o=>matchesPreferences(o,state.profile)),tracked(),state.profile,desk,escape,statusSelect),jobs:listing,careers:listing,rolling:listing,contests:listing,programs:listing,sources:sourceView,applications,experience:()=>experienceView({hosted,ownerMode,mode:state.mode,ownerLink}),tasks:taskView,projects:projectView,settings,content:()=>contentView({hosted,ownerMode,ownerLink})};
   content.innerHTML=banner+pages[view]();
   if(isListing())renderResults();
   if(view==='sources')renderSourceResults();
   if(view==='experience')mountExperience($('#experience-workspace'));
+  if(view==='content')mountContent($('#content-planner'));
 }
 function setView(){
   const target=location.hash.slice(1);
