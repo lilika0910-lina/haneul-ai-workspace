@@ -57,6 +57,35 @@ test('public browsing is deliberate and does not give access to private tracking
  const page=await handler(req('home'));assert.equal(page.status,200);assert.match(await page.text(),/workspace-public/);
  assert.equal((await handler(req('feed'))).status,200);
  assert.equal((await handler(req('tracking'))).status,401);
- assert.equal((await handler(req('sign-in'))).status,401);
+ const loginPage=await handler(req('sign-in'));assert.equal(loginPage.status,200);assert.match(await loginPage.text(),/type="password"/);
  assert.equal((await handler(req('sign-in',{headers:{authorization:auth}}))).headers.get('location'),'/?owner=1#applications');
+});
+
+test('form login uses secure cookie and existing private storage, not a query flag',async()=>{
+ const publicEnv={...env,OPEN_PUBLIC_FEED:'1'};
+ let records={};let etag='one';
+ const handler=makeHandler({env:publicEnv,home:async()=>'<head></head>',sdk:async()=>({
+  get:async()=>({blob:{etag},stream:Response.json(records).body}),
+  put:async(_key,body,opts)=>{assert.equal(opts.access,'private');records=JSON.parse(body);etag+='-next';}
+ })});
+ const form=(password,from=origin,resource='sign-in')=>req(resource,{method:'POST',headers:{origin:from,'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:'workspace',password})});
+ const page=await handler(req('sign-in&draft=example'));assert.equal(page.status,200);assert.match(await page.text(),/draft=example/);
+ const anon=await handler(req('home&owner=1'));assert.doesNotMatch(await anon.text(),/workspace-owner/);
+ const wrong=await handler(form('bad-password'));assert.equal(wrong.status,401);assert.equal(wrong.headers.get('set-cookie'),null);
+ assert.equal((await handler(form(env.WORKSPACE_PASSWORD,'https://other.invalid'))).status,403);
+ const login=await handler(form(env.WORKSPACE_PASSWORD,origin,'sign-in&draft=example'));
+ assert.equal(login.status,303);assert.equal(login.headers.get('location'),'/?owner=1&draft=example#jobs');
+ const header=login.headers.get('set-cookie');assert.match(header,/^__Host-haneul-session=/);
+ for(const part of ['Secure','HttpOnly','SameSite=Strict','Path=/','Max-Age=86400'])assert.ok(header.includes(part));
+ assert.ok(!header.includes(env.WORKSPACE_PASSWORD));
+ const cookie=header.split(';')[0];const sessionHeaders={cookie};
+ const ownerPage=await handler(req('home',{headers:sessionHeaders}));const html=await ownerPage.text();assert.match(html,/workspace-owner/);assert.match(html,/workspace-session/);
+ const result=await handler(req('tracking',{method:'POST',headers:{...sessionHeaders,origin,'Content-Type':'application/json'},body:JSON.stringify({op:'merge',rows:{example:row}})}));assert.equal(result.status,200);
+ const saved=await handler(req('tracking',{headers:sessionHeaders}));assert.equal((await saved.json()).rows.example.status,'관심');
+ const tampered=cookie.slice(0,-1)+(cookie.endsWith('a')?'b':'a');assert.equal((await handler(req('tracking',{headers:{cookie:tampered}}))).status,401);
+ assert.equal((await handler(req('draft&id=example'))).status,401);
+ const rotated=makeHandler({env:{...publicEnv,WORKSPACE_PASSWORD:'different-test-only-1234567890abcdef'},sdk:()=>{throw Error('must not read private data');}});
+ assert.equal((await rotated(req('tracking',{headers:sessionHeaders}))).status,401);
+ const badLogout=await handler(req('sign-out',{method:'POST',headers:{cookie,origin:'https://other.invalid'}}));assert.equal(badLogout.status,403);
+ const logout=await handler(req('sign-out',{method:'POST',headers:{cookie,origin}}));assert.equal(logout.status,204);assert.match(logout.headers.get('set-cookie'),/Max-Age=0/);
 });
