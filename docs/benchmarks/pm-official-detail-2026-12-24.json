@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "checkedDateKst": "2026-12-24",
+  "purpose": "37 fixed candidates; listing-first manual tool replay vs official-first browser DOM pre-extraction. No feed writes.",
+  "baseline": {
+    "sample": 37,
+    "method": "listing-first + manual official verification via web search/open",
+    "toolElapsedSeconds": 14.913,
+    "toolSecondsPerCandidate": 0.40305405405405403,
+    "listingOpened": 37,
+    "officialVerified": 10,
+    "fixed": 5,
+    "rolling": 5,
+    "notRelevantPriority": 9,
+    "closedListing": 1,
+    "unresolved": 17,
+    "fullWallTime": null
+  },
+  "officialFirst": {
+    "sample": 37,
+    "searchBatches": 10,
+    "searchHostWallSeconds": 0.588,
+    "officialURLTargets": 16,
+    "unresolvedOfficialURL": 21,
+    "renderedBrowserWallSeconds": 101.134,
+    "secondsPerTargetedURL": 6.320875,
+    "secondsPerSample": 2.7333513513513514,
+    "structuredCoreFields": 4,
+    "structuredMandatoryQualifications": 0,
+    "strictAutomaticVerified": 0,
+    "nonRawHtml": true,
+    "structuredObservations": [
+      {
+        "candidateId": "linkareer-372803",
+        "organization": "NAVER CLOUD",
+        "validThrough": "2026.12.30 18:00:00",
+        "qualificationFieldPresent": false,
+        "descriptionPresent": false,
+        "datePosted": "not_observed"
+      },
+      {
+        "candidateId": "linkareer-372616",
+        "organization": "NAVER CLOUD",
+        "validThrough": "2026.12.30 18:00:00",
+        "qualificationFieldPresent": false,
+        "descriptionPresent": false,
+        "datePosted": "not_observed"
+      },
+      {
+        "candidateId": "linkareer-372003",
+        "organization": "링커리어",
+        "validThrough": "2027-01-31T14:59:59.999Z",
+        "qualificationFieldPresent": false,
+        "descriptionPresent": true,
+        "datePosted": "not_observed"
+      },
+      {
+        "candidateId": "linkareer-372004",
+        "organization": "링커리어",
+        "validThrough": "2027-01-31T14:59:59.999Z",
+        "qualificationFieldPresent": false,
+        "descriptionPresent": true,
+        "datePosted": "not_observed"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "linkareer-372803",
+      "organization": "네이버클라우드 주식회사",
+      "title": "[NAVER CLOUD] AI Factory(MLOps) 플랫폼 서비스 기획 (체험형 인턴)",
+      "sourceUrl": "https://linkareer.com/activity/372803",
+      "listingDeadline": "2026-12-30",
+      "baseline": "fixed-confirmed-existing",
+      "officialFirst": "fixed structured core + visible qualification, existing",
+      "officialTarget": "https://recruit.navercloudcorp.com/rcrt/view.do?annoId=30005801&lang=ko"
+    },
+    {
+      "id": "linkareer-372676",
+      "organization": "딜라이트룸",
+      "title": "[알라미] Product Operation Intern",
+      "sourceUrl": "https://linkareer.com/activity/372676",
+      "listingDeadline": "2027-01-03",
+      "baseline": "pending",
+      "officialFirst": "manual date check",
+      "officialTarget": "https://delightroom.ninehire.site/job_posting/mmVBNP8U"
+    },
+    {
+      "id": "linkareer-372616",
+      "organization": "NAVER CLOUD",
+      "title": "[NAVER CLOUD] 금융 클라우드 사업기획 및 B2B 마케팅 지원 (체험형 인턴)",
+      "sourceUrl": "https://linkareer.com/activity/372616",
+      "listingDeadline": "2026-12-30",
+      "baseline": "fixed-confirmed-duplicate",
+      "officialFirst": "fixed structured core + visible qualification, duplicate",
+      "officialTarget": "https://recruit.navercloudcorp.com/rcrt/view.do?annoId=30005847&lang=ko"
+    },
+    {
+      "id": "linkareer-372575",
+      "organization": "신세계야구단",
+      "title": "[신세계야구단] 2027 SSG랜더스 겨울인턴 채용 (SNS/디지털마케팅)",
+      "sourceUrl": "https://linkareer.com/activity/372575",
+      "listingDeadline": "2027-01-03",
+      "baseline": "pending",
+      "officialFirst": "shell or login",
+      "officialTarget": "https://job.shinsegae.com/rcrut/detail/5519"
+    },
+    {
+      "id": "linkareer-372892",
+      "organization": "Promesa USA",
+      "title": "[미국] LA 위치한 여성 캐쥬얼 패션 기업 Import Production Team / 디자인팀 모집",
+      "sourceUrl": "https://linkareer.com/activity/372892",
+      "listingDeadline": null,
+      "baseline": "out-of-priority",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-372688",
+      "organization": "메드넥스트",
+      "title": "[메드넥스트] 글로벌 디지털 헬스케어 스타트업 CEO 직속 전략 인턴 모집 (한국/일본 근무)",
+      "sourceUrl": "https://linkareer.com/activity/372688",
+      "listingDeadline": null,
+      "baseline": "pending",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-372980",
+      "organization": "라이드플럭스",
+      "title": "[라이드플럭스] 자율주행 플랫폼 기구 설계 엔지니어 모집 (채용연계형 인턴/신입)",
+      "sourceUrl": "https://linkareer.com/activity/372980",
+      "listingDeadline": null,
+      "baseline": "out-of-priority",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-372552",
+      "organization": "카카오뱅크",
+      "title": "[카카오뱅크] 데이터센터 운영 관리자 (채용연계형 인턴)",
+      "sourceUrl": "https://linkareer.com/activity/372552",
+      "listingDeadline": "2027-01-04",
+      "baseline": "out-of-priority",
+      "officialFirst": "generic shell",
+      "officialTarget": "https://recruit.kakaobank.com/jobs/275700"
+    },
+    {
+      "id": "linkareer-372448",
+      "organization": "주식회사 밸류아이콘",
+      "title": "[스팟워크] 그로스 마케터 인턴 채용 (숏폼·릴스·SNS 운영 / 주 5일 오후 4시간 / 3개월 후 정규직 전환 전제)",
+      "sourceUrl": "https://linkareer.com/activity/372448",
+      "listingDeadline": null,
+      "baseline": "pending",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-372445",
+      "organization": "카카오페이",
+      "title": "[카카오페이] [어시스턴트] 틴즈 & 시니어 유저 그로스 업무 및 홈 운영 지원",
+      "sourceUrl": "https://linkareer.com/activity/372445",
+      "listingDeadline": null,
+      "baseline": "pending",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-372014",
+      "organization": "온더플래닛(주)",
+      "title": "[온더플래닛] 2027년 6기 인턴사원 채용(BIPM)",
+      "sourceUrl": "https://linkareer.com/activity/372014",
+      "listingDeadline": "2026-12-27",
+      "baseline": "pending",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-372012",
+      "organization": "온더플래닛(주)",
+      "title": "[온더플래닛] 2027년 6기 인턴사원 채용_PM(AE), PFM(퍼포먼스매니저)",
+      "sourceUrl": "https://linkareer.com/activity/372012",
+      "listingDeadline": "2026-12-27",
+      "baseline": "out-of-priority",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-371251",
+      "organization": "타인에이아이",
+      "title": "[타인에이아이] Growth Marketer",
+      "sourceUrl": "https://linkareer.com/activity/371251",
+      "listingDeadline": "2027-03-15",
+      "baseline": "pending",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-370961",
+      "organization": "모두닥 주식회사",
+      "title": "[채용전환형/월 500만원] 모두닥 Problem Solver - Product Marketer 인턴",
+      "sourceUrl": "https://linkareer.com/activity/370961",
+      "listingDeadline": "2026-12-31",
+      "baseline": "pending",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-370774",
+      "organization": "아이벡스",
+      "title": "[아이벡스] SCM 구매자재 인턴 채용",
+      "sourceUrl": "https://linkareer.com/activity/370774",
+      "listingDeadline": "2027-03-11",
+      "baseline": "rolling-confirmed",
+      "officialFirst": "visible title/qualification/rolling, lower-priority SCM",
+      "officialTarget": "https://career.aivexvision.ai/job_posting/BeUHwHHC"
+    },
+    {
+      "id": "linkareer-370715",
+      "organization": "넥스트그라운드",
+      "title": "앱/웹 서비스 기획 (PM) (전환형 인턴)",
+      "sourceUrl": "https://linkareer.com/activity/370715",
+      "listingDeadline": "2026-12-25",
+      "baseline": "closed-listing-only",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-372062",
+      "organization": "펜타시큐리티시스템",
+      "title": "[펜타시큐리티시스템] 기획실 Product Manager 인재 모집 (신입/경력)",
+      "sourceUrl": "https://linkareer.com/activity/372062",
+      "listingDeadline": "2027-01-29",
+      "baseline": "pending",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-372004",
+      "organization": "링커리어",
+      "title": "[링커리어] 타임스프레드팀 데이터분석 담당 산업기능요원",
+      "sourceUrl": "https://linkareer.com/activity/372004",
+      "listingDeadline": "2027-01-31",
+      "baseline": "fixed-confirmed-special-only",
+      "officialFirst": "structured core, special-only exclude",
+      "officialTarget": "https://linkareer.com/activity/372004"
+    },
+    {
+      "id": "linkareer-372003",
+      "organization": "링커리어",
+      "title": "[링커리어] 타임스프레드팀 데이터분석가(광고수익화)",
+      "sourceUrl": "https://linkareer.com/activity/372003",
+      "listingDeadline": "2027-01-31",
+      "baseline": "fixed-confirmed-existing",
+      "officialFirst": "fixed structured core + visible qualification, existing",
+      "officialTarget": "https://linkareer.com/activity/372003"
+    },
+    {
+      "id": "linkareer-371887",
+      "organization": "토스뱅크",
+      "title": "[토스뱅크] Data Engineer (Product)",
+      "sourceUrl": "https://linkareer.com/activity/371887",
+      "listingDeadline": "2026-12-27",
+      "baseline": "fixed-confirmed-experience-required",
+      "officialFirst": "manual deadline check",
+      "officialTarget": "https://toss.im/career/job-detail?job_id=4740827003&sub_position_id=4740827003"
+    },
+    {
+      "id": "linkareer-371764",
+      "organization": "하이엠솔루텍",
+      "title": "[하이엠솔루텍] [정규직] HVAC 공무 PM 담당자 모집(대전)",
+      "sourceUrl": "https://linkareer.com/activity/371764",
+      "listingDeadline": "2026-12-27",
+      "baseline": "out-of-priority",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-371762",
+      "organization": "하이엠솔루텍",
+      "title": "[하이엠솔루텍] [정규직] HVAC 현장 PM 담당자 모집(서울)",
+      "sourceUrl": "https://linkareer.com/activity/371762",
+      "listingDeadline": "2026-12-27",
+      "baseline": "out-of-priority",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-371589",
+      "organization": "로브로스",
+      "title": "[로브로스] [하드웨어팀] Humanoid Robotics Engineer – Product Engineering",
+      "sourceUrl": "https://linkareer.com/activity/371589",
+      "listingDeadline": "2027-03-16",
+      "baseline": "out-of-priority",
+      "officialFirst": "blank",
+      "officialTarget": "https://robros.careers.team/job-descriptions/5M0np3NE6G"
+    },
+    {
+      "id": "linkareer-371556",
+      "organization": "섹타나인",
+      "title": "[섹타나인] 플랫폼·VAN 정산 운영 및 정산 기획 담당 신입 채용",
+      "sourceUrl": "https://linkareer.com/activity/371556",
+      "listingDeadline": "2026-12-28",
+      "baseline": "pending",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-371850",
+      "organization": "주식회사 도슨트프로코리아",
+      "title": "[DocentPro] Growth Intern (AI-native) 채용 | 한국 원격, 2027년 1월 시작",
+      "sourceUrl": "https://linkareer.com/activity/371850",
+      "listingDeadline": null,
+      "baseline": "pending",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-371737",
+      "organization": "카카오스타일",
+      "title": "[카카오스타일] [인턴] CRM 마케터",
+      "sourceUrl": "https://linkareer.com/activity/371737",
+      "listingDeadline": null,
+      "baseline": "rolling-confirmed",
+      "officialFirst": "visible title/qualification/rolling",
+      "officialTarget": "https://career.kakaostyle.com/job_posting/4prSt76S"
+    },
+    {
+      "id": "linkareer-371618",
+      "organization": "누리미디어",
+      "title": "[사업기획] AI 신규사업 PM (체험형 인턴)",
+      "sourceUrl": "https://linkareer.com/activity/371618",
+      "listingDeadline": null,
+      "baseline": "pending",
+      "officialFirst": "official closed",
+      "officialTarget": "https://nurimedia.ninehire.site/job_posting/KCzS1dmW"
+    },
+    {
+      "id": "linkareer-370675",
+      "organization": "뤼튼테크놀로지스",
+      "title": "JP Growth Marketer 인턴",
+      "sourceUrl": "https://linkareer.com/activity/370675",
+      "listingDeadline": null,
+      "baseline": "pending",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-370440",
+      "organization": "CTK OTC LABORATORIES",
+      "title": "[미국] 한국에 본사를 두고 있는 스킨케어 및 색조화장품 제조회사 R&D/QA/QC/Production/세일즈 채용",
+      "sourceUrl": "https://linkareer.com/activity/370440",
+      "listingDeadline": null,
+      "baseline": "out-of-priority",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-370367",
+      "organization": "지멘스인더스트리소프트웨어",
+      "title": "[지멘스인더스트리소프트웨어] 디지털 인더스트리 소프트웨어｜System Simulation Presales Intern : SSP Intern",
+      "sourceUrl": "https://linkareer.com/activity/370367",
+      "listingDeadline": null,
+      "baseline": "pending",
+      "officialFirst": "blank; title mismatch, not verified",
+      "officialTarget": "https://jobs.sw.siemens.com/seoul-kor/structure-simulation-presales-intern-ssp-intern/14A53B64B95841C2AE3FF886E5F6EE06/job/"
+    },
+    {
+      "id": "linkareer-370138",
+      "organization": "엔세이피아",
+      "title": "[엔세이피아] AI 서비스 기획 인턴",
+      "sourceUrl": "https://linkareer.com/activity/370138",
+      "listingDeadline": null,
+      "baseline": "rolling-confirmed",
+      "officialFirst": "manual qualification/active check",
+      "officialTarget": "https://recruit.ensapia.co.kr/job_posting/jVp1nf87"
+    },
+    {
+      "id": "linkareer-369992",
+      "organization": "삼일회계법인",
+      "title": "[삼일회계법인] [삼일피더블유씨엑셀러레이션센터] 삼일회계법인 자회사 회계·세무·급여·자금 BPO 지원 인턴 채용 (3개월)",
+      "sourceUrl": "https://linkareer.com/activity/369992",
+      "listingDeadline": null,
+      "baseline": "out-of-priority",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-369857",
+      "organization": "카카오페이",
+      "title": "[카카오페이] [어시스턴트] 굿딜 서비스 운영 지원",
+      "sourceUrl": "https://linkareer.com/activity/369857",
+      "listingDeadline": null,
+      "baseline": "pending",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-369643",
+      "organization": "마녀공장",
+      "title": "북미 그로스 마케터 체험형 인턴 채용",
+      "sourceUrl": "https://linkareer.com/activity/369643",
+      "listingDeadline": null,
+      "baseline": "rolling-confirmed",
+      "officialFirst": "manual qualification check",
+      "officialTarget": "https://career.manyo.co.kr/job_posting/F2wRzsUr"
+    },
+    {
+      "id": "linkareer-369634",
+      "organization": "피알원",
+      "title": "[피알원] 디지털 PR 인턴 채용",
+      "sourceUrl": "https://linkareer.com/activity/369634",
+      "listingDeadline": null,
+      "baseline": "pending",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-371763",
+      "organization": "주식회사 언박싱드림즈",
+      "title": "[펫나잇] 반려동물 플랫폼 CX 매니저 채용",
+      "sourceUrl": "https://linkareer.com/activity/371763",
+      "listingDeadline": null,
+      "baseline": "pending",
+      "officialFirst": "direct official URL unresolved",
+      "officialTarget": null
+    },
+    {
+      "id": "linkareer-371420",
+      "organization": "제이시스메디칼",
+      "title": "[제이시스메디칼] 시장조사 및 영업데이터 관리 담당자 채용 (신입/경력 무관)",
+      "sourceUrl": "https://linkareer.com/activity/371420",
+      "listingDeadline": null,
+      "baseline": "rolling-confirmed",
+      "officialFirst": "manual qualification check",
+      "officialTarget": "https://career.jeisys.com/job_posting/NzKXGVR8"
+    }
+  ]
+}
