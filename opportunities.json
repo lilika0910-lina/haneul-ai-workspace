@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T18:11:43.237Z",
+  "updatedAt": "2026-12-23T18:17:08.511Z",
   "items": [
     {
       "id": "cloud-kream-30005821",
@@ -1862,6 +1862,38 @@
       "submission": "공고 페이지 지원; 서류→면접→입사 조율.",
       "benefits": "정규직(수습 3개월), 주5일 9~18시 시차출퇴근.",
       "zeroExperience": true,
+      "applicationMethod": "online"
+    },
+    {
+      "id": "cloud-tossbank-4740827003",
+      "kind": "job",
+      "category": "entry",
+      "organization": "토스뱅크",
+      "title": "Data Engineer (Product)",
+      "location": "미확인",
+      "track": "프로덕트 데이터 엔지니어링",
+      "deadline": "2026-12-27",
+      "tags": [
+        "신입",
+        "데이터 엔지니어링",
+        "Data Product",
+        "데이터 파이프라인",
+        "Python",
+        "Spark",
+        "Airflow",
+        "금융"
+      ],
+      "sourceUrl": "https://toss.im/career/job-detail?job_id=4740827003&sub_position_id=4740827003",
+      "verifiedAt": "2026-12-24",
+      "summary": "고객 데이터 제품 개발, 고객군 기반 메시지 시스템·데이터 파이프라인 구축, 금융정보 연계 및 데이터 품질·소비자보호 모니터링.",
+      "eligibility": "Python, Java, Kotlin 등 프로그래밍 역량과 Hadoop·Spark·Airflow 등을 활용한 대규모 파이프라인 설계·구축·운영 경험 필요. 최소 근무 연차는 명시되지 않았으나 실무 또는 프로젝트 경험 요건이 있음.",
+      "preferred": "실제 데이터 제품 활용 경험, 실시간 데이터 스트리밍, Kotlin/Spring 개발, 비개발 직군 협업 경험.",
+      "submission": "프로젝트 역할과 실제 활용 성과를 담은 이력서로 온라인 지원. 직무 및 문화 인터뷰, 레퍼런스 확인 등을 진행.",
+      "closingEvidence": "기업 공식 채용 상세에서 2026년 12월 27일 지원 마감 안내와 지원 버튼을 확인. 마감 시각 미기재.",
+      "benefits": "정규직. 입사일은 2027년 1분기 중 협의.",
+      "employerSectors": [
+        "bank"
+      ],
       "applicationMethod": "online"
     }
   ],
@@ -6682,17 +6714,6 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2027-01-10",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-371887",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371887",
-      "title": "[토스뱅크] Data Engineer (Product)",
-      "organization": "토스뱅크",
-      "kind": "job",
-      "category": "entry",
-      "deadline": "2026-12-27",
       "lastSeen": "2026-12-21"
     },
     {
@@ -12852,6 +12873,11 @@
       "sourceUrl": "https://linkareer.com/activity/371618",
       "decidedAt": "2026-12-24",
       "category": "closed"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/371887",
+      "decidedAt": "2026-12-24",
+      "category": "duplicate-verified"
     }
   ]
 }
