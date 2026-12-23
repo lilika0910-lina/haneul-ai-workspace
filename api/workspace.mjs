@@ -4,6 +4,7 @@ import {normalizeOpportunities,validDate,validId,STATUSES,dateISO} from '../src/
 
 import {normalizeCandidates} from '../src/candidates.js';
 import {handleExperience} from '../server/experience.mjs';
+import {handleContent} from '../server/content.mjs';
 import {readVersionedBlob,privateStorageCode} from '../server/blob-revision.mjs';
 
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Robots-Tag':'noindex, nofollow'};
@@ -150,6 +151,7 @@ export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@verc
     }
     if(resource==='draft')return handleDraft(req,url,sdk);
     if(resource==='experience')return handleExperience(req,sdk,{json,ownOrigin});
+    if(resource==='content')return handleContent(req,sdk,{json,ownOrigin});
     if(resource!=='tracking')return json({error:'Not found'},404);
     if(!['GET','POST'].includes(req.method))return json({error:'Method not allowed'},405);
     if(req.method==='POST'&&(!ownOrigin(req)||!/^application\/json(?:;|$)/i.test(req.headers.get('content-type')||'')))return json({error:'Invalid request origin or type'},403);

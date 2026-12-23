@@ -309,3 +309,18 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
  .experience-print-dialog thead{display:table-header-group}
  .experience-print-dialog tr{break-inside:avoid}
 }
+
+/* SNS content planning: independent private records, responsive on small screens. */
+.content-toolbar,.content-card{margin-bottom:18px}
+.content-toolbar .material-actions{margin:0 0 12px;flex-wrap:wrap}
+.content-card label{display:grid;gap:6px;font-weight:600;margin:10px 0}
+.content-card input:not([type=file]),.content-card select,.content-card textarea{width:100%;min-width:0}
+.content-form-grid{display:grid;grid-template-columns:minmax(70px,.5fr) minmax(160px,2fr) minmax(140px,1fr) minmax(140px,1fr) minmax(100px,1fr);gap:12px}
+.content-links{display:flex;flex-direction:column;gap:6px;margin:8px 0 14px;overflow-wrap:anywhere}
+.content-photo-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.content-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,200px));gap:12px}
+.content-photos figure{margin:0;min-width:0;padding:8px;border:1px solid #ddd;border-radius:8px}
+.content-photos img{width:100%;height:148px;object-fit:contain;background:#f4f4f4;border-radius:5px}
+.content-photos figcaption{font-size:12px;overflow-wrap:anywhere;margin:6px 0}
+@media(max-width:900px){.content-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.content-form-grid{grid-template-columns:1fr}.content-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
