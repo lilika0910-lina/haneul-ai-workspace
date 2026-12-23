@@ -116,3 +116,28 @@ test('self-authored-only policy is normalized and never emits a ghostwriting req
  assert.match(markup,/직접 작성 필수 · AI 자기소개서 대필 금지/);
  assert.match(markup,/data-application-editor/);assert.match(markup,/입사지원서 · PDF/);
 });
+
+test('private v3 question templates retain byte limits and preserve prior work without exposing private data',async()=>{
+ const {normalizeQuestionTemplate,parsePrivateTemplateDraft,serializePrivateTemplateDraft,mergePrivateTemplateDraft,questionReferenceText,draftLimitLabel,countDraftBytes}=await import('../src/application-materials.js');
+ const template={sourceUrl:'https://example.org/private-form',instructions:'확인한 Byte 제한',items:[{id:'q1',label:'문항 1',prompt:'가상 질문 1',maxChars:null,maxBytes:2000},{id:'q2',label:'문항 2',prompt:'가상 질문 2',maxChars:null,maxBytes:2000}]};
+ const raw=JSON.stringify({schemaVersion:3,opportunityId:item.id,template,answers:{q1:'',q2:''},notes:''});
+ const imported=parsePrivateTemplateDraft(raw,item.id);
+ assert.equal(imported.template.items[0].maxBytes,2000);assert.equal(imported.template.items[0].maxChars,null);
+ assert.match(draftLimitLabel(imported.template.items[0]),/2000 Bytes/);assert.doesNotMatch(draftLimitLabel(imported.template.items[0]),/2000자/);
+ assert.equal(countDraftBytes('가 A'),5);
+ assert.equal(parsePrivateTemplateDraft(serializePrivateTemplateDraft(imported,item.id),item.id).template.items.length,2);
+ assert.throws(()=>parsePrivateTemplateDraft(raw,'wrong'));
+ assert.throws(()=>parsePrivateTemplateDraft(JSON.stringify({...JSON.parse(raw),template:{...template,sourceUrl:'javascript:alert(1)'}}),item.id));
+ assert.throws(()=>parsePrivateTemplateDraft(JSON.stringify({...JSON.parse(raw),answers:{q1:'직접 작성 제한 시험'}}),item.id,{allowAnswers:false}));
+ assert.equal(parsePrivateTemplateDraft(raw,item.id,{allowAnswers:false}).answers.q1,'');
+ const old={answers:{q1:'기존 작성 답변',q2:'보존할 예전 답변'},notes:'내 메모'};
+ const oldTemplate=normalizeQuestionTemplate({...template,items:[template.items[0],{...template.items[1],prompt:'달랐던 예전 질문'}]});
+ const merged=mergePrivateTemplateDraft(old,oldTemplate,imported,item.id);
+ assert.equal(merged.answers.q1,'기존 작성 답변');assert.equal(merged.answers.q2,'');
+ assert.match(merged.notes,/보존할 예전 답변/);assert.match(merged.notes,/내 메모/);
+ assert.match(mergePrivateTemplateDraft('예전 초안',null,imported,item.id).notes,/예전 초안/);
+ const pdf=questionReferenceText(imported.template);
+ assert.match(pdf,/가상 질문 1/);assert.match(pdf,/2000 Bytes/);assert.doesNotMatch(pdf,/기존 작성 답변|내 메모/);
+ const publicRecord=normalizeOpportunities([{...item,privateTemplate:imported.template,answers:{q1:'PRIVATE'}}])[0];
+ assert.doesNotMatch(JSON.stringify(publicRecord),/가상 질문|PRIVATE|private-template/);
+});
