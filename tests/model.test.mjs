@@ -52,4 +52,5 @@ test('브라우저 저장: 데모와 실제 기록 분리 및 손상 복구',()=
  assert.equal(saveState(current,{setItem:()=>{throw Error('blocked')}}),false);
 });
 
-test('메뉴 이름과 순서 개편 시 기존 경로 보존',()=>{assert.deepEqual(VIEWS.map(([route,label])=>[route,label]),[["overview","대시보드"],["calendar","달력"],["applications","지원서"],["experience","경험 정리"],["jobs","사기업"],["careers","공기업"],["contests","공모전"],["programs","창업"],["tasks","할일"],["projects","프로젝트"],["settings","설정"],["sources","수집출처"]]);});
+test('메뉴 이름과 순서 개편 시 기존 경로 보존',()=>{assert.deepEqual(VIEWS.map(([route,label])=>[route,label]),[["overview","대시보드"],["calendar","달력"],["applications","지원서"],["experience","경험 정리"],["jobs","사기업"],["careers","공기업"],["rolling","상시모집"],["contests","공모전"],["programs","창업"],["tasks","할일"],["projects","프로젝트"],["settings","설정"],["sources","수집출처"]]);});
+
