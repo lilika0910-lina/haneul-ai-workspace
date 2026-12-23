@@ -4,6 +4,7 @@ import {VIEWS,STATUSES,newState,dateISO,daysLeft,deadlineLabel,score,filterItems
 import {SOURCE_KINDS,SOURCE_GROUPS,SOURCE_ACCESS,validateSources,filterSources} from './sources.js';
 import {MATCH_TYPES,matchType,matchesPreferences} from './fit.js';
 import {normalizeCandidates,candidateSources} from './candidates.js';
+import {SECTORS,WORK_REGIONS,TALENT_SCOPES,TALENT_MECHANISMS,defaultCareerFilters,careerMatches,employerSectors,regionalTalent,talentLabel} from './career.js';
 import {demoItems} from './demo.js';
 import {readState,saveState} from './storage.js';
 import {cloudTracking,downloadTracking,readTrackingBackup} from './hosted-tracking.js';
@@ -33,6 +34,8 @@ let sources=[], sourceError='', sourcesLoading=true;
 let sourceKind='all',sourceGroup='all';
 const demo=demoItems();
 let view='overview';
+let careerFilters=defaultCareerFilters();
+const isListing=()=>['jobs','careers','contests','programs'].includes(view);
 let filters={query:'',track:'all',includeClosed:false,verification:'all',sort:view==='programs'?'deadline':'match',all:true};
 const entries=()=>state.mode==='demo'?demo:live;
 const tracked=()=>state.tracking[state.mode];
@@ -62,13 +65,15 @@ function opportunityCards(items){
   if(!items.length)return empty('이 조건에 맞는 공고가 없습니다. 전체 공고를 보거나 설정에서 조건을 조정해보세요.');
   return `<ol class="fit-list">${items.map((o,i)=>{
     const fit=score(o,state.profile), url=safeURL(o.sourceUrl);
-    const details=[['담당 업무·과제',o.summary],['필수 자격',o.eligibility],['우대 조건',o.preferred],['학력',o.education],['접수·제출물',o.submission],['마감 근거',o.closingEvidence],['준비 팁',o.tip],['포트폴리오 아이디어',o.portfolio]];
+    const talent=view==='careers'?regionalTalent(o):[];
+    const careerTags=view==='careers'?employerSectors(o).map(k=>SECTORS[k]):[];
+    const details=[...talent.map(t=>[talentLabel(t),t.evidence]),['담당 업무·과제',o.summary],['필수 자격',o.eligibility],['우대 조건',o.preferred],['학력',o.education],['접수·제출물',o.submission],['마감 근거',o.closingEvidence],['준비 팁',o.tip],['포트폴리오 아이디어',o.portfolio]];
     return `<li class="fit-card"><article>
       <div class="fit-head"><span><b class="fit-rank">${String(i+1).padStart(2,'0')}</b> ${escape(o.organization)}${o.isDemo?' · 예시':''}</span>${deadline(o)}</div>
       <h3>${escape(o.title)}</h3>
       <p class="fit-meta">${escape(o.location)} · ${MATCH_TYPES[matchType(o)]} · 마감 ${escape(o.deadline||'미정')}${o.deadline?' '+escape(o.closeTime||'시각 미확인'):''}</p>
       ${o.summary?`<p class="fit-highlight"><mark>${escape(o.summary)}</mark></p>`:''}
-      <div class="fit-chips"><b class="fit-score">적합도 ${fit.points}/100</b><span>${escape(o.track)}</span>${o.education?`<span>${escape(o.education)}</span>`:''}${o.benefits?`<span>${escape(o.benefits)}</span>`:''}</div>
+      <div class="fit-chips"><b class="fit-score">적합도 ${fit.points}/100</b><span>${escape(o.track)}</span>${careerTags.map(x=>'<span class="career-sector">'+escape(x)+'</span>').join('')}${view==='careers'?(talent.length?talent.map(t=>'<span class="career-talent">'+escape(talentLabel(t))+'</span>').join(''):'<span class="career-unknown">지역인재 정보 미확인</span>'):''}${o.education?`<span>${escape(o.education)}</span>`:''}${o.benefits?`<span>${escape(o.benefits)}</span>`:''}</div>
       <p class="fit-why">${escape(fit.summary)}</p>
       <div class="fit-actions"><div>지원 상태 ${statusSelect(o.id,own(tracked(),o.id)?.status||'')}</div>${url?`<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">공고 원문 ↗</a>`:''}</div>
       <div class="fit-chips fit-breakdown" aria-label="적합도 항목">${fit.breakdown.map(x=>`<span>${escape(x.label)} <b>${x.points}/${x.max}</b></span>`).join('')}</div>
@@ -96,10 +101,15 @@ function overview(){
     <div class="panel-foot">${link('tasks','일정 · 할 일 관리')}</div></section></div>
     <section class="panel progress-panel"><div class="panel-head"><div><h2>지원 진행 현황</h2><p>등록된 공고 상태</p></div>${link('applications','지원 현황')}</div><div class="stages">${STATUSES.map(s=>`<div><span>${s}</span><strong>${open.filter(x=>x.status===s).length}</strong></div>`).join('')}</div></section>`;
 }
-const viewType=()=>view==='jobs'?'job':view==='programs'?'program':'contest';
+const viewType=()=>['jobs','careers'].includes(view)?'job':view==='programs'?'program':'contest';
+function careerControls(){
+  const select=(key,label,options)=>`<label>${label}<select data-career-filter="${key}">${Object.entries(options).map(([v,t])=>`<option value="${escape(v)}" ${careerFilters[key]===v?'selected':''}>${escape(t)}</option>`).join('')}</select></label>`;
+  const sectors=Object.entries(SECTORS).map(([key,label])=>`<button data-sector="${key}" aria-pressed="${careerFilters.sector===key}">${label} <span data-sector-count="${key}"></span></button>`).join('');
+  return `<div class="career-controls"><p class="career-intro">기관 유형, 실제 근무지, 지역인재 지원 요건을 따로 구분합니다. 근무지가 전북이라고 전북 지역인재 전형인 것은 아니에요.</p><div class="fit-tabs career-tabs" role="group" aria-label="기관 유형">${sectors}</div><div class="career-grid">${select('workRegion','근무지',WORK_REGIONS)}${select('jobType','고용 유형',{all:'전체',intern:'인턴',entry:'신입'})}${select('talentScope','지역인재 범위',{all:'전체',target:'전북·전남·호남·비수도권 모아보기',...TALENT_SCOPES})}${select('mechanism','지역인재 방식',TALENT_MECHANISMS)}</div><div class="career-foot"><small>지역 조건을 확정할 수 없는 공고는 ‘권역 미확인’ 또는 ‘정보 미확인’으로 남겨요. 확인 중인 후보에는 자격을 추정하지 않습니다.</small><button type="button" class="ghost" id="career-reset">필터 초기화</button></div></div>`;
+}
 function listing(){
-  return `${title(view==='jobs'?'채용 공고':view==='programs'?'창업·정책':'공모전',view==='programs'?'창업지원과 청년정책의 지원 대상, 신청 조건, 마감일을 확인하세요.':'전체 수집 공고를 보거나, 설정한 내 조건만 적용해 볼 수 있어요.')}
-  <section class="panel fit-panel"><div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="기업명, 공고명, 키워드 검색" aria-label="공고 검색" value="${escape(filters.query)}"></label><label>보기 <select id="fit-scope"><option value="mine">내 조건 적용</option><option value="all" ${filters.all?'selected':''}>전체 공고</option></select></label>${state.mode==='live'?'<label>검증 상태 <select id="verification"><option value="all">전체 수집</option><option value="verified">원문 확인 완료</option><option value="pending">원문 확인 중</option></select></label>':''}<label>정렬 <select id="sort"><option value="match" ${filters.sort==='match'?'selected':''}>적합도순</option><option value="deadline" ${filters.sort==='deadline'?'selected':''}>마감 임박순</option></select></label><label class="check"><input id="closed" type="checkbox" ${filters.includeClosed?'checked':''}> 마감 포함</label>${link('settings','내 조건 설정')}</div><div id="results"></div></section>`;
+  return `${title(view==='careers'?'공기업 · 은행 · 지역인재':view==='jobs'?'채용 공고':view==='programs'?'창업·정책':'공모전',view==='careers'?'공공기관과 금융권의 일반 모집, 지역 우대 및 근무지를 비교하세요.':view==='programs'?'창업지원과 청년정책의 지원 대상, 신청 조건, 마감일을 확인하세요.':'전체 수집 공고를 보거나, 설정한 내 조건만 적용해 볼 수 있어요.')}
+  <section class="panel fit-panel">${view==='careers'?careerControls():''}<div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="기업명, 공고명, 키워드 검색" aria-label="공고 검색" value="${escape(filters.query)}"></label><label>보기 <select id="fit-scope"><option value="mine">내 조건 적용</option><option value="all" ${filters.all?'selected':''}>전체 공고</option></select></label>${state.mode==='live'?'<label>검증 상태 <select id="verification"><option value="all">전체 수집</option><option value="verified">원문 확인 완료</option><option value="pending">원문 확인 중</option></select></label>':''}<label>정렬 <select id="sort"><option value="match" ${filters.sort==='match'?'selected':''}>적합도순</option><option value="deadline" ${filters.sort==='deadline'?'selected':''}>마감 임박순</option></select></label><label class="check"><input id="closed" type="checkbox" ${filters.includeClosed?'checked':''}> 마감 포함</label>${link('settings','내 조건 설정')}</div><div id="results"></div></section>`;
 }
 const CANDIDATE_PAGE_SIZE=25;
 function pendingList(rows){
@@ -115,19 +125,25 @@ function renderResults(){
   const node=$('#results');if(!node)return;
   const verification=$('#verification');if(verification)verification.value=filters.verification;
   const query=filters.query.trim().toLowerCase();
-  const pool=state.mode==='live'?candidates.filter(o=>o.kind===viewType()):[];
+  const career=view==='careers';
+  const pool=state.mode==='live'?candidates.filter(o=>o.kind===viewType()&&(!career||careerMatches(o,careerFilters,{pending:true}))):[];
   const pending=pool.filter(o=>!query||[o.title,o.organization,candidateSources[o.source].label].join(' ').toLowerCase().includes(query)).sort((a,b)=>filters.sort==='deadline'?(a.deadline||'9999').localeCompare(b.deadline||'9999'):0);
   const pendingOnly=state.mode==='live'&&filters.verification==='pending';
   const showPending=state.mode==='live'&&filters.verification!=='verified'&&filters.all&&(pendingOnly||pool.length>0);
   const open=new Set([...node.querySelectorAll('details[open]')].map(d=>d.dataset.fit));
-  const items=filterItems(entries(),{...filters,track:'all',kind:viewType(),usePreferences:!filters.all},state.profile);
+  const baseItems=filterItems(entries(),{...filters,track:'all',kind:viewType(),usePreferences:!filters.all},state.profile);
+  const items=career?baseItems.filter(o=>careerMatches(o,careerFilters)):baseItems;
+  if(career)for(const el of content.querySelectorAll('[data-sector-count]')){
+    el.textContent=baseItems.filter(o=>careerMatches(o,{...careerFilters,sector:el.dataset.sectorCount})).length;
+  }
   const tracks=new Map();
   for(const item of items)tracks.set(item.track,(tracks.get(item.track)||0)+1);
   if(filters.track!=='all'&&!tracks.has(filters.track))filters.track='all';
   const visible=items.filter(o=>filters.track==='all'||filters.track===o.track);
   const chips=[['all','전체',items.length],...[...tracks].map(([k,v])=>[k,k,v])];
-  const verifiedMarkup=`<div class="fit-tabs" role="group" aria-label="분야 필터">${chips.map(([k,label,n])=>`<button data-fit-track="${escape(k)}" aria-pressed="${filters.track===k}">${escape(label)} <span>${n}</span></button>`).join('')}</div><p class="result-count">원문 확인 완료 <strong>${visible.length}</strong> / 전체 확인 완료 ${entries().filter(o=>o.kind===(viewType())).length}건</p>${opportunityCards(visible)}`;
-  node.innerHTML=(state.mode==='live'&&filters.all&&filters.verification==='all'&&pool.length?'<div class="candidate-jump"><b>원문 확인 완료 '+items.length+'건</b> <button class="ghost" data-open-pending>원문 확인 중 '+pending.length+'건 보기 →</button></div>':'')+(pendingOnly?'':verifiedMarkup)+(showPending?pendingList(pending):'')+
+  const verifiedMarkup=`<div class="fit-tabs" role="group" aria-label="분야 필터">${chips.map(([k,label,n])=>`<button data-fit-track="${escape(k)}" aria-pressed="${filters.track===k}">${escape(label)} <span>${n}</span></button>`).join('')}</div><p class="result-count">원문 확인 완료 <strong>${visible.length}</strong> / 전체 확인 완료 ${entries().filter(o=>o.kind===viewType()&&(!career||careerMatches(o,defaultCareerFilters()))).length}건</p>${opportunityCards(visible)}`;
+  const careerPendingNote=career&&state.mode==='live'&&filters.verification!=='verified'&&['workRegion','talentScope','mechanism'].some(k=>careerFilters[k]!=='all')?'<p class="result-count">근무지·지역인재 조건을 선택하면 확인 중 후보는 제외합니다. 원문 확인 완료 공고만 비교할 수 있어요.</p>':'';
+  node.innerHTML=careerPendingNote+(state.mode==='live'&&filters.all&&filters.verification==='all'&&pool.length?'<div class="candidate-jump"><b>원문 확인 완료 '+items.length+'건</b> <button class="ghost" data-open-pending>원문 확인 중 '+pending.length+'건 보기 →</button></div>':'')+(pendingOnly?'':verifiedMarkup)+(showPending?pendingList(pending):'')+
     (state.mode==='live'&&!filters.all&&filters.verification!=='verified'?'<p class="result-count">원문 확인 중 공고에는 내 조건을 아직 적용할 수 없어요. 보기를 ‘전체 공고’로 바꾸면 확인할 수 있어요.</p>':'');
   for(const d of node.querySelectorAll('details[data-fit]'))if(open.has(d.dataset.fit))d.open=true;
 }
@@ -188,25 +204,29 @@ function render(){
   $('#crumb').textContent='워크스페이스 / '+active[1];
   $('#nav').innerHTML=VIEWS.map(([v,name,icon])=>`<a href="#${v}" class="nav-link ${view===v?'active':''}" ${view===v?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span>${name}</a>`).join('')+(hosted?'':'<a class="nav-link" href="./agents.html"><span class="nav-icon" aria-hidden="true">◎</span>AI 개발팀</a>');
   const banner=state.mode==='demo'?'<div class="banner"><span class="dot"></span><strong>예시 데이터</strong><span>시연용 가상 공고이며 실제 채용 정보가 아닙니다.</span></div>':`<div class="banner live"><span class="dot"></span><strong>실제 데이터</strong><span>${loadError?escape(loadError):live.length?'수집된 공고의 마감 시각과 자격은 원문에서 확인하세요.':'등록된 실제 공고가 아직 없습니다.'}</span></div>`;
-  const pages={overview,calendar:()=>deadlineDesk(entries().filter(o=>matchesPreferences(o,state.profile)),tracked(),state.profile,desk,escape,statusSelect),jobs:listing,contests:listing,programs:listing,sources:sourceView,applications,tasks:taskView,projects:projectView,settings};
+  const pages={overview,calendar:()=>deadlineDesk(entries().filter(o=>matchesPreferences(o,state.profile)),tracked(),state.profile,desk,escape,statusSelect),jobs:listing,careers:listing,contests:listing,programs:listing,sources:sourceView,applications,tasks:taskView,projects:projectView,settings};
   content.innerHTML=banner+pages[view]();
-  if(['jobs','contests','programs'].includes(view))renderResults();
+  if(isListing())renderResults();
   if(view==='sources')renderSourceResults();
 }
 function setView(){
   const target=location.hash.slice(1);
   view=VIEWS.some(v=>v[0]===target)?target:'overview';
   candidatePage=1;
+  careerFilters=defaultCareerFilters();
   filters={query:'',track:'all',includeClosed:false,verification:'all',sort:view==='programs'?'deadline':'match',all:true};
   document.querySelector('.shell').classList.remove('menu-open');$('#mobile-menu').setAttribute('aria-expanded','false');
   render();
 }
 window.addEventListener('hashchange',setView);
 $('#mobile-menu').addEventListener('click',()=>{const open=document.querySelector('.shell').classList.toggle('menu-open');$('#mobile-menu').setAttribute('aria-expanded',String(open));});
-$('#mode').addEventListener('change',e=>{desk={kind:desk.kind};state.mode=e.target.value;filters={query:'',track:'all',includeClosed:false,verification:'all',sort:view==='programs'?'deadline':'match',all:true};persist('데이터 모드를 변경했습니다.');render();});
+$('#mode').addEventListener('change',e=>{desk={kind:desk.kind};state.mode=e.target.value;careerFilters=defaultCareerFilters();filters={query:'',track:'all',includeClosed:false,verification:'all',sort:view==='programs'?'deadline':'match',all:true};persist('데이터 모드를 변경했습니다.');render();});
 content.addEventListener('input',e=>{if(e.target.id==='search'){filters.query=e.target.value;candidatePage=1;renderResults();}});
 content.addEventListener('change',async e=>{
   const el=e.target;
+  if(el.dataset.careerFilter&&view==='careers'){
+    careerFilters[el.dataset.careerFilter]=el.value;filters.track='all';candidatePage=1;renderResults();return;
+  }
   if(el.id==='source-kind'||el.id==='source-group'){if(el.id==='source-kind')sourceKind=el.value;else sourceGroup=el.value;renderSourceResults();return;}
   if(el.id==='verification'){filters.verification=el.value;candidatePage=1;if(el.value==='pending'){filters.all=true;$('#fit-scope').value='all';}renderResults();return;}
   if(el.id==='fit-scope'){filters.all=el.value==='all';if(!filters.all&&filters.verification==='pending')filters.verification='all';candidatePage=1;filters.track='all';renderResults();return;}
@@ -255,6 +275,14 @@ content.addEventListener('submit',e=>{
 });
 content.addEventListener('click',e=>{
   const el=e.target.closest('button');if(!el)return;
+  if(view==='careers'&&el.dataset.sector){
+    careerFilters.sector=el.dataset.sector;filters.track='all';candidatePage=1;
+    for(const button of content.querySelectorAll('[data-sector]'))button.setAttribute('aria-pressed',String(button.dataset.sector===careerFilters.sector));
+    renderResults();return;
+  }
+  if(view==='careers'&&el.id==='career-reset'){
+    careerFilters=defaultCareerFilters();filters.track='all';candidatePage=1;render();$('#career-reset')?.focus();return;
+  }
   if(el.id==='export-tracking'){if(hosted&&!trackingReady){notify('클라우드 상태를 아직 읽지 못했습니다. 연결을 확인해 주세요.');return;}downloadTracking(state.tracking.live);return;}
   if(el.hasAttribute('data-open-pending')){filters.verification='pending';candidatePage=1;renderResults();$('#verification')?.focus();return;}
   if(el.hasAttribute('data-candidate-page')){candidatePage=Number(el.dataset.candidatePage);renderResults();$('.pending-section')?.scrollIntoView({block:'start'});$('.pending-pages button:not([disabled])')?.focus({preventScroll:true});return;}
@@ -296,12 +324,12 @@ await sourcesRequest;
 
 // Refresh only passive views. Never replace an active form or status selector.
 setInterval(async()=>{
-  if(document.hidden||state.mode!=='live'||!['overview','calendar','jobs','contests','programs'].includes(view))return;
+  if(document.hidden||state.mode!=='live'||!['overview','calendar','jobs','careers','contests','programs'].includes(view))return;
   try{
     const response=await fetch('./data/opportunities.json',{cache:'no-store'});
     if(!response.ok)return;
     const payload=await response.json();
-    if(payload.schemaVersion!==1||state.mode!=='live'||!['overview','calendar','jobs','contests','programs'].includes(view))return;
+    if(payload.schemaVersion!==1||state.mode!=='live'||!['overview','calendar','jobs','careers','contests','programs'].includes(view))return;
     if(document.activeElement?.matches('select,input,textarea')||content.querySelector('details[open]'))return;
     const next=normalizeOpportunities(payload.items);
     const nextCandidates=normalizeCandidates(payload.candidates,next);

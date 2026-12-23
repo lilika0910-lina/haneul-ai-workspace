@@ -211,3 +211,18 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 .pending-list div{min-width:0;overflow-wrap:anywhere}.pending-list small{display:block;margin-top:.2rem}.pending-list a{flex-shrink:0;color:var(--blue);font-size:.86rem}
 .pending-pages{justify-content:center}.pending-pages .ghost:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:480px){.pending-list li{align-items:flex-start}.candidate-jump,.pending-section{margin-inline:.6rem;padding:.6rem}}
+
+/* Career desk: region of work is independent of regional-talent eligibility. */
+.career-controls{padding:1rem 1rem .6rem;border-bottom:1px solid var(--line)}
+.career-intro{color:var(--sub);line-height:1.6;font-size:.9rem;margin:0 0 .4rem}
+.career-tabs{padding:.35rem 0 .7rem;overflow-x:auto}
+.career-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}
+.career-grid label{min-width:0;display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;color:var(--sub)}
+.career-grid select{width:100%;min-width:0}
+.career-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.7rem;flex-wrap:wrap}
+.career-foot small{flex:1 1 14rem;line-height:1.5;color:var(--sub)}
+.fit-chips .career-sector{border-color:#9eb1cc;background:#eaf2ff;color:#213d7a}
+.fit-chips .career-talent{border-color:#a8cabc;background:#e8f7ef;color:#175944}
+.fit-chips .career-unknown{color:#5c5b56}
+@media(max-width:850px){.career-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.career-controls{padding:.7rem}.career-grid{grid-template-columns:minmax(0,1fr)}}
