@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T23:59:49.276Z",
+  "updatedAt": "2026-12-23T04:28:32.682Z",
   "items": [
     {
       "id": "cloud-kream-30005821",
@@ -88,7 +88,14 @@
       "education": "학력무관",
       "preferred": "청년·지역인재·취업지원대상자 등 직무별 가점",
       "submission": "기관 홈페이지 온라인 접수",
-      "zeroExperience": true
+      "zeroExperience": true,
+      "regionalTalent": [
+        {
+          "scope": "noncapital",
+          "mechanism": "bonus",
+          "evidence": "공식 채용공고 7쪽: 지역인재 3점. 대학원 제외 최종 입학학교가 서울·경기·인천 밖인 경우(졸업예정·중퇴·휴학·재학 포함, 상세 예외 있음)."
+        }
+      ]
     },
     {
       "id": "cloud-lotte-22030308",
@@ -355,7 +362,14 @@
       ],
       "education": "학력무관",
       "preferred": "보훈대상자·장애인·이전지역 인재",
-      "submission": "채용 시스템에서 입사지원서 제출"
+      "submission": "채용 시스템에서 입사지원서 제출",
+      "regionalTalent": [
+        {
+          "scope": "other",
+          "mechanism": "bonus",
+          "evidence": "잡알리오 공식 우대내용에서 세종·대전·충북·충남 이전지역인재 우대 명시. 적용 세부 점수는 공고문 확인."
+        }
+      ]
     },
     {
       "id": "cloud-alio-308147",
@@ -379,7 +393,14 @@
       "education": "학력무관",
       "preferred": "이전지역 인재·장애인·취업지원대상자·미취업 청년",
       "submission": "채용 시스템 최종 제출",
-      "zeroExperience": true
+      "zeroExperience": true,
+      "regionalTalent": [
+        {
+          "scope": "other",
+          "mechanism": "bonus",
+          "evidence": "잡알리오 공식 우대내용: 세종·대전·충남·충북 소재 대학 또는 고교 최종학력 졸업(예정) 이전지역인재 가점."
+        }
+      ]
     },
     {
       "id": "cloud-bdai-18",
