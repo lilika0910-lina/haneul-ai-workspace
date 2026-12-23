@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T07:33:25.962Z",
+  "updatedAt": "2026-12-23T08:03:10.748Z",
   "items": [
     {
       "id": "cloud-kream-30005821",
@@ -103,7 +103,7 @@
       ],
       "education": "학력무관",
       "preferred": "청년·지역인재·취업지원대상자 등 직무별 가점",
-      "submission": "기관 채용포털에서 본인확인·온라인 지원서 작성. 별도 지원서 파일 없음.",
+      "submission": "기관 채용포털에서 본인확인·온라인 지원서 작성. 자기소개서 5문항, 각 2,000 Bytes 제한(실제 입력 화면 확인). 별도 공식 지원서 파일 없음. 블라인드 규정 및 금칙문자 유의.",
       "zeroExperience": true,
       "regionalTalent": [
         {
