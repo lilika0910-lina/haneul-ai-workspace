@@ -75,3 +75,8 @@
 ## 비공개 문항 템플릿(v3)
 - 공식 로그인 화면에서 확인한 비공개 문항은 공개 공고 피드·수집 자료·저장소에 포함하지 않습니다. 기존 개인 공고별 Private Blob의 `text` 필드에 JSON `{schemaVersion:3,opportunityId,template:{sourceUrl,instructions,items:[{id,label,prompt,maxChars,maxBytes}]},answers:{문항ID:답변},notes}`로 저장합니다. 템플릿과 답변은 별도 객체이며, `maxBytes`는 원문 Byte 제한 숫자로 `maxChars`와 분리합니다. 템플릿과 답변 전체 문자열의 기존 30,000자 저장 제한을 유지합니다.
 - v1/v2 기존 초안은 그대로 사용합니다. v3 템플릿을 적용할 때 변경 내용을 확인하며 정확히 같은 문항 ID와 질문의 기존 답변을 유지하고 다른 문항의 답변을 별도 메모로 보존합니다. 직접 작성 필수 공고의 경우 빈 질문 템플릿만 가져올 수 있습니다. 문항 양식 인쇄는 답변과 메모를 제외하며 공식 제출 양식을 대체하지 않습니다.
+
+## 개인 경험 정리
+- 경험 정리 데이터는 기존 인증 검사를 통과한 `experience` 리소스에서만 `Private Blob`의 `haneul-private/experience-v1.json`에 저장합니다. 공개 feed와 공유 상태/초안과 별도이며 unauthenticated 읽기·쓰기 및 cross-origin 쓰기를 차단하고 revision 비교로 다른 기기의 변경을 보호합니다.
+- 개인 기록 구조: `{schemaVersion:1,experiences:[{id,name,why,what,how,result,skills}],jobs:[{id,name,duties,knowledge,attitude}]}`. 최대 종류별 100행/약 400KB이며 문자열 길이와 중복 ID를 검증합니다.
+- XLSX 내보내기는 두 시트의 OOXML ZIP이며 사용자 입력은 문자열로 기록하고 공식 또는 악성 수식을 실행하지 않습니다. XLSX 가져오기는 브라우저 내에서만 처리하며 허용 크기로 압축 해제하고 인식된 열의 텍스트를 읽습니다. 기존 기록은 덮어쓰지 않고 중복은 제외합니다.

@@ -8,7 +8,7 @@ export const DEFAULT_PROFILE = Object.freeze({
 });
 export const VIEWS = Object.freeze([
   ['overview', '대시보드', '▦'], ['calendar','마감 달력','▧'], ['jobs', '채용 공고', '▣'], ['careers','공기업·은행·지역인재','▤'], ['contests', '공모전', '◇'], ['programs', '창업·정책', '☆'], ['sources', '수집 출처', '↗'],
-  ['applications', '지원 현황', '✓'], ['tasks', '일정 · 할 일', '◷'],
+  ['applications', '지원 현황', '✓'], ['experience', '경험 정리', '▤'], ['tasks', '일정 · 할 일', '◷'],
   ['projects', '프로젝트', '▤'], ['settings', '설정', '⚙']
 ]);
 export function dateISO(date = new Date()) {
