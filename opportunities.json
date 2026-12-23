@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T17:59:21.075Z",
+  "updatedAt": "2026-12-23T18:11:43.237Z",
   "items": [
     {
       "id": "cloud-kream-30005821",
@@ -6619,17 +6619,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-372004",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372004",
-      "title": "[링커리어] 타임스프레드팀 데이터분석 담당 산업기능요원",
-      "organization": "링커리어",
-      "kind": "job",
-      "category": "entry",
-      "deadline": "2027-01-31",
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-372002",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/372002",
@@ -10491,17 +10480,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-371618",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371618",
-      "title": "[사업기획] AI 신규사업 PM (체험형 인턴)",
-      "organization": "누리미디어",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-371598",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/371598",
@@ -12862,6 +12840,16 @@
     },
     {
       "sourceUrl": "https://linkareer.com/activity/370715",
+      "decidedAt": "2026-12-24",
+      "category": "closed"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/372004",
+      "decidedAt": "2026-12-24",
+      "category": "out-of-scope"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/371618",
       "decidedAt": "2026-12-24",
       "category": "closed"
     }
