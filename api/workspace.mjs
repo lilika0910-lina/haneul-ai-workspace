@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
-import {normalizeOpportunities,validDate,validId,STATUSES,dateISO} from '../src/model.js';
+import {normalizeOpportunities,validDate,validId,STATUSES,dateISO,isActiveOpportunity,isFreshRolling} from '../src/model.js';
 
 import {normalizeCandidates} from '../src/candidates.js';
 import {handleExperience} from '../server/experience.mjs';
@@ -144,8 +144,8 @@ export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@verc
         const value=payload.encoding==='base64'&&typeof payload.content==='string'?JSON.parse(Buffer.from(payload.content,'base64').toString('utf8')):payload;
         if(value.schemaVersion!==1){console.warn('Cloud opportunity feed contained an unexpected payload format.');return json({error:'클라우드 공고를 읽을 수 없습니다.'},502);}
         const today=dateISO(), all=normalizeOpportunities(value.items);
-        const items=all.filter(x=>x.deadline&&x.deadline>=today).map(({reason,tip,portfolio,...publicRecord})=>publicRecord);
-        const candidates=normalizeCandidates(value.candidates,all,today);
+        const items=all.filter(x=>isActiveOpportunity(x,today)).map(({reason,tip,portfolio,...publicRecord})=>publicRecord);
+        const candidates=normalizeCandidates(value.candidates,all.filter(x=>x.rolling!==true||isFreshRolling(x,today)),today);
         return json({schemaVersion:1,updatedAt:value.updatedAt,cloudUpdatedAt:value.updatedAt,items,candidates});
       }catch(e){console.warn('Cloud opportunity feed processing failed:',e?.name||'Error');return json({error:'클라우드 공고를 읽을 수 없습니다.'},502);}
     }
@@ -191,3 +191,4 @@ export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@verc
 }
 
 export default {fetch:makeHandler()};
+

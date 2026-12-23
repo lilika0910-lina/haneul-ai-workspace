@@ -1,6 +1,6 @@
 import {normalizeMaterials,draftRequest,parseDraftImport,countDraftChars,normalizeQuestionTemplate,parseStructuredDraft,serializeStructuredDraft,structuredDraftText,draftAssistanceAllowed,countDraftBytes,draftLimitLabel,parsePrivateTemplateDraft,serializePrivateTemplateDraft,privateTemplateVersion,mergePrivateTemplateDraft,questionReferenceText} from './application-materials.js';
 import {candidateRef,candidateSources} from './candidates.js';
-import {safeURL} from './model.js';
+import {safeURL,isFreshRolling} from './model.js';
 const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function materialPanel(item,{hosted,ownerMode,mode}){
   if(item.kind!=='job'||item.isDemo||mode!=='live')return '';
@@ -34,7 +34,7 @@ export function trackedMaterialPanel(id,item,candidate,ctx){
   return `<div class="tracking-tools material-actions"><small>현재 목록에서 원문 및 첨부 파일을 확인할 수 없습니다. 지원 상태는 유지됩니다.</small>${ctx.ownerMode&&ctx.hosted&&!isPendingCandidateId(id)?`<button class="ghost" type="button" data-application-editor="${escape(id)}">보관된 내 초안</button>`:''}</div>`;
 }
 export function noticeSummaryText(item){
-  const fields=[['기관',item.organization],['공고',item.title],['근무지',item.location],['직무',item.track],['마감',item.deadline?[item.deadline,item.closeTime||'시각 미확인'].join(' '):'미정'],['확인일',item.verifiedAt],['담당 업무',item.summary],['필수 자격',item.eligibility],['우대 조건',item.preferred],['접수·제출물',item.submission],['학력',item.education],['처우',item.benefits],['공고 원문',safeURL(item.sourceUrl)]];
+  const fields=[['기관',item.organization],['공고',item.title],['근무지',item.location],['직무',item.track],['마감',item.deadline?[item.deadline,item.closeTime||'시각 미확인'].join(' '):isFreshRolling(item)?'채용 시 마감':'미정'],['확인일',item.verifiedAt],['담당 업무',item.summary],['필수 자격',item.eligibility],['우대 조건',item.preferred],['접수·제출물',item.submission],['학력',item.education],['처우',item.benefits],['공고 원문',safeURL(item.sourceUrl)]];
   return ['대시보드 정리자료 · 비공식 공고 요약 (공식 PDF/입사지원서 아님)', ...fields.filter(([,value])=>typeof value==='string'&&value.trim()).map(([label,value])=>label+': '+value),'신청 전 반드시 공고 원문에서 최종 자격, 마감 및 지원 양식을 확인하세요.'].join('\n\n');
 }
 export function openNoticeSummary(item){
@@ -151,3 +151,4 @@ export async function openApplicationEditor(item){
     report(result.text?'저장된 문항 및 초안을 불러왔어요.':'저장된 초안이 없어요. 직접 입력하거나 개인 문항 템플릿 JSON을 가져오세요.');
   }catch(e){report(e.message);}
 }
+

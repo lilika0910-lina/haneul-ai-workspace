@@ -1,6 +1,6 @@
 import {deadlineDesk,moveMonth} from './calendar.js';
 let desk={kind:'intern'};
-import {VIEWS,STATUSES,newState,dateISO,daysLeft,deadlineLabel,score,filterItems,normalizeOpportunities,safeURL} from './model.js';
+import {VIEWS,STATUSES,newState,dateISO,daysLeft,deadlineLabel,score,filterItems,normalizeOpportunities,safeURL,isFreshRolling} from './model.js';
 import {SOURCE_KINDS,SOURCE_GROUPS,SOURCE_ACCESS,validateSources,filterSources} from './sources.js';
 import {MATCH_TYPES,matchType,matchesPreferences} from './fit.js';
 import {normalizeCandidates,candidateSources} from './candidates.js';
@@ -40,9 +40,9 @@ let sourceKind='all',sourceGroup='all';
 const demo=demoItems();
 let view='overview';
 let careerFilters=defaultCareerFilters();
-const isListing=()=>['jobs','careers','contests','programs'].includes(view);
+const isListing=()=>['jobs','careers','rolling','contests','programs'].includes(view);
 let filters={query:'',track:'all',includeClosed:false,verification:'all',sort:view==='programs'?'deadline':'match',all:true};
-const entries=()=>state.mode==='demo'?demo:live;
+const entries=()=>state.mode==='demo'?demo:live.filter(o=>o.deadline!==null||isFreshRolling(o));
 const tracked=()=>state.tracking[state.mode];
 const tasks=()=>state.tasks[state.mode];
 const projects=()=>state.projects[state.mode];
@@ -65,7 +65,7 @@ function urgency(item) {
   const d=daysLeft(item.deadline);
   return d!==null&&d>=0&&d<=7?'urgent':d!==null&&d<0?'muted':'';
 }
-function deadline(item){return `<span class="deadline ${urgency(item)}">${deadlineLabel(item.deadline)}</span><small>${formatDate(item.deadline)}</small>`;}
+function deadline(item){if(isFreshRolling(item))return `<span class="deadline">채용 시 마감</span><small>확인 ${escape(item.verifiedAt)}</small>`;return `<span class="deadline ${urgency(item)}">${deadlineLabel(item.deadline)}</span><small>${formatDate(item.deadline)}</small>`;}
 function opportunityCards(items){
   if(!items.length)return empty('이 조건에 맞는 공고가 없습니다. 전체 공고를 보거나 설정에서 조건을 조정해보세요.');
   return `<ol class="fit-list">${items.map((o,i)=>{
@@ -76,7 +76,7 @@ function opportunityCards(items){
     return `<li class="fit-card"><article>
       <div class="fit-head"><span><b class="fit-rank">${String(i+1).padStart(2,'0')}</b> ${escape(o.organization)}${o.isDemo?' · 예시':''}</span>${deadline(o)}</div>
       <h3>${escape(o.title)}</h3>
-      <p class="fit-meta">${escape(o.location)} · ${MATCH_TYPES[matchType(o)]} · 마감 ${escape(o.deadline||'미정')}${o.deadline?' '+escape(o.closeTime||'시각 미확인'):''}</p>
+      <p class="fit-meta">${escape(o.location)} · ${MATCH_TYPES[matchType(o)]} · ${isFreshRolling(o)?'채용 시 마감 · 확인 '+escape(o.verifiedAt):'마감 '+escape(o.deadline||'미정')+(o.deadline?' '+escape(o.closeTime||'시각 미확인'):'')}</p>
       ${o.summary?`<p class="fit-highlight"><mark>${escape(o.summary)}</mark></p>`:''}
       <div class="fit-chips"><b class="fit-score">적합도 ${fit.points}/100</b><span>${escape(o.track)}</span>${careerTags.map(x=>'<span class="career-sector">'+escape(x)+'</span>').join('')}${view==='careers'?(talent.length?talent.map(t=>'<span class="career-talent">'+escape(talentLabel(t))+'</span>').join(''):'<span class="career-unknown">지역인재 정보 미확인</span>'):''}${o.education?`<span>${escape(o.education)}</span>`:''}${o.benefits?`<span>${escape(o.benefits)}</span>`:''}</div>
       <p class="fit-why">${escape(fit.summary)}</p>
@@ -107,15 +107,15 @@ function overview(){
     <div class="panel-foot">${link('tasks','할일 관리')}</div></section></div>
     <section class="panel progress-panel"><div class="panel-head"><div><h2>지원 진행 현황</h2><p>등록된 공고 상태</p></div>${link('applications','지원서')}</div><div class="stages">${STATUSES.map(s=>`<div><span>${s}</span><strong>${open.filter(x=>x.status===s).length}</strong></div>`).join('')}</div></section>`;
 }
-const viewType=()=>['jobs','careers'].includes(view)?'job':view==='programs'?'program':'contest';
+const viewType=()=>['jobs','careers','rolling'].includes(view)?'job':view==='programs'?'program':'contest';
 function careerControls(){
   const select=(key,label,options)=>`<label>${label}<select data-career-filter="${key}">${Object.entries(options).map(([v,t])=>`<option value="${escape(v)}" ${careerFilters[key]===v?'selected':''}>${escape(t)}</option>`).join('')}</select></label>`;
   const sectors=Object.entries(SECTORS).map(([key,label])=>`<button data-sector="${key}" aria-pressed="${careerFilters.sector===key}">${label} <span data-sector-count="${key}"></span></button>`).join('');
   return `<div class="career-controls"><p class="career-intro">기관 유형, 실제 근무지, 지역인재 지원 요건을 따로 구분합니다. 근무지가 전북이라고 전북 지역인재 전형인 것은 아니에요.</p><div class="fit-tabs career-tabs" role="group" aria-label="기관 유형">${sectors}</div><div class="career-grid">${select('workRegion','근무지',WORK_REGIONS)}${select('jobType','고용 유형',{all:'전체',intern:'인턴',entry:'신입'})}${select('talentScope','지역인재 범위',{all:'전체',target:'전북·전남·호남·비수도권 모아보기',...TALENT_SCOPES})}${select('mechanism','지역인재 방식',TALENT_MECHANISMS)}</div><div class="career-foot"><small>지역 조건을 확정할 수 없는 공고는 ‘권역 미확인’ 또는 ‘정보 미확인’으로 남겨요. 확인 중인 후보에는 자격을 추정하지 않습니다.</small><button type="button" class="ghost" id="career-reset">필터 초기화</button></div></div>`;
 }
 function listing(){
-  return `${title(VIEWS.find(v=>v[0]===view)?.[1]||'공모전',view==='careers'?'공공기관과 금융권의 일반 모집, 지역 우대 및 근무지를 비교하세요.':view==='programs'?'창업지원과 청년정책의 지원 대상, 신청 조건, 마감일을 확인하세요.':view==='jobs'?'기존 전체 채용 공고를 확인하세요. 공공기관·금융권은 공기업 탭에서도 볼 수 있어요.':'전체 수집 공고를 보거나, 설정한 내 조건만 적용해 볼 수 있어요.')}
-  <section class="panel fit-panel">${view==='careers'?careerControls():''}<div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="기업명, 공고명, 키워드 검색" aria-label="공고 검색" value="${escape(filters.query)}"></label><label>보기 <select id="fit-scope"><option value="mine">내 조건 적용</option><option value="all" ${filters.all?'selected':''}>전체 공고</option></select></label>${state.mode==='live'?'<label>검증 상태 <select id="verification"><option value="all">전체 수집</option><option value="verified">원문 확인 완료</option><option value="pending">원문 확인 중</option></select></label>':''}<label>정렬 <select id="sort"><option value="match" ${filters.sort==='match'?'selected':''}>적합도순</option><option value="deadline" ${filters.sort==='deadline'?'selected':''}>마감 임박순</option></select></label><label class="check"><input id="closed" type="checkbox" ${filters.includeClosed?'checked':''}> 마감 포함</label>${link('settings','내 조건 설정')}</div><div id="results"></div></section>`;
+  return `${title(VIEWS.find(v=>v[0]===view)?.[1]||'공모전',view==='rolling'?'공식 상세에서 채용 시 마감과 현재 접수 상태를 최근 3일 이내 확인한 공고입니다. 지원 전 원문을 다시 확인하세요.':view==='careers'?'공공기관과 금융권의 일반 모집, 지역 우대 및 근무지를 비교하세요.':view==='programs'?'창업지원과 청년정책의 지원 대상, 신청 조건, 마감일을 확인하세요.':view==='jobs'?'기존 전체 채용 공고를 확인하세요. 공공기관·금융권은 공기업 탭, 날짜 없이 채용 시 마감하는 공고는 상시모집 탭에서 확인하세요.':'전체 수집 공고를 보거나, 설정한 내 조건만 적용해 볼 수 있어요.')}
+  <section class="panel fit-panel">${view==='careers'?careerControls():''}<div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="기업명, 공고명, 키워드 검색" aria-label="공고 검색" value="${escape(filters.query)}"></label><label>보기 <select id="fit-scope"><option value="mine">내 조건 적용</option><option value="all" ${filters.all?'selected':''}>전체 공고</option></select></label>${state.mode==='live'&&view!=='rolling'?'<label>검증 상태 <select id="verification"><option value="all">전체 수집</option><option value="verified">원문 확인 완료</option><option value="pending">원문 확인 중</option></select></label>':''}<label>정렬 <select id="sort"><option value="match" ${filters.sort==='match'?'selected':''}>적합도순</option>${view!=='rolling'?`<option value="deadline" ${filters.sort==='deadline'?'selected':''}>마감 임박순</option>`: ''}</select></label>${view!=='rolling'?`<label class="check"><input id="closed" type="checkbox" ${filters.includeClosed?'checked':''}> 마감 포함</label>`: ''}${link('settings','내 조건 설정')}</div><div id="results"></div></section>`;
 }
 const CANDIDATE_PAGE_SIZE=25;
 function pendingList(rows){
@@ -131,13 +131,14 @@ function renderResults(){
   const node=$('#results');if(!node)return;
   const verification=$('#verification');if(verification)verification.value=filters.verification;
   const query=filters.query.trim().toLowerCase();
-  const career=view==='careers';
-  const pool=state.mode==='live'?candidates.filter(o=>o.kind===viewType()&&(!career||careerMatches(o,careerFilters,{pending:true}))):[];
+  const career=view==='careers', rolling=view==='rolling';
+  const pool=state.mode==='live'&&!rolling?candidates.filter(o=>o.kind===viewType()&&(!career||careerMatches(o,careerFilters,{pending:true}))):[];
   const pending=pool.filter(o=>!query||[o.title,o.organization,candidateSources[o.source].label].join(' ').toLowerCase().includes(query)).sort((a,b)=>filters.sort==='deadline'?(a.deadline||'9999').localeCompare(b.deadline||'9999'):0);
-  const pendingOnly=state.mode==='live'&&filters.verification==='pending';
-  const showPending=state.mode==='live'&&filters.verification!=='verified'&&filters.all&&(pendingOnly||pool.length>0);
+  const pendingOnly=state.mode==='live'&&!rolling&&filters.verification==='pending';
+  const showPending=state.mode==='live'&&!rolling&&filters.verification!=='verified'&&filters.all&&(pendingOnly||pool.length>0);
   const open=new Set([...node.querySelectorAll('details[open]')].map(d=>d.dataset.fit));
-  const baseItems=filterItems(entries(),{...filters,track:'all',kind:viewType(),usePreferences:!filters.all},state.profile);
+  const listingEntries=entries().filter(o=>rolling?isFreshRolling(o):o.rolling!==true);
+  const baseItems=filterItems(listingEntries,{...filters,track:'all',kind:viewType(),usePreferences:!filters.all},state.profile);
   const items=career?baseItems.filter(o=>careerMatches(o,careerFilters)):baseItems;
   if(career)for(const el of content.querySelectorAll('[data-sector-count]')){
     el.textContent=baseItems.filter(o=>careerMatches(o,{...careerFilters,sector:el.dataset.sectorCount})).length;
@@ -147,10 +148,10 @@ function renderResults(){
   if(filters.track!=='all'&&!tracks.has(filters.track))filters.track='all';
   const visible=items.filter(o=>filters.track==='all'||filters.track===o.track);
   const chips=[['all','전체',items.length],...[...tracks].map(([k,v])=>[k,k,v])];
-  const verifiedMarkup=`<div class="fit-tabs" role="group" aria-label="분야 필터">${chips.map(([k,label,n])=>`<button data-fit-track="${escape(k)}" aria-pressed="${filters.track===k}">${escape(label)} <span>${n}</span></button>`).join('')}</div><p class="result-count">원문 확인 완료 <strong>${visible.length}</strong> / 전체 확인 완료 ${entries().filter(o=>o.kind===viewType()&&(!career||careerMatches(o,defaultCareerFilters()))).length}건</p>${opportunityCards(visible)}`;
+  const verifiedMarkup=`<div class="fit-tabs" role="group" aria-label="분야 필터">${chips.map(([k,label,n])=>`<button data-fit-track="${escape(k)}" aria-pressed="${filters.track===k}">${escape(label)} <span>${n}</span></button>`).join('')}</div><p class="result-count">원문 확인 완료 <strong>${visible.length}</strong> / 전체 확인 완료 ${listingEntries.filter(o=>o.kind===viewType()&&(!career||careerMatches(o,defaultCareerFilters()))).length}건</p>${opportunityCards(visible)}`;
   const careerPendingNote=career&&state.mode==='live'&&filters.verification!=='verified'&&['workRegion','talentScope','mechanism'].some(k=>careerFilters[k]!=='all')?'<p class="result-count">근무지·지역인재 조건을 선택하면 확인 중 후보는 제외합니다. 원문 확인 완료 공고만 비교할 수 있어요.</p>':'';
   node.innerHTML=careerPendingNote+(state.mode==='live'&&filters.all&&filters.verification==='all'&&pool.length?'<div class="candidate-jump"><b>원문 확인 완료 '+items.length+'건</b> <button class="ghost" data-open-pending>원문 확인 중 '+pending.length+'건 보기 →</button></div>':'')+(pendingOnly?'':verifiedMarkup)+(showPending?pendingList(pending):'')+
-    (state.mode==='live'&&!filters.all&&filters.verification!=='verified'?'<p class="result-count">원문 확인 중 공고에는 내 조건을 아직 적용할 수 없어요. 보기를 ‘전체 공고’로 바꾸면 확인할 수 있어요.</p>':'');
+    (state.mode==='live'&&!rolling&&!filters.all&&filters.verification!=='verified'?'<p class="result-count">원문 확인 중 공고에는 내 조건을 아직 적용할 수 없어요. 보기를 ‘전체 공고’로 바꾸면 확인할 수 있어요.</p>':'');
   for(const d of node.querySelectorAll('details[data-fit]'))if(open.has(d.dataset.fit))d.open=true;
 }
 function sourceView(){
@@ -177,7 +178,7 @@ function applications(){
   const ctx={hosted,ownerMode,mode:state.mode};
   return `${title('지원서','관심 공고부터 면접까지 상태를 관리하세요.')}
   <section class="panel"><div class="panel-head"><h2>등록된 공고 <span class="count">${rows.length}</span></h2>${link('jobs','공고 찾아보기')}</div>
-  ${rows.length?`<div class="table-wrap"><table><thead><tr><th>공고</th><th>마감일</th><th>상태</th></tr></thead><tbody>${rows.map(([id,x])=>{const {item,candidate}=resolveTrackedOpportunity(id,entries(),state.mode==='live'?candidates:[]);return `<tr><td><div class="org">${escape(x.organization)}</div><strong>${escape(x.title)}</strong>${trackedMaterialPanel(id,item,candidate,ctx)}</td><td>${deadline({deadline:item?.deadline||x.deadline})}${item?.closeTime?`<small>${escape(item.closeTime)}</small>`:''}</td><td>${statusSelect(id,x.status)}</td></tr>`;}).join('')}</tbody></table></div>`:empty('채용·공모전 화면에서 지원 상태를 선택해 등록하세요.')}</section>`;
+  ${rows.length?`<div class="table-wrap"><table><thead><tr><th>공고</th><th>마감일</th><th>상태</th></tr></thead><tbody>${rows.map(([id,x])=>{const {item,candidate}=resolveTrackedOpportunity(id,entries(),state.mode==='live'?candidates:[]);return `<tr><td><div class="org">${escape(x.organization)}</div><strong>${escape(x.title)}</strong>${trackedMaterialPanel(id,item,candidate,ctx)}</td><td>${deadline(item||{deadline:x.deadline})}${item?.closeTime?`<small>${escape(item.closeTime)}</small>`:''}</td><td>${statusSelect(id,x.status)}</td></tr>`;}).join('')}</tbody></table></div>`:empty('채용·공모전 화면에서 지원 상태를 선택해 등록하세요.')}</section>`;
 }
 function taskView(){
   const list=[...tasks()].sort((a,b)=>Number(a.done)-Number(b.done)||(a.date||'9999').localeCompare(b.date||'9999'));
@@ -212,7 +213,7 @@ function render(){
   $('#crumb').textContent='워크스페이스 / '+active[1];
   $('#nav').innerHTML=VIEWS.map(([v,name,icon])=>`<a href="#${v}" class="nav-link ${view===v?'active':''}" ${view===v?'aria-current="page"':''}><span class="nav-icon" aria-hidden="true">${icon}</span>${name}</a>`).join('')+(hosted?'':'<a class="nav-link" href="./agents.html"><span class="nav-icon" aria-hidden="true">◎</span>AI 개발팀</a>');
   const banner=state.mode==='demo'?'<div class="banner"><span class="dot"></span><strong>예시 데이터</strong><span>시연용 가상 공고이며 실제 채용 정보가 아닙니다.</span></div>':`<div class="banner live"><span class="dot"></span><strong>실제 데이터</strong><span>${loadError?escape(loadError):live.length?'수집된 공고의 마감 시각과 자격은 원문에서 확인하세요.':'등록된 실제 공고가 아직 없습니다.'}</span></div>`;
-  const pages={overview,calendar:()=>deadlineDesk(entries().filter(o=>matchesPreferences(o,state.profile)),tracked(),state.profile,desk,escape,statusSelect),jobs:listing,careers:listing,contests:listing,programs:listing,sources:sourceView,applications,experience:()=>experienceView({hosted,ownerMode,mode:state.mode,ownerLink}),tasks:taskView,projects:projectView,settings,content:()=>contentView({hosted,ownerMode,ownerLink})};
+  const pages={overview,calendar:()=>deadlineDesk(entries().filter(o=>matchesPreferences(o,state.profile)),tracked(),state.profile,desk,escape,statusSelect),jobs:listing,careers:listing,rolling:listing,contests:listing,programs:listing,sources:sourceView,applications,experience:()=>experienceView({hosted,ownerMode,mode:state.mode,ownerLink}),tasks:taskView,projects:projectView,settings,content:()=>contentView({hosted,ownerMode,ownerLink})};
   content.innerHTML=banner+pages[view]();
   if(isListing())renderResults();
   if(view==='sources')renderSourceResults();
@@ -338,13 +339,13 @@ try{
   if(!resp.ok)throw Error('데이터 응답 오류');
   const payload=await resp.json();
   if(payload.schemaVersion!==1)throw Error('지원하지 않는 데이터 버전');
-  live=normalizeOpportunities(payload.items);candidates=normalizeCandidates(payload.candidates,live);updated=payload.updatedAt;cloudUpdated=payload.cloudUpdatedAt||null;
+  live=normalizeOpportunities(payload.items).filter(o=>o.deadline!==null||isFreshRolling(o));candidates=normalizeCandidates(payload.candidates,live);updated=payload.updatedAt;cloudUpdated=payload.cloudUpdatedAt||null;
 } catch {loadError='실제 데이터 파일을 불러오지 못했습니다. 서버 실행 및 데이터 형식을 확인하세요.';}
 render();
 const requestedDraft=new URLSearchParams(location.search).get('draft');
 if(ownerMode&&requestedDraft){
   const item=live.find(o=>o.id===requestedDraft&&o.kind==='job');
-  if(item){state.mode='live';view='jobs';render();void openApplicationEditor(item);}
+  if(item){state.mode='live';view=isFreshRolling(item)?'rolling':'jobs';render();void openApplicationEditor(item);}
   else notify('공고를 찾을 수 없습니다. 공고 목록에서 다시 선택해 주세요.');
   const nextURL=new URL(location.href);nextURL.searchParams.delete('draft');history.replaceState(null,'',nextURL);
 }
@@ -352,16 +353,17 @@ await sourcesRequest;
 
 // Refresh only passive views. Never replace an active form or status selector.
 setInterval(async()=>{
-  if(document.hidden||state.mode!=='live'||!['overview','calendar','jobs','careers','contests','programs'].includes(view))return;
+  if(document.hidden||state.mode!=='live'||!['overview','calendar','jobs','careers','rolling','contests','programs'].includes(view))return;
   try{
     const response=await fetch('./data/opportunities.json',{cache:'no-store'});
     if(!response.ok)return;
     const payload=await response.json();
-    if(payload.schemaVersion!==1||state.mode!=='live'||!['overview','calendar','jobs','careers','contests','programs'].includes(view))return;
+    if(payload.schemaVersion!==1||state.mode!=='live'||!['overview','calendar','jobs','careers','rolling','contests','programs'].includes(view))return;
     if(document.activeElement?.matches('select,input,textarea')||content.querySelector('details[open]'))return;
-    const next=normalizeOpportunities(payload.items);
+    const next=normalizeOpportunities(payload.items).filter(o=>o.deadline!==null||isFreshRolling(o));
     const nextCandidates=normalizeCandidates(payload.candidates,next);
     if(JSON.stringify(nextCandidates)===JSON.stringify(candidates)&&payload.updatedAt===updated&&(payload.cloudUpdatedAt||null)===cloudUpdated&&JSON.stringify(next)===JSON.stringify(live))return;
     live=next;candidates=nextCandidates;updated=payload.updatedAt;cloudUpdated=payload.cloudUpdatedAt||null;loadError='';render();
   }catch{ /* Keep the last readable collection during a server restart. */ }
 },60000);
+
