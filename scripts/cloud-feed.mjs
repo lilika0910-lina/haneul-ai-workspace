@@ -1,6 +1,6 @@
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
-import {dateISO,normalizeOpportunities} from '../src/model.js';
+import {dateISO,normalizeOpportunities,isActiveOpportunity,isFreshRolling} from '../src/model.js';
 
 import {normalizeCandidates} from '../src/candidates.js';
 
@@ -13,7 +13,7 @@ export function readCloudPayload(text){
   const value=JSON.parse(text);
   if(value?.schemaVersion!==1||!(value.updatedAt===null||typeof value.updatedAt==='string'&&Number.isFinite(Date.parse(value.updatedAt))))throw Error('Invalid feed version or timestamp');
   const items=normalizeOpportunities(value.items);
-  return {updatedAt:value.updatedAt,items,...(Array.isArray(value.candidates)?{candidates:normalizeCandidates(value.candidates,items)}:{})};
+  return {updatedAt:value.updatedAt,items,...(Array.isArray(value.candidates)?{candidates:normalizeCandidates(value.candidates,items.filter(x=>x.rolling!==true||isFreshRolling(x)))}:{})};
 }
 export function createCloudFeed(cwd,{run=git,now=Date.now}={}){
   let current={updatedAt:null,items:[]}, attempt=-Infinity, pending;
@@ -47,13 +47,14 @@ function sourceKey(value){
   return u.href;
 }
 export function combineCloud(localItems, cloudItems, today=dateISO()){
-  const result=[...localItems];
+  const result=localItems.filter(x=>x.deadline!==null||isFreshRolling(x,today));
   const ids=new Set(result.map(x=>x.id));
   const links=new Set(result.map(x=>sourceKey(x.sourceUrl)));
   for(const x of cloudItems){
     const link=sourceKey(x.sourceUrl);
-    if(!x.deadline||x.deadline<today||ids.has(x.id)||links.has(link))continue;
+    if(!isActiveOpportunity(x,today)||ids.has(x.id)||links.has(link))continue;
     result.push(x);ids.add(x.id);links.add(link);
   }
   return result;
 }
+
