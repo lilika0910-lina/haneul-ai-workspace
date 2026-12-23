@@ -5,7 +5,7 @@ import {normalizeOpportunities,validDate,validId,STATUSES,dateISO} from '../src/
 import {normalizeCandidates} from '../src/candidates.js';
 import {handleExperience} from '../server/experience.mjs';
 
-const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'};
+const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Robots-Tag':'noindex, nofollow'};
 const json=(body,status=200)=>Response.json(body,{status,headers});
 const digest=s=>createHash('sha256').update(s).digest();
 const feedURL='https://api.github.com/repos/lilika0910-lina/haneul-ai-workspace/contents/opportunities.json?ref=cloud-opportunities';
