@@ -15,7 +15,9 @@ const escape=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 const state=readState();
 const hosted=Boolean(document.querySelector('meta[name="workspace-hosted"]'));
 const hostedPublic=Boolean(document.querySelector('meta[name="workspace-public"]'));
-const ownerMode=hosted&&(!hostedPublic||new URLSearchParams(location.search).get('owner')==='1');
+const ownerMode=hosted&&(!hostedPublic||Boolean(document.querySelector('meta[name="workspace-owner"]')));
+const sessionMode=hosted&&Boolean(document.querySelector('meta[name="workspace-session"]'));
+if(hostedPublic&&!ownerMode)state.tracking.live={};
 const ownerLink='<a class="text-link" href="./api/workspace?resource=sign-in">내 지원 상태 로그인 →</a>';
 let trackingBusy=false, trackingReady=false;
 async function syncTracking(){
@@ -51,7 +53,7 @@ const hrefView=v=>`#${v}`;
 const link=(v,label)=>`<a class="text-link" href="${hrefView(v)}">${label} <span aria-hidden="true">→</span></a>`;
 function notify(message){notice.textContent=message;notice.classList.add('show');}
 function persist(message){
-  notify(saveState(state)?message:message+' (브라우저 저장을 사용할 수 없어 새로고침 시 변경사항이 사라질 수 있습니다.)');
+  notify(saveState(hosted?{...state,tracking:{...state.tracking,live:{}}}:state)?message:message+' (브라우저 저장을 사용할 수 없어 새로고침 시 변경사항이 사라질 수 있습니다.)');
 }
 function statusSelect(id,status){
   if(hostedPublic&&!ownerMode&&state.mode==='live')return ownerLink;
@@ -200,7 +202,7 @@ function settings(){
     <label class="check"><input type="checkbox" name="experience" value="zero" ${p.experience==='zero'?'checked':''}> 필수 근무경력 없음이 확인된 채용만 표시</label>
     <label>최소 적합도<input type="number" name="minFit" min="0" max="100" value="${p.minFit}"><small>0은 제한 없음. 근거가 없는 항목에는 가점을 주지 않아요.</small></label>
     <div class="form-actions"><button class="primary" type="submit">설정 저장</button><button class="ghost" type="button" id="restore-profile">기본값 복원</button></div></form></section>
-  <section class="panel settings-panel"><div class="panel-head"><h2>데이터 및 저장 방식</h2></div><p>실제 공고 <strong>${live.length}건</strong> · 데이터 갱신 ${updated?escape(updated.slice(0,10)):'아직 없음'}</p><p>클라우드 수집 데이터: ${cloudUpdated?escape(new Date(cloudUpdated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))+' (한국시간)':'아직 읽어온 데이터 없음'}</p><p>${hosted?'실제 지원 상태는 비공개 웹을 열 때 기기 간 동기화됩니다. 추천 설정, 예시 기록, 할 일과 프로젝트는 기기별로 저장됩니다.':'이 주소의 기록은 현재 브라우저에 저장됩니다. 비공개 웹으로 옮기려면 여기에서 지원 상태를 내려받으세요.'}</p><div class="form-actions">${hostedPublic&&!ownerMode?ownerLink:'<button class="ghost" type="button" id="export-tracking">실제 지원 상태 내려받기</button>'}${ownerMode?`<label>기존 지원 상태 가져오기<input type="file" id="import-tracking" accept=".json,application/json"><small>이미 웹에 등록된 상태는 덮어쓰지 않습니다.</small></label>`:''}</div></section>`;
+  <section class="panel settings-panel"><div class="panel-head"><h2>데이터 및 저장 방식</h2></div><p>실제 공고 <strong>${live.length}건</strong> · 데이터 갱신 ${updated?escape(updated.slice(0,10)):'아직 없음'}</p><p>클라우드 수집 데이터: ${cloudUpdated?escape(new Date(cloudUpdated).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}))+' (한국시간)':'아직 읽어온 데이터 없음'}</p><p>${hosted?'실제 지원 상태는 비공개 웹을 열 때 기기 간 동기화됩니다. 추천 설정, 예시 기록, 할 일과 프로젝트는 기기별로 저장됩니다.':'이 주소의 기록은 현재 브라우저에 저장됩니다. 비공개 웹으로 옮기려면 여기에서 지원 상태를 내려받으세요.'}</p><div class="form-actions">${hostedPublic&&!ownerMode?ownerLink:'<button class="ghost" type="button" id="export-tracking">실제 지원 상태 내려받기</button>'}${ownerMode?`<label>기존 지원 상태 가져오기<input type="file" id="import-tracking" accept=".json,application/json"><small>이미 웹에 등록된 상태는 덮어쓰지 않습니다.</small></label>`:''}${sessionMode?'<button class="ghost" type="button" id="session-logout">비공개 로그아웃</button>':''}</div></section>`;
 }
 function render(){
   $('#mode').value=state.mode;
@@ -288,6 +290,15 @@ content.addEventListener('click',e=>{
   }
   if(view==='careers'&&el.id==='career-reset'){
     careerFilters=defaultCareerFilters();filters.track='all';candidatePage=1;render();$('#career-reset')?.focus();return;
+  }
+  if(el.id==='session-logout'){
+    el.disabled=true;
+    void fetch('./api/workspace?resource=sign-out',{method:'POST',cache:'no-store'}).then(response=>{
+      if(!response.ok)throw Error('logout failed');
+      state.tracking.live={};saveState(state);
+      location.replace('/?signedout=1#applications');
+    }).catch(()=>{el.disabled=false;notify('로그아웃하지 못했습니다. 다시 시도해 주세요.');});
+    return;
   }
   if(el.id==='export-tracking'){if(hosted&&!trackingReady){notify('클라우드 상태를 아직 읽지 못했습니다. 연결을 확인해 주세요.');return;}downloadTracking(state.tracking.live);return;}
   if(el.hasAttribute('data-open-pending')){filters.verification='pending';candidatePage=1;renderResults();$('#verification')?.focus();return;}
