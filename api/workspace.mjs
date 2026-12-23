@@ -4,6 +4,7 @@ import {normalizeOpportunities,validDate,validId,STATUSES,dateISO} from '../src/
 
 import {normalizeCandidates} from '../src/candidates.js';
 import {handleExperience} from '../server/experience.mjs';
+import {readVersionedBlob,privateStorageCode} from '../server/blob-revision.mjs';
 
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Robots-Tag':'noindex, nofollow'};
 const json=(body,status=200)=>Response.json(body,{status,headers});
@@ -68,8 +69,8 @@ function ownOrigin(req){
   return req.headers.get('origin')===new URL(req.url).origin&&req.headers.get('sec-fetch-site')!=='cross-site';
 }
 async function loadBlob(sdk){
-  const result=await sdk.get(key,{access:'private',useCache:false,abortSignal:AbortSignal.timeout(8000)});
-  return result?{etag:result.blob.etag,rows:validateRows(await new Response(result.stream).json())}:{etag:null,rows:{}};
+  const result=await readVersionedBlob(sdk,key);
+  return result?{etag:result.revision,rows:validateRows(result.value)}:{etag:null,rows:{}};
 }
 // A separate private object per opportunity: no applicant text is in the public feed or repository.
 async function handleDraft(req,url,sdk){
@@ -90,20 +91,20 @@ async function handleDraft(req,url,sdk){
   const pathname='haneul-private/drafts-v1/'+id+'.json';
   try{
     const store=await sdk();
-    const saved=await store.get(pathname,{access:'private',useCache:false,abortSignal:AbortSignal.timeout(8000)});
-    const revision=saved?saved.blob.etag:null;
-    const prior=saved?await new Response(saved.stream).json():{text:''};
+    const saved=await readVersionedBlob(store,pathname);
+    const revision=saved?saved.revision:null;
+    const prior=saved?saved.value:{text:''};
     if(typeof prior.text!=='string'||prior.text.length>30000)throw Error('Invalid stored draft');
     if(req.method==='GET')return json({text:prior.text,revision});
     if(input.revision!==revision)return json({error:'Draft changed on another device'},409);
     try{
       const result=await store.put(pathname,JSON.stringify({text:input.text}),{access:'private',contentType:'application/json',addRandomSuffix:false,allowOverwrite:Boolean(revision),...(revision?{ifMatch:revision}:{}),abortSignal:AbortSignal.timeout(8000)});
       // Re-read authoritative ETag when the SDK does not return it.
-      const next=result?.etag||(await store.get(pathname,{access:'private',useCache:false,abortSignal:AbortSignal.timeout(8000)}))?.blob.etag;
+      const next=result?.etag||(await readVersionedBlob(store,pathname))?.revision;
       if(typeof next!=='string')throw Error('Missing draft revision');
       return json({revision:next});
     }catch(e){if(/precondition|already exists|overwrite/i.test(e.message)||e.name==='BlobPreconditionFailedError')return json({error:'Draft changed on another device'},409);throw e;}
-  }catch{return json({error:'비공개 초안 저장소에 연결하지 못했습니다.'},503);}
+  }catch(e){return json({error:'비공개 초안 저장소에 연결하지 못했습니다.',code:privateStorageCode(e)},503);}
 }
 export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@vercel/blob'),home=()=>readFile(new URL('../index.html',import.meta.url),'utf8')}={}){
   return async req=>{
@@ -182,8 +183,8 @@ export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@verc
           return json({rows});
         }catch(e){if(!/precondition|already exists|overwrite/i.test(e.message)&&e.name!=='BlobPreconditionFailedError')throw e;}
       }
-      return json({error:'다른 기기에서 변경되었습니다. 다시 시도하세요.'},409);
-    }catch{return json({error:'클라우드 지원 상태 저장소에 연결하지 못했습니다.'},503);}
+      return json({error:'다른 기기에서 변경되었습니다. 다시 시도하세요.',code:'BLOB_CONFLICT'},409);
+    }catch(e){return json({error:'클라우드 지원 상태 저장소에 연결하지 못했습니다.',code:privateStorageCode(e)},503);}
   };
 }
 

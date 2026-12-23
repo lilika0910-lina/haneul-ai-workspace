@@ -1,3 +1,4 @@
+import {readVersionedBlob,privateStorageCode} from './blob-revision.mjs';
 import {newExperienceData,validateExperienceData,EXPERIENCE_MAX_BYTES} from '../src/experience-model.js';
 
 // Called only after the workspace's existing private authentication gate.
@@ -19,16 +20,16 @@ export async function handleExperience(req,sdk,{json,ownOrigin}){
   try{input=await readInput(req);}catch(e){return json({error:e.tooLarge?'경험 기록 용량 제한을 넘었습니다.':'경험 기록 형식이나 길이를 확인해 주세요.'},e.tooLarge?413:400);}
  }
  try{
-  const store=await sdk(),read=()=>store.get(pathname,{access:'private',useCache:false,abortSignal:AbortSignal.timeout(8000)});
-  const saved=await read(),revision=saved?saved.blob.etag:null;
-  const prior=saved?validateExperienceData(await new Response(saved.stream).json()):newExperienceData();
+  const store=await sdk(),read=()=>readVersionedBlob(store,pathname);
+  const saved=await read(),revision=saved?saved.revision:null;
+  const prior=saved?validateExperienceData(saved.value):newExperienceData();
   if(req.method==='GET')return json({data:prior,revision});
   if(revision!==input.revision)return json({error:'다른 기기에서 수정되었습니다.'},409);
   try{
    const written=await store.put(pathname,JSON.stringify(input.data),{access:'private',contentType:'application/json',addRandomSuffix:false,allowOverwrite:Boolean(revision),...(revision?{ifMatch:revision}:{}),abortSignal:AbortSignal.timeout(8000)});
-   const next=written?.etag||(await read())?.blob.etag;
+   const next=written?.etag||(await read())?.revision;
    if(typeof next!=='string')throw Error('Missing revision');
    return json({data:input.data,revision:next});
   }catch(e){if(conflict(e))return json({error:'다른 기기에서 수정되었습니다.'},409);throw e;}
- }catch{return json({error:'비공개 경험 저장소에 연결하지 못했습니다.'},503);}
+ }catch(e){return json({error:'비공개 경험 저장소에 연결하지 못했습니다.',code:privateStorageCode(e)},503);}
 }

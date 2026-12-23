@@ -7,7 +7,7 @@ import {normalizeCandidates,candidateSources} from './candidates.js';
 import {SECTORS,WORK_REGIONS,TALENT_SCOPES,TALENT_MECHANISMS,defaultCareerFilters,careerMatches,employerSectors,regionalTalent,talentLabel} from './career.js';
 import {demoItems} from './demo.js';
 import {readState,saveState} from './storage.js';
-import {cloudTracking,downloadTracking,readTrackingBackup} from './hosted-tracking.js';
+import {cloudTracking,downloadTracking,readTrackingBackup,trackingErrorHint} from './hosted-tracking.js';
 import {materialPanel,openApplicationEditor,resolveTrackedOpportunity,trackedMaterialPanel,isPendingCandidateId,openNoticeSummary} from './application-editor.js';
 import {experienceView,mountExperience} from './experience.js';
 
@@ -249,7 +249,7 @@ content.addEventListener('change',async e=>{
       const rows=await readTrackingBackup(el.files?.[0]);
       state.tracking.live=await cloudTracking({op:'merge',rows});
       trackingReady=true;notify('지원 상태 백업을 가져왔습니다. 기존 웹 상태는 유지했습니다.');render();
-    }catch{notify('백업 파일이나 클라우드 연결을 확인해 주세요. 기존 상태는 유지했습니다.');}
+    }catch(error){notify(trackingErrorHint(error)+' 기존 상태는 유지했습니다.');}
     finally{el.value='';el.disabled=false;trackingBusy=false;}
     return;
   }
@@ -265,7 +265,7 @@ content.addEventListener('change',async e=>{
       if(trackingBusy){el.value=own(tracked(),id)?.status||'';notify('동기화가 끝난 뒤 다시 선택해 주세요.');return;}
       trackingBusy=true;el.disabled=true;
       try{state.tracking.live=await cloudTracking({op:'update',id,row});trackingReady=true;notify('지원 상태를 클라우드에 저장했습니다.');render();}
-      catch{el.value=own(tracked(),id)?.status||'';notify('클라우드에 저장하지 못했습니다. 다시 시도해 주세요.');}
+      catch(error){el.value=own(tracked(),id)?.status||'';notify(trackingErrorHint(error));}
       finally{trackingBusy=false;el.disabled=false;}
       return;
     }
