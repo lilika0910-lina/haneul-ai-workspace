@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T18:27:57.852Z",
+  "updatedAt": "2026-12-23T18:39:18.098Z",
   "items": [
     {
       "id": "cloud-kream-30005821",
@@ -2243,6 +2243,154 @@
           "format": "other"
         }
       ]
+    },
+    {
+      "id": "cloud-ensapia-jVp1nf87",
+      "kind": "job",
+      "category": "intern",
+      "organization": "엔세이피아(ENSAPIA)",
+      "title": "AI 서비스 기획 인턴",
+      "location": "서울 강남구·재택 병행 가능",
+      "track": "서비스 기획·프로덕트",
+      "deadline": null,
+      "rolling": true,
+      "tags": [
+        "인턴",
+        "서비스 기획",
+        "AI",
+        "사용자 리서치",
+        "UX",
+        "MVP",
+        "프로토타입"
+      ],
+      "sourceUrl": "https://recruit.ensapia.co.kr/job_posting/jVp1nf87",
+      "verifiedAt": "2026-12-24",
+      "zeroExperience": true,
+      "applicationMethod": "online",
+      "summary": "사용자와 시장을 조사해 아바타·캐릭터·디지털 콘텐츠 관련 제품 아이디어를 발굴하고, AI 도구로 기능과 이용 흐름을 설계·시제품화.",
+      "eligibility": "사용자 관점에서 문제와 해결책을 구조화하는 능력, 생성형 AI 활용 리서치·아이디어 발전 경험, 의사소통 및 피드백 수용, 새로운 문제 실험 의지.",
+      "preferred": "앱·게임·서비스 기획 경험, UX 리서치, 팀 프로젝트·해커톤, 디자인·개발 협업, AI 코딩 및 노코드 시제품 경험.",
+      "submission": "이력서 필수, 온라인 접수. 이후 인터뷰, 역량 검사, 처우 협의.",
+      "closingEvidence": "회사 공식 채용 상세에서 채용 시 마감 및 지원하기 표시를 2026-12-24 확인. 확정 마감일 없음.",
+      "benefits": "2개월 인턴. 학업 일정에 맞춘 근무시간 조정·필요시 재택 병행 가능. 성과에 따라 연장 또는 정규직 전환 가능, 급여 협의."
+    },
+    {
+      "id": "cloud-kakaostyle-4prSt76S",
+      "kind": "job",
+      "category": "intern",
+      "organization": "카카오스타일",
+      "title": "CRM 마케터 인턴",
+      "location": "경기 성남시 분당구",
+      "track": "그로스·CRM·프로덕트 운영",
+      "deadline": null,
+      "rolling": true,
+      "tags": [
+        "인턴",
+        "CRM",
+        "그로스",
+        "사용자 행동 데이터",
+        "캠페인",
+        "Braze",
+        "커머스"
+      ],
+      "sourceUrl": "https://career.kakaostyle.com/job_posting/4prSt76S",
+      "verifiedAt": "2026-12-24",
+      "zeroExperience": true,
+      "applicationMethod": "online",
+      "summary": "지그재그 이용자 행동에 맞춰 CRM 메시지 캠페인을 설정하고 자동화 운영, AI 설정안 검수 및 반응·성과 개선.",
+      "eligibility": "CRM 기본 개념과 지표 이해, 꼼꼼한 메시지 검수, Excel/Sheets로 자료 정리, AI 활용 및 협업 능력.",
+      "preferred": "Braze 또는 CRM 채널 운영, 메시지 카피, 소비·콘텐츠 트렌드 이해, SNS 직접 운영.",
+      "submission": "자유형식 국문 이력서. 서류와 대면 인터뷰, 필요시 과제/추가 인터뷰. 중복 지원 제한 및 불합격 후 동일 직무 6개월 후 재지원.",
+      "closingEvidence": "공식 ATS 현재 지원하기 및 채용 시 마감 표시 확인. 확정 마감일 없음.",
+      "benefits": "채용 과정에서 3개월 또는 6개월 근무기간 결정."
+    },
+    {
+      "id": "cloud-aivex-BeUHwHHC",
+      "kind": "job",
+      "category": "intern",
+      "organization": "아이벡스(AIVEX)",
+      "title": "SCM 구매자재 인턴",
+      "location": "서울 서초구 양재",
+      "track": "구매·SCM 운영",
+      "deadline": null,
+      "rolling": true,
+      "tags": [
+        "인턴",
+        "SCM",
+        "구매",
+        "데이터 관리",
+        "ERP"
+      ],
+      "sourceUrl": "https://career.aivexvision.ai/job_posting/BeUHwHHC",
+      "verifiedAt": "2026-12-24",
+      "zeroExperience": true,
+      "applicationMethod": "online",
+      "summary": "프로젝트별 자재 발주·입고·납기 관리, 매입 정산과 결산 보조, 구매 문서 및 협력업체 평가 업무 지원.",
+      "eligibility": "경력 무관.",
+      "preferred": "영림원 ERP 사용, 엑셀·AI 도구 활용, 운전 가능.",
+      "submission": "온라인 접수 후 서류, 기술 인터뷰 및 문화 인터뷰.",
+      "closingEvidence": "공식 ATS에서 채용 시 마감 및 지원하기 확인. 포털에 기재된 날짜는 회사 원문과 다르므로 사용하지 않음.",
+      "benefits": "인턴·계약직. 근무기간·급여 금액은 원문에 명시되지 않음."
+    },
+    {
+      "id": "cloud-manyo-F2wRzsUr",
+      "kind": "job",
+      "category": "intern",
+      "organization": "마녀공장",
+      "title": "북미 그로스 마케팅 체험형 인턴",
+      "location": "서울 강남구",
+      "track": "그로스·퍼포먼스 마케팅",
+      "deadline": null,
+      "rolling": true,
+      "tags": [
+        "인턴",
+        "그로스",
+        "퍼포먼스 마케팅",
+        "뷰티",
+        "영문 콘텐츠",
+        "데이터 분석",
+        "SNS"
+      ],
+      "sourceUrl": "https://career.manyo.co.kr/job_posting/F2wRzsUr",
+      "verifiedAt": "2026-12-24",
+      "zeroExperience": true,
+      "applicationMethod": "online",
+      "summary": "북미 뷰티 광고 소재와 영문 카피 기획, 캠페인·프로모션 성과 추적, 판매 채널 운영 및 고객반응 분석.",
+      "eligibility": "영문 자료 조사·카피 작성 능력, Figma·Photoshop·Canva 중 한 가지 사용, SNS 트렌드 이해, 기본 Excel/Sheets, 빠른 피드백 반영과 성실함.",
+      "preferred": "북미 문화, K-뷰티, SNS 운영/포트폴리오, 영상 편집, 생성형 AI, 광고지표 이해.",
+      "submission": "온라인 자유양식 국문 이력서, 추가 포트폴리오 가능. 직무 무관 개인 신상정보 기재 금지.",
+      "closingEvidence": "기업 공식 채용 상세에서 현재 지원하기 및 채용 시 마감 확인.",
+      "benefits": "3개월 인턴, 월 220만원. 평가에 따른 연장 또는 우수자 조기 정규직 전환 기회."
+    },
+    {
+      "id": "cloud-jeisys-NzKXGVR8",
+      "kind": "job",
+      "category": "entry",
+      "organization": "제이시스메디칼",
+      "title": "시장조사 및 영업데이터 관리 담당자 (신입·경력 무관)",
+      "location": "서울 마포구 공덕",
+      "track": "시장조사·영업데이터 관리",
+      "deadline": null,
+      "rolling": true,
+      "tags": [
+        "신입",
+        "시장조사",
+        "영업데이터",
+        "엑셀",
+        "CRM",
+        "계약직"
+      ],
+      "sourceUrl": "https://career.jeisys.com/job_posting/NzKXGVR8",
+      "verifiedAt": "2026-12-24",
+      "zeroExperience": true,
+      "applicationMethod": "online",
+      "summary": "의료기기 시장·경쟁사 정보 조사, 거래처 정보 확인·CRM 입력 및 Excel 자료 취합·문서 정리. 반복 데이터 입력 비중이 높음.",
+      "eligibility": "전문학사 이상, Excel을 포함한 MS Office 숙련(필터·조회함수·피벗 등), 반복업무 정확성, 근무기간 성실 근무.",
+      "education": "전문학사 이상",
+      "preferred": "관련 의료기기 업계 및 유사업무 경험.",
+      "submission": "온라인 지원 후 서류, 인터뷰, 처우 협의.",
+      "closingEvidence": "공식 회사 ATS에 채용 시 마감과 지원하기 표시를 확인. 확정 날짜 없음.",
+      "benefits": "6개월 계약직, 연장 시 최대 2년. 월 225만원, 평일 08:30~17:30, 식대 월 20만원 한도."
     }
   ],
   "candidates": [
@@ -6270,17 +6418,6 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-29",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-370774",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/370774",
-      "title": "[아이벡스] SCM 구매자재 인턴 채용",
-      "organization": "아이벡스",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-03-11",
       "lastSeen": "2026-12-21"
     },
     {
@@ -10607,17 +10744,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-371737",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371737",
-      "title": "[카카오스타일] [인턴] CRM 마케터",
-      "organization": "카카오스타일",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-371710",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/371710",
@@ -11476,17 +11602,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-370138",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/370138",
-      "title": "[엔세이피아] AI 서비스 기획 인턴",
-      "organization": "엔세이피아",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-370132",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/370132",
@@ -11778,17 +11893,6 @@
       "sourceUrl": "https://linkareer.com/activity/369755",
       "title": "[글로벌] 영미권 바이럴 마케터(체험형 인턴)",
       "organization": "바이트랩",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-369643",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/369643",
-      "title": "북미 그로스 마케터 체험형 인턴 채용",
-      "organization": "마녀공장",
       "kind": "job",
       "category": "intern",
       "deadline": null,
@@ -12251,17 +12355,6 @@
       "sourceUrl": "https://linkareer.com/activity/371537",
       "title": "[로브로스] 하드웨어팀 Humanoid Robotics Engineer – Dexterous Hands",
       "organization": "로브로스",
-      "kind": "job",
-      "category": "entry",
-      "deadline": null,
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-371420",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371420",
-      "title": "[제이시스메디칼] 시장조사 및 영업데이터 관리 담당자 채용 (신입/경력 무관)",
-      "organization": "제이시스메디칼",
       "kind": "job",
       "category": "entry",
       "deadline": null,
@@ -13152,6 +13245,31 @@
     },
     {
       "sourceUrl": "https://linkareer.com/activity/365130",
+      "decidedAt": "2026-12-24",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/370774",
+      "decidedAt": "2026-12-24",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/371737",
+      "decidedAt": "2026-12-24",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/370138",
+      "decidedAt": "2026-12-24",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/369643",
+      "decidedAt": "2026-12-24",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/371420",
       "decidedAt": "2026-12-24",
       "category": "duplicate-verified"
     }
