@@ -18,7 +18,7 @@ export function category(x){
 const names={intern:'인턴',contest:'공모전',entry:'신입',program:'창업·정책'};
 export function deadlineDesk(items,tracking,profile,state,escape,statusSelect){
   const today=dateISO();
-  const list=items.filter(x=>category(x)===state.kind&&x.deadline>=today).sort((a,b)=>a.deadline.localeCompare(b.deadline));
+  const list=items.filter(x=>typeof x.deadline==='string'&&category(x)===state.kind&&x.deadline>=today).sort((a,b)=>a.deadline.localeCompare(b.deadline));
   const month=state.month||list[0]?.deadline.slice(0,7)||today.slice(0,7);
   const rows=list.filter(x=>x.deadline.startsWith(month));
   const selected=state.day||rows[0]?.deadline||month+'-01';
@@ -57,3 +57,4 @@ export function deadlineDesk(items,tracking,profile,state,escape,statusSelect){
     <section><div class="desk-row"><h2>${state.all?'월 전체':selected.slice(5).replace('-','월 ')+'일'} · ${visible.length}건</h2><button data-month-list="1">${state.all?'선택일 보기':'월 전체 보기'}</button></div>
     ${cards||'<p class="paper">해당 기간에 마감하는 공고가 없습니다.</p>'}</section></div></section>`;
 }
+
