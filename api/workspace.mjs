@@ -3,8 +3,9 @@ import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
 import {normalizeOpportunities,validDate,validId,STATUSES,dateISO} from '../src/model.js';
 
 import {normalizeCandidates} from '../src/candidates.js';
+import {handleExperience} from '../server/experience.mjs';
 
-const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'};
+const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Robots-Tag':'noindex, nofollow'};
 const json=(body,status=200)=>Response.json(body,{status,headers});
 const digest=s=>createHash('sha256').update(s).digest();
 const feedURL='https://api.github.com/repos/lilika0910-lina/haneul-ai-workspace/contents/opportunities.json?ref=cloud-opportunities';
@@ -147,6 +148,7 @@ export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@verc
       }catch(e){console.warn('Cloud opportunity feed processing failed:',e?.name||'Error');return json({error:'클라우드 공고를 읽을 수 없습니다.'},502);}
     }
     if(resource==='draft')return handleDraft(req,url,sdk);
+    if(resource==='experience')return handleExperience(req,sdk,{json,ownOrigin});
     if(resource!=='tracking')return json({error:'Not found'},404);
     if(!['GET','POST'].includes(req.method))return json({error:'Method not allowed'},405);
     if(req.method==='POST'&&(!ownOrigin(req)||!/^application\/json(?:;|$)/i.test(req.headers.get('content-type')||'')))return json({error:'Invalid request origin or type'},403);

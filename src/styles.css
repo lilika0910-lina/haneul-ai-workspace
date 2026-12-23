@@ -279,3 +279,33 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
 @media print{.notice-summary-content{background:white!important;border:none!important;padding:0;margin:0;font-size:12pt}}
 
 .draft-policy-warning{font-weight:650;color:#973521!important}
+
+/* Private experience workbook */
+.experience-toolbar{margin-bottom:16px}
+.experience-toolbar small{display:block;margin-top:10px;line-height:1.6;color:#536579}
+.experience-toolbar p{margin:8px 0 0;color:#365b80;font-weight:600}
+.experience-panel{margin-bottom:16px}
+.experience-panel .panel-head p{margin:4px 0;color:#5b6979;font-size:.8rem}
+.experience-table{table-layout:fixed;min-width:1120px}
+.experience-panel:last-child .experience-table{min-width:860px}
+.experience-table th{width:auto;white-space:normal}
+.experience-table th:first-child{width:135px}
+.experience-table th:last-child{width:64px}
+.experience-table td{vertical-align:top;padding:6px}
+.experience-table textarea{display:block;width:100%;min-height:100px;resize:vertical;border:1px solid #cfd7e1;border-radius:7px;font:inherit;line-height:1.6;padding:8px;color:#172f56;background:#fff}
+.experience-table textarea:focus{outline:2px solid #b4c7e6;outline-offset:1px}
+.experience-print-dialog{width:min(1080px,calc(100% - 24px));max-height:90dvh;padding:20px;border:1px solid #cfd5df;border-radius:14px;color:#192438;background:#fff;overflow:auto}
+.experience-print-dialog::backdrop{background:#18243b99}
+.experience-print-dialog header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.experience-print-dialog h1{font-size:1.2rem}
+.experience-print-body table{min-width:0;table-layout:fixed;overflow-wrap:anywhere}
+.experience-print-body td{white-space:pre-wrap;vertical-align:top}
+@media print{
+ body:has(.experience-print-dialog[open])>.shell,body:has(.experience-print-dialog[open])>.skip{display:none!important}
+ .experience-print-dialog[open]{position:static!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;border:none!important;margin:0;padding:0}
+ .experience-print-dialog header .material-actions{display:none!important}
+ .experience-print-dialog::backdrop{background:transparent}
+ .experience-print-dialog table{font:10pt/1.5 sans-serif}
+ .experience-print-dialog thead{display:table-header-group}
+ .experience-print-dialog tr{break-inside:avoid}
+}
