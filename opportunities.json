@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T04:28:32.682Z",
+  "updatedAt": "2026-12-23T04:59:47.323Z",
   "items": [
     {
       "id": "cloud-kream-30005821",
@@ -44,7 +44,15 @@
       ],
       "education": "학력무관",
       "preferred": "장애인·고졸·저소득층 및 정보처리·사무관리 분야 일부 자격증",
-      "zeroExperience": true
+      "zeroExperience": true,
+      "applicationMaterials": [
+        {
+          "label": "응시원서",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3093247",
+          "format": "hwp",
+          "type": "form"
+        }
+      ]
     },
     {
       "id": "cloud-alio-307975",
@@ -65,7 +73,15 @@
         "공공·행정"
       ],
       "submission": "공고의 응시원서 서식 제출",
-      "zeroExperience": true
+      "zeroExperience": true,
+      "applicationMaterials": [
+        {
+          "label": "응시원서 서식",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3093596",
+          "format": "hwpx",
+          "type": "form"
+        }
+      ]
     },
     {
       "id": "cloud-alio-308007",
@@ -94,6 +110,15 @@
           "scope": "noncapital",
           "mechanism": "bonus",
           "evidence": "공식 채용공고 7쪽: 지역인재 3점. 대학원 제외 최종 입학학교가 서울·경기·인천 밖인 경우(졸업예정·중퇴·휴학·재학 포함, 상세 예외 있음)."
+        }
+      ],
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "채용공고문",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3093903",
+          "format": "pdf",
+          "type": "guide"
         }
       ]
     },
@@ -276,7 +301,16 @@
         "공공·행정"
       ],
       "education": "최종학위 학사(석사 이상 지원 불가)",
-      "zeroExperience": true
+      "zeroExperience": true,
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "채용공고문",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3094384",
+          "format": "pdf",
+          "type": "guide"
+        }
+      ]
     },
     {
       "id": "cloud-alio-308089",
@@ -296,7 +330,15 @@
         "인턴",
         "보건·의료"
       ],
-      "preferred": "장애인 등 전형별 가점"
+      "preferred": "장애인 등 전형별 가점",
+      "applicationMaterials": [
+        {
+          "label": "청년인턴 지원서 참고 화면",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3094591",
+          "format": "pdf",
+          "type": "form"
+        }
+      ]
     },
     {
       "id": "cloud-alio-308092",
@@ -319,7 +361,28 @@
       "preferred": "영어 말하기 성적, 자격증, 봉사활동 및 일부 사회형평 요건 우대.",
       "submission": "온라인 입사지원서 및 자기소개서. 증빙 제출 방법은 공고문 확인.",
       "closingEvidence": "잡알리오 공식 상세 페이지 채용기간: 2026-12-17~2026-12-30.",
-      "zeroExperience": true
+      "zeroExperience": true,
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "입사지원서 참고 이미지",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3094899",
+          "format": "jpg",
+          "type": "form"
+        },
+        {
+          "label": "모집 공고 및 직무기술서",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3094619",
+          "format": "pdf",
+          "type": "guide"
+        },
+        {
+          "label": "직무기술서",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3094621",
+          "format": "pdf",
+          "type": "description"
+        }
+      ]
     },
     {
       "id": "cloud-koreatech-37718",
@@ -369,6 +432,14 @@
           "mechanism": "bonus",
           "evidence": "잡알리오 공식 우대내용에서 세종·대전·충북·충남 이전지역인재 우대 명시. 적용 세부 점수는 공고문 확인."
         }
+      ],
+      "applicationMaterials": [
+        {
+          "label": "입사지원서",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3095523",
+          "format": "hwp",
+          "type": "form"
+        }
       ]
     },
     {
@@ -399,6 +470,14 @@
           "scope": "other",
           "mechanism": "bonus",
           "evidence": "잡알리오 공식 우대내용: 세종·대전·충남·충북 소재 대학 또는 고교 최종학력 졸업(예정) 이전지역인재 가점."
+        }
+      ],
+      "applicationMaterials": [
+        {
+          "label": "입사지원서 양식(PDF 3종 압축)",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3095058",
+          "format": "zip",
+          "type": "form"
         }
       ]
     },
@@ -528,7 +607,16 @@
       "summary": "인사총무팀과 수학문화연구팀, 공공기반연구부에서 체험형 인턴을 모집. 같은 공고의 박사후연구원 모집은 별도.",
       "eligibility": "임용일 기준 만 15~34세, 전일 근무 가능, 학사 수준의 학력 또는 동등 역량. 분야별 전공·역량 요건이 있으며 이전 연구소 체험형 인턴 근무자는 지원 불가.",
       "closingEvidence": "잡알리오 공시 접수 기간 2026-12-16~2027-01-05.",
-      "submission": "연구소 채용 사이트에서 온라인 지원"
+      "submission": "연구소 채용 사이트에서 온라인 지원",
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "채용공고문",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3094912",
+          "format": "pdf",
+          "type": "guide"
+        }
+      ]
     },
     {
       "kind": "program",
@@ -616,7 +704,15 @@
       "submission": "공단 온라인 채용 접수와 공고에서 별도 안내한 서류 제출 절차 확인.",
       "closingEvidence": "잡알리오 원서 접수 12/21~1/5.",
       "zeroExperience": true,
-      "education": "학력무관"
+      "education": "학력무관",
+      "applicationMaterials": [
+        {
+          "label": "응시원서",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3095535",
+          "format": "hwp",
+          "type": "form"
+        }
+      ]
     },
     {
       "id": "cloud-alio-307939",
@@ -637,7 +733,16 @@
       "eligibility": "학사 이상 학위 취득자이며 직무 지식 또는 경험 보유. 전공 무관, 2027년 2월 1일부터 근무 가능해야 함.",
       "submission": "연구원 온라인 채용시스템 지원.",
       "closingEvidence": "잡알리오 접수 기간 12/8~12/23.",
-      "education": "학사 이상 취득"
+      "education": "학사 이상 취득",
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "채용공고문",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3093339",
+          "format": "pdf",
+          "type": "guide"
+        }
+      ]
     },
     {
       "id": "cloud-alio-307950",
@@ -660,7 +765,16 @@
       "submission": "강원랜드 채용 홈페이지 온라인 접수.",
       "closingEvidence": "잡알리오 상세에 12/8 16:00~12/23 16:00 명시.",
       "zeroExperience": true,
-      "education": "학력무관"
+      "education": "학력무관",
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "입사지원 페이지 참고자료",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3093397",
+          "format": "pdf",
+          "type": "form"
+        }
+      ]
     },
     {
       "id": "cloud-cj-J20261217040699",
@@ -899,7 +1013,16 @@
       "submission": "온라인 입사지원.",
       "verifiedAt": "2026-12-22",
       "closingEvidence": "공식 상세 공고에서 접수 기간과 2027-01-04 마감 확인.",
-      "preferred": "언론·홍보·경영 등 관련 전공 및 국어 작문 능력 우대."
+      "preferred": "언론·홍보·경영 등 관련 전공 및 국어 작문 능력 우대.",
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "채용공고문",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3095835",
+          "format": "pdf",
+          "type": "guide"
+        }
+      ]
     },
     {
       "id": "cloud-bucheon-108811",
@@ -970,7 +1093,28 @@
       "zeroExperience": true,
       "closingEvidence": "공식 ALIO 첨부 공고문 2~5쪽: 12.22~12.31 14시.",
       "benefits": "월 230만원 세전, 4대보험, 6개월 계약(전환형 아님)",
-      "submission": "공사 채용사이트 온라인 지원; 서류 및 NCS 면접."
+      "submission": "공사 채용사이트 온라인 지원; 서류 및 NCS 면접.",
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "입사지원서(자기소개서 포함)",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3096047",
+          "format": "pdf",
+          "type": "form"
+        },
+        {
+          "label": "채용공고문",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3096046",
+          "format": "pdf",
+          "type": "guide"
+        },
+        {
+          "label": "직무기술서",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3096048",
+          "format": "pdf",
+          "type": "description"
+        }
+      ]
     },
     {
       "verifiedAt": "2026-12-23",
@@ -1024,7 +1168,28 @@
       "zeroExperience": true,
       "preferred": "관련 전공 및 업무경력, 장애인·보훈 등 우대",
       "submission": "기관 온라인 접수, 서류 및 면접",
-      "closingEvidence": "ALIO 공식 상세 접수 12.22~1.5 18:00."
+      "closingEvidence": "ALIO 공식 상세 접수 12.22~1.5 18:00.",
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "입사지원서 양식",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3095974",
+          "format": "hwp",
+          "type": "form"
+        },
+        {
+          "label": "채용공고문",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3095973",
+          "format": "pdf",
+          "type": "guide"
+        },
+        {
+          "label": "직무설명자료",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3095975",
+          "format": "pdf",
+          "type": "description"
+        }
+      ]
     },
     {
       "verifiedAt": "2026-12-23",
@@ -1048,7 +1213,16 @@
       "education": "학력무관",
       "preferred": "업무경력·분야 관련 자격증 및 법정 가점",
       "submission": "채용공고 시스템 온라인 접수",
-      "closingEvidence": "ALIO 상세에서 12.22~1.5 공고 및 응시요건 확인. 시각 미기재."
+      "closingEvidence": "ALIO 상세에서 12.22~1.5 공고 및 응시요건 확인. 시각 미기재.",
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "채용공고문",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3095932",
+          "format": "hwp",
+          "type": "guide"
+        }
+      ]
     },
     {
       "verifiedAt": "2026-12-23",
