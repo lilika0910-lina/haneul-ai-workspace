@@ -1,4 +1,4 @@
-import {normalizeMaterials,draftRequest,parseDraftImport} from './application-materials.js';
+import {normalizeMaterials,draftRequest,parseDraftImport,countDraftChars,normalizeQuestionTemplate,parseStructuredDraft,serializeStructuredDraft,structuredDraftText} from './application-materials.js';
 const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function materialPanel(item,{hosted,ownerMode,mode}){
   if(item.kind!=='job'||item.isDemo||mode!=='live')return '';
@@ -22,18 +22,31 @@ function download(text,id){
 }
 export async function openApplicationEditor(item){
   if(document.querySelector('.application-dialog'))return;
+  const template=normalizeQuestionTemplate(item.applicationQuestions);
   const dialog=document.createElement('dialog');
   dialog.className='application-dialog';dialog.setAttribute('aria-labelledby','application-draft-heading');
+  const fields=template?`<section class="draft-questions"><div class="draft-guide"><strong>공식 양식 기준 · 문항별 편집</strong><p>${escape(template.instructions)}</p><a href="${escape(template.sourceUrl)}" target="_blank" rel="noopener noreferrer">공식 양식 확인 ↗</a></div>${template.items.map(q=>`<article class="draft-question"><div class="draft-question-head"><strong>${escape(q.label)}</strong><span class="draft-limit">${q.maxChars?q.maxChars+'자 이내':'제한 미확인'}</span></div><p>${escape(q.prompt)}</p><label class="draft-label">1차 초안 · 수정 가능<textarea rows="7" maxlength="30000" data-answer="${escape(q.id)}" disabled placeholder="초안을 가져오거나 직접 입력하세요."></textarea></label><div class="draft-question-foot"><small data-count="${escape(q.id)}" aria-live="polite">0${q.maxChars?' / '+q.maxChars:''}자 (공백 포함)</small><button class="ghost" data-copy-answer="${escape(q.id)}" type="button">이 문항 복사</button></div></article>`).join('')}<label class="draft-label">제출 전 확인·메모 (답변에 포함되지 않음)<textarea rows="4" maxlength="30000" data-notes disabled placeholder="사실 확인이 필요한 사항이나 이전 초안"></textarea></label></section>`:'<label class="draft-label">문항별 초안 (공식 문항 미확인 · 작업 공간 최대 30,000자)<textarea rows="14" maxlength="30000" data-text disabled placeholder="지원서 문항과 초안을 여기에 정리하세요."></textarea></label>';
   dialog.innerHTML=`<header><div><p>비공개 지원서 초안</p><h2 id="application-draft-heading">${escape(item.organization)} · ${escape(item.title)}</h2></div><button class="ghost" data-close type="button" aria-label="닫기">닫기</button></header>
     <p class="draft-help">이곳은 검토용 작업 공간이에요. 모몽가에게 양식 검증 및 문항별 작성 요청을 복사해 채팅에 붙여넣고, 받은 초안 JSON을 가져오거나 직접 붙여넣으세요. 제출은 공식 채용 사이트에서 직접 진행합니다.</p>
     <div class="draft-toolbar"><button class="ghost" type="button" data-request>모몽가 요청 복사</button><label class="draft-file">초안 JSON 가져오기<input type="file" accept=".json,application/json" data-import disabled></label></div>
-    <label class="draft-label">문항별 초안 (공백 포함 최대 30,000자)<textarea rows="14" maxlength="30000" data-text disabled placeholder="지원서 문항과 초안을 여기에 정리하세요."></textarea></label>
+    ${fields}
     <div class="draft-feedback" role="status" data-feedback>저장된 초안을 불러오는 중…</div><div class="draft-toolbar"><button class="primary" data-save type="button" disabled>비공개 저장</button><button class="ghost" data-copy type="button">초안 복사</button><button class="ghost" data-download type="button">TXT 다운로드</button><button class="ghost" data-print type="button">PDF 저장/인쇄</button></div><pre class="draft-print" aria-hidden="true" data-print-text></pre>`;
   document.body.append(dialog);dialog.showModal();
   const q=s=>dialog.querySelector(s), area=q('[data-text]'), feedback=q('[data-feedback]'), save=q('[data-save]'), importer=q('[data-import]');
   let revision=null,savedText='',ready=false,busy=false;
   const report=s=>{feedback.textContent=s;};
-  const dirty=()=>area.value!==savedText;
+  const editors=template?[...dialog.querySelectorAll('[data-answer]'),q('[data-notes]')]:[area];
+  const answerField=id=>dialog.querySelector('[data-answer="'+id+'"]');
+  const value=()=>template?{answers:Object.fromEntries(template.items.map(x=>[x.id,answerField(x.id).value])),notes:q('[data-notes]').value}:area.value;
+  const storedValue=()=>template?serializeStructuredDraft(value(),item.id):value();
+  const displayValue=()=>template?structuredDraftText(value(),template):value();
+  const updateCounts=()=>{if(!template)return;for(const x of template.items){const n=countDraftChars(answerField(x.id).value),el=dialog.querySelector('[data-count="'+x.id+'"]'),over=x.maxChars&&n>x.maxChars;el.textContent=n+(x.maxChars?' / '+x.maxChars:'')+'자 (공백 포함)'+(over?' · '+(n-x.maxChars)+'자 초과':'');el.classList.toggle('over-limit',!!over);}};
+  const setValue=v=>{if(template){for(const x of template.items)answerField(x.id).value=v.answers[x.id]||'';q('[data-notes]').value=v.notes||'';updateCounts();}else area.value=v;};
+  const disableEditors=disabled=>editors.forEach(e=>{e.disabled=disabled;});
+  for(const e of editors)e.addEventListener('input',updateCounts);
+  for(const b of dialog.querySelectorAll('[data-copy-answer]'))b.onclick=async()=>{try{await copyText(answerField(b.dataset.copyAnswer).value);report('이 문항 답변을 복사했어요.');}catch{report('복사할 텍스트를 직접 선택해 주세요.');}};
+  const dirty=()=>storedValue()!==savedText;
+  savedText=storedValue();
   function close(){if(busy){report('저장을 마칠 때까지 기다려 주세요.');return;}if(dirty()&&!window.confirm('저장하지 않은 초안을 닫을까요?'))return;dialog.close();}
   dialog.addEventListener('cancel',e=>{e.preventDefault();close();});
   dialog.addEventListener('close',()=>dialog.remove());
@@ -41,20 +54,21 @@ export async function openApplicationEditor(item){
   q('[data-request]').onclick=async()=>{try{await copyText(draftRequest(item));report('요청을 복사했어요. 모몽가 채팅에 붙여넣으세요.');}catch{report('클립보드 접근이 차단됐어요. 공고 제목과 원문 링크로 채팅에서 요청하세요.');}};
   importer.onchange=async()=>{
     try{const f=importer.files?.[0];if(!f||f.size>150000)throw Error('150KB 이하의 초안 JSON을 선택하세요.');
-      const value=parseDraftImport(await f.text(),item.id);
-      if(area.value&&area.value!==value&&!window.confirm('현재 입력한 문항별 초안을 가져온 초안으로 바꿀까요?'))return;
-      area.value=value;report('초안을 가져왔어요. 확인 후 비공개 저장을 누르세요.');
+      const raw=await f.text(),incoming=template?parseStructuredDraft(raw,item.id,template):parseDraftImport(raw,item.id);
+      const existing=template?Object.values(value().answers).some(Boolean)||Boolean(value().notes):Boolean(value());
+      if(existing&&!window.confirm('현재 입력한 문항별 초안을 가져온 초안으로 바꿀까요?'))return;
+      setValue(incoming);report('초안을 가져왔어요. 확인 후 비공개 저장을 누르세요.');
     }catch(e){report(e.message);}finally{importer.value='';}
   };
-  q('[data-copy]').onclick=async()=>{try{await copyText(area.value);report('초안을 복사했어요.');}catch{report('복사할 텍스트를 직접 선택해 주세요.');}};
-  q('[data-download]').onclick=()=>download(area.value,item.id);
-  q('[data-print]').onclick=()=>{q('[data-print-text]').textContent=area.value;window.print();};
+  q('[data-copy]').onclick=async()=>{try{await copyText(displayValue());report('초안을 복사했어요.');}catch{report('복사할 텍스트를 직접 선택해 주세요.');}};
+  q('[data-download]').onclick=()=>download(displayValue(),item.id);
+  q('[data-print]').onclick=()=>{q('[data-print-text]').textContent=displayValue();window.print();};
   save.onclick=async()=>{
-    if(!ready||busy)return;busy=true;save.disabled=true;area.disabled=true;importer.disabled=true;
-    try{const result=await draftCall(item.id,{text:area.value,revision});savedText=area.value;revision=result.revision;report('로그인된 다른 기기에서도 볼 수 있도록 저장했어요.');}
+    if(!ready||busy)return;const text=storedValue();if(text.length>30000){report('저장할 초안 전체가 30,000자 제한을 넘었어요.');return;}busy=true;save.disabled=true;disableEditors(true);importer.disabled=true;
+    try{const result=await draftCall(item.id,{text,revision});savedText=text;revision=result.revision;report('로그인된 다른 기기에서도 볼 수 있도록 저장했어요.');}
     catch(e){report(e.message);}
-    finally{busy=false;area.disabled=false;save.disabled=false;importer.disabled=false;}
+    finally{busy=false;disableEditors(false);save.disabled=false;importer.disabled=false;}
   };
-  try{const result=await draftCall(item.id);if(!dialog.isConnected)return;revision=result.revision;savedText=result.text;area.value=savedText;ready=true;area.disabled=false;save.disabled=false;importer.disabled=false;report(savedText?'저장된 초안을 불러왔어요.':'저장된 초안이 없어요. 모몽가 요청 복사 또는 직접 작성으로 시작하세요.');}
+  try{const result=await draftCall(item.id);if(!dialog.isConnected)return;revision=result.revision;setValue(template?parseStructuredDraft(result.text,item.id,template,{allowLegacy:true}):result.text);savedText=storedValue();ready=true;disableEditors(false);save.disabled=false;importer.disabled=false;report(result.text?'저장된 초안을 불러왔어요. 이전 형식의 초안은 메모에 보존됩니다.':'저장된 초안이 없어요. 모몽가가 준 초안 JSON을 가져오면 문항별로 채워집니다.');}
   catch(e){report(e.message);}
 }

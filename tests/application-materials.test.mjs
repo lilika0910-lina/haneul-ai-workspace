@@ -47,3 +47,25 @@ test('private draft authentication, separation, origin, conflict handling and si
  const feedResponse=await handler(req('feed',null,null,false)); const published=await feedResponse.text();
  assert.doesNotMatch(published,/비공개 테스트 문항/);assert.match(published,/입사지원서/);
 });
+
+test('official questions are validated, support independent limits and exclude answers from public metadata',async()=>{
+ const {normalizeQuestionTemplate,countDraftChars,emptyStructuredDraft,parseStructuredDraft,serializeStructuredDraft,structuredDraftText}=await import('../src/application-materials.js');
+ const applicationQuestions={sourceUrl:'https://example.org/form.pdf',instructions:'공백 포함',items:[{id:'skill',label:'직무능력기술서',prompt:'관련 경험',maxChars:600,answer:'PRIVATE'},{id:'q1',label:'문항 1',prompt:'지원동기',maxChars:500},{id:'q2',label:'문항 2',prompt:'기여 방법',maxChars:null}]};
+ const normalized=normalizeOpportunities([{...item,applicationQuestions}])[0];
+ const template=normalized.applicationQuestions;
+ assert.equal(template.items.length,3);assert.equal(template.items[0].maxChars,600);
+ assert.equal(template.items[1].maxChars,500);assert.equal(template.items[2].maxChars,null);
+ assert.doesNotMatch(JSON.stringify(template),/PRIVATE/);
+ assert.equal(normalizeQuestionTemplate({...applicationQuestions,sourceUrl:'javascript:alert(1)'}),null);
+ assert.equal(normalizeQuestionTemplate({...applicationQuestions,items:[applicationQuestions.items[0],applicationQuestions.items[0]]}),null);
+ assert.equal(countDraftChars('가 나\n'),4);assert.equal(countDraftChars('🎉'),1);
+ assert.match(draftRequest(normalized),/"schemaVersion":2/);
+ const blank=emptyStructuredDraft(template);blank.answers.q1='가 나';blank.notes='확인 필요';
+ const raw=serializeStructuredDraft(blank,item.id);
+ assert.deepEqual(parseStructuredDraft(raw,item.id,template),blank);
+ assert.match(structuredDraftText(blank,template),/500자 이내, 현재 3자/);
+ assert.throws(()=>parseStructuredDraft(raw,'other',template));
+ assert.throws(()=>parseStructuredDraft(JSON.stringify({schemaVersion:2,opportunityId:item.id,answers:{other:'무관'}}),item.id,template));
+ assert.equal(parseStructuredDraft('과거 답변',item.id,template,{allowLegacy:true}).notes,'과거 답변');
+ assert.equal(parseStructuredDraft(JSON.stringify({schemaVersion:1,opportunityId:item.id,text:'기존 보존'}),item.id,template).notes,'기존 보존');
+});
