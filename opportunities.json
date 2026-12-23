@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T04:59:47.323Z",
+  "updatedAt": "2026-12-23T05:05:32.749Z",
   "items": [
     {
       "id": "cloud-kream-30005821",
@@ -1114,7 +1114,43 @@
           "format": "pdf",
           "type": "description"
         }
-      ]
+      ],
+      "applicationQuestions": {
+        "sourceUrl": "https://www.alio.go.kr/download/download.json?fileNo=3096047",
+        "instructions": "공식 입사지원서 2쪽 기준. 각 문항 600자(공백 및 소제목 포함) 이내. 블라인드 채용 준수: 이름·학교·출신지역·가족관계·연령·성별 등을 드러내지 않기. 일반전형(금융·기금·안심신탁 등) 기준이며 AI 분야에만 해당하는 ⑤는 제외.",
+        "items": [
+          {
+            "id": "skills",
+            "label": "직무능력기술서",
+            "prompt": "지원 직무에 관련된 경험, 교육 및 자격을 본인이 한 역할과 행동, 결과 중심으로 설명.",
+            "maxChars": 600
+          },
+          {
+            "id": "q1",
+            "label": "자기소개서 ① 지원 동기와 목표",
+            "prompt": "인턴 지원 이유와 직무 경험을 통해 이루고 싶은 역량 또는 목표.",
+            "maxChars": 600
+          },
+          {
+            "id": "q2",
+            "label": "자기소개서 ② HUG 사업 이해 및 기여",
+            "prompt": "관심 있는 공사의 주요 사업 한 가지를 선택하고 인턴으로서 기여할 방법.",
+            "maxChars": 600
+          },
+          {
+            "id": "q3",
+            "label": "자기소개서 ③ 주도적인 문제 개선",
+            "prompt": "기존 업무 방식에서 문제를 발견하고 새로운 시도로 개선한 경험.",
+            "maxChars": 600
+          },
+          {
+            "id": "q4",
+            "label": "자기소개서 ④ 책임감과 신뢰",
+            "prompt": "맡은 역할을 책임 있게 수행해 신뢰를 얻은 구체적인 경험 및 그 영향.",
+            "maxChars": 600
+          }
+        ]
+      }
     },
     {
       "verifiedAt": "2026-12-23",
