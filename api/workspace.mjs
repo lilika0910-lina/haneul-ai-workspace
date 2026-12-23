@@ -32,6 +32,40 @@ async function loadBlob(sdk){
   const result=await sdk.get(key,{access:'private',useCache:false,abortSignal:AbortSignal.timeout(8000)});
   return result?{etag:result.blob.etag,rows:validateRows(await new Response(result.stream).json())}:{etag:null,rows:{}};
 }
+// A separate private object per opportunity: no applicant text is in the public feed or repository.
+async function handleDraft(req,url,sdk){
+  const id=url.searchParams.get('id');
+  if(!validId(id)||id.length>140)return json({error:'Invalid opportunity ID'},400);
+  if(!['GET','POST'].includes(req.method))return json({error:'Method not allowed'},405);
+  let input;
+  if(req.method==='POST'){
+    if(!ownOrigin(req)||!/^application\/json(?:;|$)/i.test(req.headers.get('content-type')||''))return json({error:'Invalid request origin or type'},403);
+    try{
+      const reader=req.body?.getReader();if(!reader)throw Error('Body missing');
+      const parts=[];let size=0;
+      for(;;){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;if(size>maxBody){await reader.cancel();return json({error:'Draft is too large'},413);}parts.push(value);}
+      input=JSON.parse(Buffer.concat(parts).toString('utf8'));
+      if(typeof input.text!=='string'||input.text.length>30000||!(input.revision===null||typeof input.revision==='string'&&input.revision.length<=256))throw Error('Invalid draft');
+    }catch{return json({error:'Invalid draft'},400);}
+  }
+  const pathname='haneul-private/drafts-v1/'+id+'.json';
+  try{
+    const store=await sdk();
+    const saved=await store.get(pathname,{access:'private',useCache:false,abortSignal:AbortSignal.timeout(8000)});
+    const revision=saved?saved.blob.etag:null;
+    const prior=saved?await new Response(saved.stream).json():{text:''};
+    if(typeof prior.text!=='string'||prior.text.length>30000)throw Error('Invalid stored draft');
+    if(req.method==='GET')return json({text:prior.text,revision});
+    if(input.revision!==revision)return json({error:'Draft changed on another device'},409);
+    try{
+      const result=await store.put(pathname,JSON.stringify({text:input.text}),{access:'private',contentType:'application/json',addRandomSuffix:false,allowOverwrite:Boolean(revision),...(revision?{ifMatch:revision}:{}),abortSignal:AbortSignal.timeout(8000)});
+      // Re-read authoritative ETag when the SDK does not return it.
+      const next=result?.etag||(await store.get(pathname,{access:'private',useCache:false,abortSignal:AbortSignal.timeout(8000)}))?.blob.etag;
+      if(typeof next!=='string')throw Error('Missing draft revision');
+      return json({revision:next});
+    }catch(e){if(/precondition|already exists|overwrite/i.test(e.message)||e.name==='BlobPreconditionFailedError')return json({error:'Draft changed on another device'},409);throw e;}
+  }catch{return json({error:'비공개 초안 저장소에 연결하지 못했습니다.'},503);}
+}
 export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@vercel/blob'),home=()=>readFile(new URL('../index.html',import.meta.url),'utf8')}={}){
   return async req=>{
     const url=new URL(req.url);
@@ -41,7 +75,11 @@ export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@verc
       if(!env.WORKSPACE_PASSWORD||env.WORKSPACE_PASSWORD.length<24)return json({error:'비공개 워크스페이스 설정을 기다리고 있습니다.'},503);
       if(!authorized(req,env.WORKSPACE_PASSWORD))return new Response('Sign in to the workspace.',{status:401,headers:{...headers,'WWW-Authenticate':'Basic realm="Haneul Workspace", charset="UTF-8"'}});
     }
-    if(resource==='sign-in'&&req.method==='GET')return new Response(null,{status:303,headers:{...headers,Location:'/?owner=1#applications'}});
+    if(resource==='sign-in'&&req.method==='GET'){
+      const draft=url.searchParams.get('draft');
+      const target=validId(draft)&&draft.length<=140?'/?owner=1&draft='+encodeURIComponent(draft)+'#jobs':'/?owner=1#applications';
+      return new Response(null,{status:303,headers:{...headers,Location:target}});
+    }
     if(resource==='home'&&req.method==='GET'){
       const markup=(await home()).replace('</head>','<meta name="workspace-hosted" content="1">' + (publicRead?'<meta name="workspace-public" content="1">':'')+'</head>');
       return new Response(markup,{headers:{...headers,'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; img-src 'self' data:"}});
@@ -61,6 +99,7 @@ export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@verc
         return json({schemaVersion:1,updatedAt:value.updatedAt,cloudUpdatedAt:value.updatedAt,items,candidates});
       }catch(e){console.warn('Cloud opportunity feed processing failed:',e?.name||'Error');return json({error:'클라우드 공고를 읽을 수 없습니다.'},502);}
     }
+    if(resource==='draft')return handleDraft(req,url,sdk);
     if(resource!=='tracking')return json({error:'Not found'},404);
     if(!['GET','POST'].includes(req.method))return json({error:'Method not allowed'},405);
     if(req.method==='POST'&&(!ownOrigin(req)||!/^application\/json(?:;|$)/i.test(req.headers.get('content-type')||'')))return json({error:'Invalid request origin or type'},403);
