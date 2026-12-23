@@ -153,3 +153,7 @@ Vercel의 기존 워크스페이스 로그인 후 **내 지원서 초안**을 �
 
 ## 개인 경험 정리
 실제 배포 웹에 로그인하여 **경험 정리** 탭에서 경험명·WHY·WHAT·HOW(상황 포함)·결과·역량 및 직무명·업무 내용·지식기술·인성태도를 바로 작성하세요. 비공개 저장은 기존 Vercel Blob의 별도 private 기록에서 동기화합니다. XLSX 다운로드는 실제 2시트 엑셀 파일을 생성하며, PDF는 인쇄 화면의 PDF 저장을 사용합니다. 기존 형식의 XLSX 가져오기는 브라우저 안에서만 처리하고 기존 기록을 유지하면서 신규 행을 추가합니다. 사용자 경험과 원본 첨부는 공개 피드와 저장소에 넣지 않습니다.
+
+## 공식 채용 상세 구조화 추출 파일럿
+
+공식 상세 URL을 우선 확인하고, 허용된 공개 HTML에 JobPosting 구조가 있는 경우 `node scripts/official-detail-shadow.mjs --input <local-manifest.json>`으로 검수용 구조화 정보를 얻습니다. 자동 게시용이 아니며 별도 원문 검수가 필요합니다. [실행 가이드](docs/OFFICIAL_DETAIL_SHADOW.md) · [37건 비교 결과](docs/benchmarks/pm-official-detail-2026-12-24.json).
