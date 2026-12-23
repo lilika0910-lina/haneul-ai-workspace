@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T08:49:40.987Z",
+  "updatedAt": "2026-12-23T17:59:21.075Z",
   "items": [
     {
       "id": "cloud-kream-30005821",
@@ -1765,6 +1765,104 @@
           "format": "other"
         }
       ]
+    },
+    {
+      "id": "cloud-navercloud-30005801",
+      "kind": "job",
+      "category": "intern",
+      "organization": "네이버클라우드",
+      "title": "AI Factory(MLOps) 플랫폼 서비스 기획 (체험형 인턴)",
+      "location": "경기 성남 분당구 불정로 6",
+      "track": "서비스 기획·AI 플랫폼",
+      "deadline": "2026-12-30",
+      "closeTime": "18:00",
+      "sourceUrl": "https://recruit.navercloudcorp.com/rcrt/view.do?annoId=30005801&lang=ko",
+      "summary": "AI 인프라 플랫폼 사용 흐름 설계·검증, UI/UX 개선 과제 발굴, 경쟁사·시장 분석, 기획 문서와 운영 지원.",
+      "eligibility": "국내외 4년제 대학 재학생 또는 졸업자; 약 3개월 풀타임; 클라우드·DevOps·AI 관심, 문제해결과 팀 협업 경험.",
+      "education": "학사 재학 또는 졸업",
+      "preferred": "AWS·Azure·GCP 학습, MLOps·ML/DL·GPU 경험, Python·Kubernetes·Docker, 서비스 기획·UX·데이터 분석, 시장 리서치.",
+      "closingEvidence": "공식 채용 페이지 2026.12.21~12.30 18:00, 지원하기 표시; 조기마감 가능.",
+      "verifiedAt": "2026-12-24",
+      "tags": [
+        "인턴",
+        "프로덕트 기획",
+        "서비스 기획",
+        "AI 서비스",
+        "UX 기획",
+        "데이터 분석",
+        "AWS",
+        "Python",
+        "시장조사",
+        "사용성 검증"
+      ],
+      "submission": "공식 채용사이트 온라인 접수; 서류→인터뷰.",
+      "benefits": "2027.1~4월 중 약 3개월, 주5일 10~19시; 체험형(채용전제 아님).",
+      "zeroExperience": true,
+      "applicationMethod": "online"
+    },
+    {
+      "id": "cloud-delightroom-mmVBNP8U",
+      "kind": "job",
+      "category": "intern",
+      "organization": "딜라이트룸(알라미)",
+      "title": "Product Operation 인턴",
+      "location": "서울 서초구 강남대로 465",
+      "track": "프로덕트 운영·고객경험",
+      "deadline": "2027-01-03",
+      "closeTime": "23:59",
+      "sourceUrl": "https://delightroom.ninehire.site/job_posting/mmVBNP8U",
+      "summary": "글로벌 앱 고객 문의 및 불편 대응(전화 없음), VoC 데이터를 통한 제품 안정성 모니터링, AI 활용 운영.",
+      "eligibility": "영어 독해, AI 도구 활용, 알라미 이해, 책임감과 업무 개선 의지, Google Sheets·Notion·Slack 협업 도구 사용.",
+      "preferred": "고객응대·커뮤니티 운영, 알라미 장기 사용자, Android·iOS 이용, 스타트업·IT 인턴 경험.",
+      "closingEvidence": "공식 ATS 12/21~1/3 23:59; 조기 종료 가능, 지원하기 표시.",
+      "verifiedAt": "2026-12-24",
+      "tags": [
+        "인턴",
+        "Product Operation",
+        "서비스 운영",
+        "사용자 리서치",
+        "VoC",
+        "서비스 개선",
+        "AI 활용",
+        "고객 경험"
+      ],
+      "submission": "지원동기 포함 이력서 필수, 포트폴리오 선택. 지원 후 3일 이내 PDF 사전 과제 제출.",
+      "benefits": "3개월 인턴, 월 세전 250만원·4대보험, 성과 및 회사 사정에 따라 연장 협의 가능. 2/1 입사 예정.",
+      "zeroExperience": true,
+      "applicationMethod": "online"
+    },
+    {
+      "id": "linkareer-372003",
+      "kind": "job",
+      "category": "entry",
+      "organization": "링커리어",
+      "title": "타임스프레드팀 데이터분석가(광고수익화)",
+      "location": "서울 강남구 역삼로3길 11",
+      "track": "프로덕트 데이터 분석",
+      "deadline": "2027-01-31",
+      "sourceUrl": "https://linkareer.com/activity/372003",
+      "summary": "서비스 KPI·사용자 행동·리텐션·퍼널·세그먼트 분석, 가설 검증 및 실험, 광고 수익화 분석, 데이터 마트·자동화 협업.",
+      "eligibility": "SQL과 Python 데이터 추출·가공·분석, 논리적·통계적 문제 해결, 분석 과제 주도, 새로운 기술 학습.",
+      "education": "4년제 대졸 이상(졸업예정 가능, 공고 표기)",
+      "preferred": "통계·컴퓨터·산업공학·수학 또는 준하는 역량, 데이터 분석 프로젝트, BigQuery·GA4·Firebase, A/B 테스트, 파이프라인, 모바일 광고 및 이상치 분석.",
+      "closingEvidence": "채용기업 링커리어 자체 사이트의 상세 공고에 2026.12.17~2027.1.31 접수 표기. 시간 미기재; 다른 플랫폼 날짜는 상이하므로 자체 사이트 기준.",
+      "verifiedAt": "2026-12-24",
+      "tags": [
+        "신입",
+        "프로덕트 데이터 분석",
+        "SQL",
+        "Python",
+        "KPI",
+        "퍼널 분석",
+        "A/B 테스트",
+        "리텐션",
+        "GA4",
+        "데이터 파이프라인"
+      ],
+      "submission": "공고 페이지 지원; 서류→면접→입사 조율.",
+      "benefits": "정규직(수습 3개월), 주5일 9~18시 시차출퇴근.",
+      "zeroExperience": true,
+      "applicationMethod": "online"
     }
   ],
   "candidates": [
@@ -1901,17 +1999,6 @@
       "lastSeen": "2026-12-23"
     },
     {
-      "id": "linkareer-372803",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372803",
-      "title": "[NAVER CLOUD] AI Factory(MLOps) 플랫폼 서비스 기획 (체험형 인턴)",
-      "organization": "네이버클라우드 주식회사",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-30",
-      "lastSeen": "2026-12-23"
-    },
-    {
       "id": "linkareer-372799",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/372799",
@@ -1953,17 +2040,6 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-23",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "linkareer-372676",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372676",
-      "title": "[알라미] Product Operation Intern",
-      "organization": "딜라이트룸",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-01-03",
       "lastSeen": "2026-12-23"
     },
     {
@@ -2019,17 +2095,6 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-07",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "linkareer-372616",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372616",
-      "title": "[NAVER CLOUD] 금융 클라우드 사업기획 및 B2B 마케팅 지원 (체험형 인턴)",
-      "organization": "NAVER CLOUD",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-30",
       "lastSeen": "2026-12-23"
     },
     {
@@ -5916,17 +5981,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-370715",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/370715",
-      "title": "앱/웹 서비스 기획 (PM) (전환형 인턴)",
-      "organization": "넥스트그라운드",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-25",
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-370706",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/370706",
@@ -6569,17 +6623,6 @@
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/372004",
       "title": "[링커리어] 타임스프레드팀 데이터분석 담당 산업기능요원",
-      "organization": "링커리어",
-      "kind": "job",
-      "category": "entry",
-      "deadline": "2027-01-31",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-372003",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372003",
-      "title": "[링커리어] 타임스프레드팀 데이터분석가(광고수익화)",
       "organization": "링커리어",
       "kind": "job",
       "category": "entry",
@@ -12811,6 +12854,16 @@
       "sourceUrl": "https://linkareer.com/activity/372274",
       "decidedAt": "2026-12-23",
       "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/372616",
+      "decidedAt": "2026-12-24",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/370715",
+      "decidedAt": "2026-12-24",
+      "category": "closed"
     }
   ]
 }
