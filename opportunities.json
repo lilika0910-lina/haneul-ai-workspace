@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T23:59:43.288Z",
+  "updatedAt": "2026-12-26T00:00:15.652Z",
   "items": [
     {
       "id": "cloud-kream-30005821",
@@ -2264,7 +2264,7 @@
         "프로토타입"
       ],
       "sourceUrl": "https://recruit.ensapia.co.kr/job_posting/jVp1nf87",
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-26",
       "zeroExperience": true,
       "applicationMethod": "online",
       "summary": "사용자와 시장을 조사해 아바타·캐릭터·디지털 콘텐츠 관련 제품 아이디어를 발굴하고, AI 도구로 기능과 이용 흐름을 설계·시제품화.",
@@ -2294,7 +2294,7 @@
         "커머스"
       ],
       "sourceUrl": "https://career.kakaostyle.com/job_posting/4prSt76S",
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-26",
       "zeroExperience": true,
       "applicationMethod": "online",
       "summary": "지그재그 이용자 행동에 맞춰 CRM 메시지 캠페인을 설정하고 자동화 운영, AI 설정안 검수 및 반응·성과 개선.",
@@ -2322,7 +2322,7 @@
         "ERP"
       ],
       "sourceUrl": "https://career.aivexvision.ai/job_posting/BeUHwHHC",
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-26",
       "zeroExperience": true,
       "applicationMethod": "online",
       "summary": "프로젝트별 자재 발주·입고·납기 관리, 매입 정산과 결산 보조, 구매 문서 및 협력업체 평가 업무 지원.",
@@ -2352,7 +2352,7 @@
         "SNS"
       ],
       "sourceUrl": "https://career.manyo.co.kr/job_posting/F2wRzsUr",
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-26",
       "zeroExperience": true,
       "applicationMethod": "online",
       "summary": "북미 뷰티 광고 소재와 영문 카피 기획, 캠페인·프로모션 성과 추적, 판매 채널 운영 및 고객반응 분석.",
@@ -2381,7 +2381,7 @@
         "계약직"
       ],
       "sourceUrl": "https://career.jeisys.com/job_posting/NzKXGVR8",
-      "verifiedAt": "2026-12-25",
+      "verifiedAt": "2026-12-26",
       "zeroExperience": true,
       "applicationMethod": "online",
       "summary": "의료기기 시장·경쟁사 정보 조사, 거래처 정보 확인·CRM 입력 및 Excel 자료 취합·문서 정리. 반복 데이터 입력 비중이 높음.",
@@ -2874,54 +2874,6 @@
     },
     {
       "verifiedAt": "2026-12-25",
-      "id": "cloud-alio-308348",
-      "kind": "job",
-      "category": "intern",
-      "organization": "한국학중앙연구원",
-      "title": "2027년도 연구처 청년인턴 (연구행정)",
-      "location": "경기 성남",
-      "track": "연구행정·사무",
-      "deadline": "2027-01-08",
-      "tags": [
-        "공공기관",
-        "인턴",
-        "연구행정",
-        "비수도권인재 우대"
-      ],
-      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308348",
-      "summary": "연구처 연구행정 체험형 청년인턴 1명, 2027-03-01 임용 예정.",
-      "eligibility": "임용일 기준 미취업 만 15~34세 청년(군복무 예외), 연구원 인턴 이력 없음, 지정일 근무 시작 가능, 인사규정 결격 없음.",
-      "preferred": "취업지원대상자·장애인·비수도권 인재 우대.",
-      "submission": "공고문 공개 입사지원서 양식 사용, 세부 접수 방법 공식 공고 확인.",
-      "applicationMaterials": [
-        {
-          "label": "공고문",
-          "type": "guide",
-          "format": "pdf",
-          "url": "https://www.alio.go.kr/download/download.json?fileNo=3096519"
-        },
-        {
-          "label": "입사지원서 서식",
-          "type": "form",
-          "format": "hwpx",
-          "url": "https://www.alio.go.kr/download/download.json?fileNo=3096520"
-        }
-      ],
-      "employerSectors": [
-        "public"
-      ],
-      "regionalTalent": [
-        {
-          "scope": "noncapital",
-          "mechanism": "mentioned",
-          "evidence": "잡알리오 상세에 비수도권 인재 우대 명시, 가점 및 졸업 기준은 공고문 확인"
-        }
-      ],
-      "zeroExperience": true,
-      "closingEvidence": "잡알리오 공식 상세 2026-12-24~2027-01-08, 시각 미기재."
-    },
-    {
-      "verifiedAt": "2026-12-25",
       "id": "cloud-jbnu-219676",
       "kind": "contest",
       "category": "contest",
@@ -3034,6 +2986,161 @@
       "submission": "공식 공고의 온라인 신청폼.",
       "applicationMethod": "online",
       "closingEvidence": "K-Startup 기관 게시 상세: 2026-12-17 08:00~2027-01-04 23:59."
+    },
+    {
+      "verifiedAt": "2026-12-26",
+      "id": "cloud-alio-308371",
+      "kind": "job",
+      "category": "entry",
+      "organization": "한국보훈복지의료공단 광주보훈병원",
+      "title": "계약직 기능직 행정 채용",
+      "location": "광주",
+      "track": "병원 행정",
+      "deadline": "2027-01-04",
+      "closeTime": "10:00",
+      "tags": [
+        "공공기관",
+        "행정",
+        "광주",
+        "계약직"
+      ],
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308371",
+      "summary": "일반 행정 1명, 2027-01-14~2028-01-13 계약직. 주40시간(08:30~17:30). 영양사·간호조무사 모집과 구분.",
+      "eligibility": "공단 인사규정상 결격사유 없음, 정년(60세) 미초과. 행정 직무 별도 필수 자격증·경력 요구 없음.",
+      "preferred": "병원 원무·행정업무 경험자, 보훈 및 장애인 법령상 우대.",
+      "benefits": "공단 보수규정, 수당·급식보조비·4대 보험·본원 진료비 감면.",
+      "submission": "공식 채용사이트 온라인 접수, 서류 적격자 면접.",
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "채용공고문",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3096668",
+          "type": "guide",
+          "format": "pdf"
+        },
+        {
+          "label": "입사지원서",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3096669",
+          "type": "form",
+          "format": "pdf"
+        },
+        {
+          "label": "직무기술서",
+          "url": "https://www.alio.go.kr/download/download.json?fileNo=3096670",
+          "type": "description",
+          "format": "hwp"
+        },
+        {
+          "label": "공식 채용 안내",
+          "url": "https://www.bohun.or.kr/gwangju/na/ntt/selectNttInfo.do?mi=32890&bbsId=1158&bbsSysId=gwangju&nttSn=192740",
+          "type": "guide",
+          "format": "other"
+        }
+      ],
+      "employerSectors": [
+        "public"
+      ],
+      "zeroExperience": true,
+      "closingEvidence": "잡알리오 공식 상세와 광주보훈병원 PDF 3항: 2026-12-24~2027-01-04 10:00."
+    },
+    {
+      "verifiedAt": "2026-12-26",
+      "id": "cloud-naver-30005886",
+      "kind": "job",
+      "category": "intern",
+      "organization": "NAVER",
+      "title": "HCI Research Scientist (인턴)",
+      "location": "미확인",
+      "track": "HCI·AI 사용자 연구",
+      "deadline": "2027-01-12",
+      "closeTime": "18:00",
+      "tags": [
+        "HCI",
+        "AI",
+        "사용자리서치",
+        "프로토타입",
+        "데이터분석",
+        "대학원생"
+      ],
+      "sourceUrl": "https://recruit.navercorp.com/rcrt/view.do?annoId=30005886",
+      "summary": "AI 에이전트와 인간의 인터랙션, 사용자 주체성·서비스 설계 연구. 2027-03-02~07-16 체험형 Full-Time.",
+      "eligibility": "HCI 관련 분야 석·박사 재학 또는 졸업, 연구설계·프로토타입·유저스터디·분석·논문 과정 경험 필수. 명확한 소통·문서화 및 피드백 반영 역량.",
+      "preferred": "독립적으로 인터랙티브 시스템 구현, 정량·정성 연구 방법론 및 설계 경험.",
+      "submission": "공식 온라인 지원, 서류→코딩테스트→직무인터뷰.",
+      "applicationMethod": "online",
+      "closingEvidence": "NAVER Careers 공식 상세 및 목록에서 2026-12-24~2027-01-12 18:00 확인. 선발 시 조기 종료 가능."
+    },
+    {
+      "verifiedAt": "2026-12-26",
+      "id": "cloud-monalisa-228",
+      "kind": "contest",
+      "category": "contest",
+      "organization": "모나리자",
+      "title": "파세오 브랜드 패키지 디자인 공모전",
+      "location": "온라인",
+      "track": "브랜드·패키지 디자인",
+      "deadline": "2027-01-31",
+      "closeTime": "23:59",
+      "tags": [
+        "디자인",
+        "브랜드",
+        "기획",
+        "대학생"
+      ],
+      "sourceUrl": "https://m.monalisa.co.kr/service/index01_view.asp?id=228",
+      "summary": "위생용품 중 최대 3개 품목의 패키지 디자인 제안. 출품 수 제한 없음, 2인 이내 공동 출품 가능.",
+      "eligibility": "전국 대학생 및 대학원생(휴학생 포함). 미공개 본인 창작물, 생성형 AI는 아이디어 참고에만 활용 가능하며 생성 이미지는 제출물 디자인에 사용 금지.",
+      "benefits": "대상 300만원 포함 총 800만원 규모(세금 공제 전) 및 상장. 수상작의 제품·홍보 활용 조건 공식 안내 확인.",
+      "submission": "공식 홈페이지 신청서·디자인 가이드 내려받아 신청서, 동의서, 300dpi JPG/PNG 패키지 전면·측면 이미지와 콘셉트 설명을 이메일 접수.",
+      "applicationMethod": "file",
+      "applicationMaterials": [
+        {
+          "label": "공식 상세 안내 이미지",
+          "url": "https://www.monalisa.co.kr/2021/contest/paseo_contest_detail.jpg",
+          "type": "guide",
+          "format": "jpg"
+        },
+        {
+          "label": "신청서 및 디자인 가이드 ZIP",
+          "url": "https://www.monalisa.co.kr/data/notice/%ED%8C%8C%EC%84%B8%EC%98%A4_%ED%8C%A8%ED%82%A4%EC%A7%80_%EB%94%94%EC%9E%90%EC%9D%B8_%EA%B3%B5%EB%AA%A8%EC%A0%84_%EC%8B%A0%EC%B2%AD%EC%84%9C_%EB%B0%8F_%EB%94%94%EC%9E%90%EC%9D%B8%EA%B0%80%EC%9D%B4%EB%93%9C.zip",
+          "type": "form",
+          "format": "zip"
+        }
+      ],
+      "closingEvidence": "주최사 공지 상세 이미지: 2026-12-21~2027-01-31 23:59."
+    },
+    {
+      "verifiedAt": "2026-12-26",
+      "id": "cloud-bizinfo-128531",
+      "kind": "program",
+      "category": "startup",
+      "organization": "강원창조경제혁신센터",
+      "title": "강원 특구 배치 프로그램 2기 창업기업 모집",
+      "location": "강원 춘천·원주·강릉",
+      "track": "특화산업 창업·투자유치",
+      "deadline": "2027-01-13",
+      "tags": [
+        "창업",
+        "투자",
+        "디지털헬스케어",
+        "반도체",
+        "바이오"
+      ],
+      "sourceUrl": "https://ccei.creativekorea.or.kr/gangwon/custom/notice_view.do?cmntySeqNum=&div_code=&edate=&kind=my&menuSeqNum=&no=39355&orderByVal=1&pagePerContents=8&pn=1&sMenuType=&sPtime=now&sdate=&storyList=&title=",
+      "summary": "센터 직접투자 및 후속 투자 연계 대상 창업기업 발굴. 내부 심사역 기업진단·모의 IR·피드백·투자심의.",
+      "eligibility": "강원연구개발특구 소재 또는 이전·설립 예정인 투자유치 준비/진행 예비창업·창업기업. 바이오 신소재, 디지털 헬스케어, 반도체 센서 소재·부품 분야.",
+      "submission": "공식 공고 첨부 참가신청서 등을 구글폼으로 접수.",
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "공식 온라인 신청",
+          "url": "https://forms.gle/RLyaN573yEw2atpY7",
+          "type": "form",
+          "format": "other"
+        }
+      ],
+      "benefits": "기업진단, IR 코칭 및 투자 연계; 직접투자는 심의 후 결정.",
+      "closingEvidence": "강원센터 공식 공지 2026-12-23 등록, 2027-01-13 마감 및 기업마당 상세 기간 확인. 마감시각 미확인."
     }
   ],
   "candidates": [
@@ -3046,7 +3153,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-11",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373653",
@@ -3057,7 +3164,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-10",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373650",
@@ -3068,7 +3175,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-06",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373649",
@@ -3079,7 +3186,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373646",
@@ -3090,18 +3197,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
-    },
-    {
-      "id": "linkareer-373642",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373642",
-      "title": "[NAVER] HCI Research Scientist (인턴)",
-      "organization": "NAVER",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-01-12",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373641",
@@ -3112,7 +3208,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373639",
@@ -3123,7 +3219,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-29",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373624",
@@ -3134,7 +3230,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-24",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373622",
@@ -3145,7 +3241,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-24",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373609",
@@ -3156,7 +3252,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-14",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373540",
@@ -3167,7 +3263,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-06",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373519",
@@ -3178,7 +3274,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-03",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373501",
@@ -3189,7 +3285,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-13",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373489",
@@ -3200,7 +3296,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-03",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373467",
@@ -3211,7 +3307,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-30",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373453",
@@ -3222,7 +3318,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-13",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373436",
@@ -3233,7 +3329,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-03-24",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373433",
@@ -3244,7 +3340,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373430",
@@ -3255,7 +3351,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-03-24",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373417",
@@ -3266,7 +3362,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-03",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373414",
@@ -3277,7 +3373,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-05",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373401",
@@ -3288,7 +3384,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373397",
@@ -3299,7 +3395,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-13",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373392",
@@ -3310,7 +3406,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-10",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373385",
@@ -3321,7 +3417,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-29",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373380",
@@ -3332,7 +3428,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-21",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373368",
@@ -3343,7 +3439,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-07",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373360",
@@ -3354,7 +3450,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-03-24",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373342",
@@ -3365,7 +3461,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-03",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373299",
@@ -3376,7 +3472,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-06",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373287",
@@ -3387,7 +3483,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-30",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373284",
@@ -3398,7 +3494,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373283",
@@ -3409,7 +3505,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-10",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373282",
@@ -3420,7 +3516,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-29",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373251",
@@ -3431,7 +3527,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-29",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373213",
@@ -3442,7 +3538,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-28",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373207",
@@ -3453,7 +3549,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-28",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373654",
@@ -3464,7 +3560,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2027-01-04",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373652",
@@ -3475,7 +3571,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2027-01-14",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373645",
@@ -3486,7 +3582,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2027-01-03",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373644",
@@ -3497,7 +3593,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2026-12-27",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373637",
@@ -3508,7 +3604,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2026-12-30",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373636",
@@ -3519,7 +3615,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2027-01-07",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373612",
@@ -3530,7 +3626,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2027-03-24",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373584",
@@ -3541,7 +3637,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2027-01-14",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373544",
@@ -3552,7 +3648,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2027-01-11",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373539",
@@ -3563,7 +3659,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2026-12-27",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373527",
@@ -3574,7 +3670,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2027-01-11",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373500",
@@ -3585,18 +3681,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2027-01-13",
-      "lastSeen": "2026-12-25"
-    },
-    {
-      "id": "linkareer-373491",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373491",
-      "title": "[지마켓] [신입] Account Manager",
-      "organization": "지마켓",
-      "kind": "job",
-      "category": "entry",
-      "deadline": "2027-01-05",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373563",
@@ -3607,7 +3692,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-10",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373526",
@@ -3618,7 +3703,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-02-14",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373522",
@@ -3629,7 +3714,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-13",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373517",
@@ -3640,7 +3725,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373515",
@@ -3651,7 +3736,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-02-01",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373447",
@@ -3662,7 +3747,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-03-02",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373444",
@@ -3673,7 +3758,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-01",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373438",
@@ -3684,7 +3769,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2026-12-30",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373403",
@@ -3695,7 +3780,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-25",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373402",
@@ -3706,7 +3791,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-02-26",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373400",
@@ -3717,7 +3802,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-02-23",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373398",
@@ -3728,7 +3813,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373390",
@@ -3739,18 +3824,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-10",
-      "lastSeen": "2026-12-25"
-    },
-    {
-      "id": "linkareer-373367",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373367",
-      "title": "파세오 브랜드 패키지 디자인 공모전",
-      "organization": "모나리자",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2027-01-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373314",
@@ -3761,7 +3835,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-10",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373313",
@@ -3772,7 +3846,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-15",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373312",
@@ -3783,7 +3857,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-28",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373311",
@@ -3794,7 +3868,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-15",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373310",
@@ -3805,7 +3879,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373309",
@@ -3816,7 +3890,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373308",
@@ -3827,7 +3901,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-13",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373307",
@@ -3838,7 +3912,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-04-30",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373305",
@@ -3849,7 +3923,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-25",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373303",
@@ -3860,7 +3934,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-05",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373293",
@@ -3871,7 +3945,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373223",
@@ -3882,7 +3956,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2026-12-27",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373206",
@@ -3893,7 +3967,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-17",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373198",
@@ -3904,7 +3978,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-20",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373195",
@@ -3915,7 +3989,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-14",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373174",
@@ -3926,7 +4000,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373173",
@@ -3937,7 +4011,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-05-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373143",
@@ -3948,7 +4022,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-02-01",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373093",
@@ -3959,7 +4033,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-02-26",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373090",
@@ -3970,7 +4044,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-08",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373065",
@@ -3981,7 +4055,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-24",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373043",
@@ -3992,7 +4066,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-13",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372893",
@@ -4003,7 +4077,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-29",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372885",
@@ -4014,7 +4088,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-02-07",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372865",
@@ -4025,7 +4099,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372857",
@@ -4036,7 +4110,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-14",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372856",
@@ -4047,7 +4121,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-02-04",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372800",
@@ -4058,7 +4132,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-02-28",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372797",
@@ -4069,7 +4143,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-08",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372771",
@@ -4080,7 +4154,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372710",
@@ -4091,7 +4165,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-18",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372701",
@@ -4102,7 +4176,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372700",
@@ -4113,7 +4187,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-15",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372699",
@@ -4124,7 +4198,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2026-12-28",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372692",
@@ -4135,7 +4209,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-02-26",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372691",
@@ -4146,7 +4220,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-15",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372690",
@@ -4157,7 +4231,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-04-11",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372681",
@@ -4168,7 +4242,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372636",
@@ -4179,7 +4253,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-10",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372551",
@@ -4190,7 +4264,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-15",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "alio-308372",
@@ -4201,18 +4275,7 @@
       "kind": "job",
       "category": null,
       "deadline": "2026-12-29",
-      "lastSeen": "2026-12-25"
-    },
-    {
-      "id": "alio-308371",
-      "source": "alio",
-      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308371",
-      "title": "[광주보훈병원] 계약직 보건직(영양사), 기능직(간호조무사, 행정) 직원 채용 공고",
-      "organization": "한국보훈복지의료공단",
-      "kind": "job",
-      "category": null,
-      "deadline": "2027-01-04",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "alio-308369",
@@ -4223,7 +4286,7 @@
       "kind": "job",
       "category": null,
       "deadline": "2027-01-07",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "alio-308361",
@@ -4234,7 +4297,7 @@
       "kind": "job",
       "category": null,
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "alio-308360",
@@ -4245,7 +4308,7 @@
       "kind": "job",
       "category": null,
       "deadline": "2027-01-04",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "alio-308359",
@@ -4256,7 +4319,7 @@
       "kind": "job",
       "category": null,
       "deadline": "2027-01-04",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-180009",
@@ -4267,7 +4330,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": "2027-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-176076",
@@ -4278,7 +4341,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-175783",
@@ -4289,7 +4352,150 @@
       "kind": "program",
       "category": "startup",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "linkareer-373686",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/373686",
+      "title": "자동화 설비 개발·조립·셋팅 엔지니어 모집 (신입·경력)",
+      "organization": "(주)지구자동화",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-25",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alio-308384",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308384",
+      "title": "칠곡경북대학교병원 2026년 12월 5차 임시직원 채용공고(방사선사, 업무보조 보안, 청소)",
+      "organization": "경북대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2026-12-30",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alio-308382",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308382",
+      "title": "경인권역재활병원 비정규직(기간제) 요양보호사 채용 공고(2027.2.20.)",
+      "organization": "대한적십자사",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-11",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alio-308381",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308381",
+      "title": "경인권역재활병원 비정규직(기간제) 간호조무사 채용 공고(2027.2.1.)",
+      "organization": "대한적십자사",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-11",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alio-308380",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308380",
+      "title": "경인권역재활병원 비정규직(대체인력) 물리치료사(3) 채용 공고(2027.2.1.)",
+      "organization": "대한적십자사",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-11",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alio-308379",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308379",
+      "title": "경인권역재활병원 비정규직(대체인력) 물리치료사(2) 채용 공고(2027.2.1.)",
+      "organization": "대한적십자사",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-11",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alio-308378",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308378",
+      "title": "경인권역재활병원 비정규직(대체인력) 물리치료사(1) 채용 공고(2027.2.1.)",
+      "organization": "대한적십자사",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-11",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alio-308375",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308375",
+      "title": "[울산혈액원] 비정규직 초단시간 임상병리사",
+      "organization": "대한적십자사",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-10",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alio-308374",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308374",
+      "title": "[울산혈액원] 정규직 시간선택제 간호사(양산센터) 모집 공고",
+      "organization": "대한적십자사",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-10",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alio-308373",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308373",
+      "title": "[울산혈액원] 비정규직 초단시간 간호사 모집 공고",
+      "organization": "대한적십자사",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-10",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "bizinfo-PBLN_000000000128538",
+      "source": "bizinfo",
+      "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128538",
+      "title": "2027년 양자전환 애로기술 해결 및 사업화 과제 수요접수 공고",
+      "organization": "한국표준과학연구원",
+      "kind": "program",
+      "category": "startup",
+      "deadline": "2027-01-06",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "bizinfo-PBLN_000000000128532",
+      "source": "bizinfo",
+      "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128532",
+      "title": "2026년 창업도시 울산 스타트업 정주지원 플랫폼(STAY-UP) 사업 변경 공고",
+      "organization": "울산창조경제혁신센터",
+      "kind": "program",
+      "category": "startup",
+      "deadline": "2027-03-01",
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "alio-308348",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308348",
+      "title": "2027년도 한국학중앙연구원 연구처 청년인턴 채용 공고",
+      "organization": "한국학중앙연구원",
+      "kind": "job",
+      "category": "intern",
+      "deadline": "2027-01-08",
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373640",
@@ -4300,7 +4506,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373570",
@@ -4311,7 +4517,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373534",
@@ -4322,7 +4528,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373508",
@@ -4333,7 +4539,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373505",
@@ -4344,7 +4550,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373493",
@@ -4355,7 +4561,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373463",
@@ -4366,7 +4572,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373281",
@@ -4377,7 +4583,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373280",
@@ -4388,7 +4594,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373264",
@@ -4399,7 +4605,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373261",
@@ -4410,7 +4616,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373231",
@@ -4421,7 +4627,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373230",
@@ -4432,7 +4638,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373209",
@@ -4443,7 +4649,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373201",
@@ -4454,7 +4660,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373196",
@@ -4465,7 +4671,7 @@
       "kind": "job",
       "category": "intern",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373595",
@@ -4476,7 +4682,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373594",
@@ -4487,7 +4693,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373592",
@@ -4498,7 +4704,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373591",
@@ -4509,7 +4715,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373590",
@@ -4520,7 +4726,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373586",
@@ -4531,7 +4737,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373585",
@@ -4542,7 +4748,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373582",
@@ -4553,7 +4759,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373578",
@@ -4564,7 +4770,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373572",
@@ -4575,7 +4781,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373571",
@@ -4586,7 +4792,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373568",
@@ -4597,7 +4803,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373564",
@@ -4608,7 +4814,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373561",
@@ -4619,7 +4825,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373555",
@@ -4630,7 +4836,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373553",
@@ -4641,7 +4847,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373551",
@@ -4652,7 +4858,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373549",
@@ -4663,7 +4869,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373546",
@@ -4674,7 +4880,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373535",
@@ -4685,7 +4891,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373518",
@@ -4696,7 +4902,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-373511",
@@ -4707,7 +4913,7 @@
       "kind": "job",
       "category": "entry",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "linkareer-372841",
@@ -4718,18 +4924,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
-    },
-    {
-      "id": "kstartup-180012",
-      "source": "kstartup",
-      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180012",
-      "title": "2027년 서귀포시 스타트업타운(STARTUPTOWN) 입주기업 3기 모집 ( ~ 01/03 까지)",
-      "organization": "",
-      "kind": "program",
-      "category": "startup",
-      "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-180002",
@@ -4740,7 +4935,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-180004",
@@ -4751,7 +4946,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-180003",
@@ -4762,7 +4957,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-180011",
@@ -4773,7 +4968,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179997",
@@ -4784,7 +4979,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179991",
@@ -4795,7 +4990,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179976",
@@ -4806,7 +5001,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179910",
@@ -4817,7 +5012,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179985",
@@ -4828,7 +5023,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179980",
@@ -4839,7 +5034,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179969",
@@ -4850,7 +5045,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179930",
@@ -4861,7 +5056,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179938",
@@ -4872,7 +5067,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179935",
@@ -4883,7 +5078,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179920",
@@ -4894,7 +5089,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179921",
@@ -4905,7 +5100,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179853",
@@ -4916,7 +5111,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179866",
@@ -4927,7 +5122,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179704",
@@ -4938,7 +5133,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179685",
@@ -4949,7 +5144,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179656",
@@ -4960,7 +5155,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-179595",
@@ -4971,7 +5166,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-178489",
@@ -4982,7 +5177,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-178527",
@@ -4993,7 +5188,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-178453",
@@ -5004,7 +5199,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-178445",
@@ -5015,7 +5210,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "kstartup-178214",
@@ -5026,7 +5221,7 @@
       "kind": "program",
       "category": "startup",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-113089",
@@ -5037,7 +5232,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-113058",
@@ -5048,7 +5243,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-112768",
@@ -5059,7 +5254,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-112589",
@@ -5070,7 +5265,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-112262",
@@ -5081,7 +5276,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-112240",
@@ -5092,7 +5287,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-112034",
@@ -5103,7 +5298,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-110179",
@@ -5114,7 +5309,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-109996",
@@ -5125,7 +5320,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-113091",
@@ -5136,7 +5331,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-113090",
@@ -5147,7 +5342,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-113088",
@@ -5158,7 +5353,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-113085",
@@ -5169,7 +5364,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-113084",
@@ -5180,7 +5375,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-113078",
@@ -5191,7 +5386,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-113062",
@@ -5202,7 +5397,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-113055",
@@ -5213,7 +5408,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-113053",
@@ -5224,7 +5419,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-113048",
@@ -5235,7 +5430,7 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-25"
+      "lastSeen": "2026-12-26"
     },
     {
       "id": "wevity-113046",
@@ -5246,6 +5441,28 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "bizinfo-PBLN_000000000128529",
+      "source": "bizinfo",
+      "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128529",
+      "title": "2027년 중앙부처 및 지방정부 창업지원사업 통합공고",
+      "organization": "창업진흥원",
+      "kind": "program",
+      "category": "startup",
+      "deadline": null,
+      "lastSeen": "2026-12-26"
+    },
+    {
+      "id": "linkareer-373491",
+      "source": "linkareer",
+      "sourceUrl": "https://linkareer.com/activity/373491",
+      "title": "[지마켓] [신입] Account Manager",
+      "organization": "지마켓",
+      "kind": "job",
+      "category": "entry",
+      "deadline": "2027-01-05",
       "lastSeen": "2026-12-25"
     },
     {
@@ -7273,6 +7490,94 @@
       "lastSeen": "2026-12-23"
     },
     {
+      "id": "alio-308275",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308275",
+      "title": "2027-06(보건직_임상심리레지던트) 채용 공고",
+      "organization": "강원대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308274",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308274",
+      "title": "2027-05(대체근로자) 채용 공고",
+      "organization": "강원대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308273",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308273",
+      "title": "2027-04(업무협력직) 채용 공고",
+      "organization": "강원대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308271",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308271",
+      "title": "2027-03(일반직·원무직) 채용 공고",
+      "organization": "강원대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308268",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308268",
+      "title": "2027-02(약무직) 채용 공고",
+      "organization": "강원대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308267",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308267",
+      "title": "2027-01(2027년 졸업예정간호사) 채용 공고",
+      "organization": "강원대학교병원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-05",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308266",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308266",
+      "title": "[제27-03-01호]한국해양과학기술원 2027년 1차 직원(육아휴직 대체인력) 채용",
+      "organization": "한국해양과학기술원",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-06",
+      "lastSeen": "2026-12-23"
+    },
+    {
+      "id": "alio-308265",
+      "source": "alio",
+      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308265",
+      "title": "[대구보훈병원] 의사직(소화기내과, 호흡기내과, 순환기내과, 응급의학과, 외과, 비뇨의학과, 입원전담의) 채용 공고",
+      "organization": "한국보훈복지의료공단",
+      "kind": "job",
+      "category": null,
+      "deadline": "2027-01-12",
+      "lastSeen": "2026-12-23"
+    },
+    {
       "id": "linkareer-372956",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/372956",
@@ -7644,94 +7949,6 @@
       "kind": "contest",
       "category": "contest",
       "deadline": null,
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "alio-308275",
-      "source": "alio",
-      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308275",
-      "title": "2027-06(보건직_임상심리레지던트) 채용 공고",
-      "organization": "강원대학교병원",
-      "kind": "job",
-      "category": null,
-      "deadline": "2027-01-05",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "alio-308274",
-      "source": "alio",
-      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308274",
-      "title": "2027-05(대체근로자) 채용 공고",
-      "organization": "강원대학교병원",
-      "kind": "job",
-      "category": null,
-      "deadline": "2027-01-05",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "alio-308273",
-      "source": "alio",
-      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308273",
-      "title": "2027-04(업무협력직) 채용 공고",
-      "organization": "강원대학교병원",
-      "kind": "job",
-      "category": null,
-      "deadline": "2027-01-05",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "alio-308271",
-      "source": "alio",
-      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308271",
-      "title": "2027-03(일반직·원무직) 채용 공고",
-      "organization": "강원대학교병원",
-      "kind": "job",
-      "category": null,
-      "deadline": "2027-01-05",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "alio-308268",
-      "source": "alio",
-      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308268",
-      "title": "2027-02(약무직) 채용 공고",
-      "organization": "강원대학교병원",
-      "kind": "job",
-      "category": null,
-      "deadline": "2027-01-05",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "alio-308267",
-      "source": "alio",
-      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308267",
-      "title": "2027-01(2027년 졸업예정간호사) 채용 공고",
-      "organization": "강원대학교병원",
-      "kind": "job",
-      "category": null,
-      "deadline": "2027-01-05",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "alio-308266",
-      "source": "alio",
-      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308266",
-      "title": "[제27-03-01호]한국해양과학기술원 2027년 1차 직원(육아휴직 대체인력) 채용",
-      "organization": "한국해양과학기술원",
-      "kind": "job",
-      "category": null,
-      "deadline": "2027-01-06",
-      "lastSeen": "2026-12-23"
-    },
-    {
-      "id": "alio-308265",
-      "source": "alio",
-      "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308265",
-      "title": "[대구보훈병원] 의사직(소화기내과, 호흡기내과, 순환기내과, 응급의학과, 외과, 비뇨의학과, 입원전담의) 채용 공고",
-      "organization": "한국보훈복지의료공단",
-      "kind": "job",
-      "category": null,
-      "deadline": "2027-01-12",
       "lastSeen": "2026-12-23"
     },
     {
@@ -10848,17 +11065,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-370823",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/370823",
-      "title": "AiM 크리스마스 캐롤 '대놓고 AI' 작곡 공모전",
-      "organization": "나인뮤직 아카데미",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-25",
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-370822",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/370822",
@@ -11167,17 +11373,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-369712",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/369712",
-      "title": "2027 신진작가 전시모집 2월 대구",
-      "organization": "소요갤러리",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-25",
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-369708",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/369708",
@@ -11263,17 +11458,6 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2026-12-27",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-369478",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/369478",
-      "title": "짧게 찍고 길게 남기자! YCU 숏폼 공모전",
-      "organization": "영진사이버대학교",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-25",
       "lastSeen": "2026-12-21"
     },
     {
@@ -11384,17 +11568,6 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-369085",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/369085",
-      "title": "월간 「삶의 온기」 27. 2월 호 원고 모집",
-      "organization": "도서출판 하영인",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-25",
       "lastSeen": "2026-12-21"
     },
     {
@@ -12209,17 +12382,6 @@
       "kind": "contest",
       "category": "contest",
       "deadline": "2027-01-08",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-365709",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/365709",
-      "title": "[한국소비자원] KCA 글로벌 어린이 삼킴사고 예방 캠페인",
-      "organization": "한국소비자원",
-      "kind": "contest",
-      "category": "contest",
-      "deadline": "2026-12-25",
       "lastSeen": "2026-12-21"
     },
     {
@@ -15589,7 +15751,7 @@
       "lastSeen": "2026-12-21"
     }
   ],
-  "candidateUpdatedAt": "2026-12-24T23:59:43.288Z",
+  "candidateUpdatedAt": "2026-12-26T00:00:15.652Z",
   "candidateDecisions": [
     {
       "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128454",
@@ -15853,27 +16015,27 @@
     },
     {
       "sourceUrl": "https://linkareer.com/activity/373638",
-      "decidedAt": "2026-12-25",
+      "decidedAt": "2026-12-26",
       "category": "duplicate-verified"
     },
     {
       "sourceUrl": "https://linkareer.com/activity/373532",
-      "decidedAt": "2026-12-25",
+      "decidedAt": "2026-12-26",
       "category": "duplicate-verified"
     },
     {
       "sourceUrl": "https://linkareer.com/activity/373529",
-      "decidedAt": "2026-12-25",
+      "decidedAt": "2026-12-26",
       "category": "duplicate-verified"
     },
     {
       "sourceUrl": "https://linkareer.com/activity/373510",
-      "decidedAt": "2026-12-25",
+      "decidedAt": "2026-12-26",
       "category": "duplicate-verified"
     },
     {
       "sourceUrl": "https://linkareer.com/activity/373379",
-      "decidedAt": "2026-12-25",
+      "decidedAt": "2026-12-26",
       "category": "duplicate-verified"
     },
     {
@@ -15909,6 +16071,31 @@
     {
       "sourceUrl": "https://linkareer.com/activity/361690",
       "decidedAt": "2026-12-25",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373642",
+      "decidedAt": "2026-12-26",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373367",
+      "decidedAt": "2026-12-26",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128537",
+      "decidedAt": "2026-12-26",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128531",
+      "decidedAt": "2026-12-26",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=180012",
+      "decidedAt": "2026-12-26",
       "category": "duplicate-verified"
     }
   ]
