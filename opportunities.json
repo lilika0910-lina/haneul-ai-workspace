@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T00:07:18.418Z",
+  "updatedAt": "2026-12-29T09:01:00.804Z",
   "items": [
     {
       "id": "cloud-kream-30005821",
@@ -3710,6 +3710,656 @@
         }
       ],
       "verifiedAt": "2026-12-29"
+    },
+    {
+      "kind": "job",
+      "verifiedAt": "2026-12-29",
+      "id": "linkareer-373885",
+      "organization": "당근",
+      "title": "Trust & Safety Manager (인턴) - 로컬 잡스",
+      "category": "intern",
+      "track": "서비스 운영",
+      "location": "서울 강남구",
+      "sourceUrl": "https://careers.daangn.com/jobs/role/6279926003/",
+      "summary": "신고 검수 패턴 분석, AI 에이전트·운영 자동화, FAQ 및 위험 대응 협업.",
+      "eligibility": "IT·플랫폼 운영, 정책, CS/CX 인턴 또는 실무 경험; 세부 검토 및 의사소통 역량.",
+      "deadline": "2027-01-07",
+      "tags": [
+        "인턴",
+        "서비스 운영"
+      ],
+      "closingEvidence": "공식 상세 마감 2027-01-07 23:59, 조기 종료 가능, 지원 버튼 확인.",
+      "closeTime": "23:59",
+      "benefits": "체험형 3개월, 평가 후 3개월 연장 가능; 1/25 입사 예정.",
+      "preferred": "신고 검수·모니터링, 데이터 근거의 업무개선, AI 자동화"
+    },
+    {
+      "kind": "job",
+      "verifiedAt": "2026-12-29",
+      "id": "linkareer-373925",
+      "organization": "문토",
+      "title": "[캐릭터챗] 프로덕트 오너 PO (신입, 5년 이하)",
+      "category": "entry",
+      "track": "서비스 기획·PO",
+      "location": "서울 역삼",
+      "sourceUrl": "https://careers.munto.kr/41ce2bc7-639d-816a-8ed4-ca5eedee1658",
+      "summary": "AI 챗 서비스 기획·출시, 데이터 기반 개선, 과금 및 초기 사용자 확보.",
+      "eligibility": "실사용자를 대상으로 프로젝트·서비스 출시 및 수치 기반 개선·출시 주도 경험, 제한된 자원에서 실행 경험.",
+      "deadline": null,
+      "tags": [
+        "신입",
+        "서비스 기획·PO"
+      ],
+      "closingEvidence": "공식 상세 채용중 표시 및 채용 완료 시 공고 삭제 안내.",
+      "rolling": true,
+      "zeroExperience": true,
+      "submission": "이력서·자기소개서·포트폴리오 PDF 이메일 제출",
+      "benefits": "정규직, 3개월 수습, 09~18시."
+    },
+    {
+      "kind": "job",
+      "verifiedAt": "2026-12-29",
+      "id": "linkareer-373921",
+      "organization": "문토",
+      "title": "[데이팅] 브랜드 마케터 (신입, 3년 이하)",
+      "category": "entry",
+      "track": "브랜드 마케팅",
+      "location": "서울 역삼",
+      "sourceUrl": "https://careers.munto.kr/41ce2bc7-639d-813a-9dbd-f3c5a5a61d73",
+      "summary": "브랜드 성장, 콘텐츠·캠페인 실행, 가입·매출 지표 분석 및 UX 개선.",
+      "eligibility": "SNS 콘텐츠 운영 및 수치 성과, 고객 메시지 설계, 디자인·AI 도구 활용 경험.",
+      "deadline": null,
+      "tags": [
+        "신입",
+        "브랜드 마케팅"
+      ],
+      "closingEvidence": "공식 상세 채용중 표시 및 채용 완료 시 공고 삭제 안내.",
+      "rolling": true,
+      "zeroExperience": true,
+      "submission": "이력서·자기소개서·포트폴리오 PDF 이메일 제출",
+      "benefits": "정규직, 3개월 수습."
+    },
+    {
+      "kind": "job",
+      "verifiedAt": "2026-12-29",
+      "id": "linkareer-373917",
+      "organization": "문토",
+      "title": "[캐릭터챗] 운영 마케팅 (신입/경력)",
+      "category": "entry",
+      "track": "서비스 운영·마케팅",
+      "location": "서울 역삼",
+      "sourceUrl": "https://careers.munto.kr/43ae2bc7-639d-81b6-b7e3-f678483f5503",
+      "summary": "초기 유저 그로스, 커뮤니티·AI 콘텐츠, 고객 경험 개선.",
+      "eligibility": "팬덤 커뮤니티와 AI 캐릭터 서비스 이용·제작 경험, 사용자 확보 성과, 고객 대응·문제개선 역량.",
+      "deadline": null,
+      "tags": [
+        "신입",
+        "서비스 운영·마케팅"
+      ],
+      "closingEvidence": "공식 상세 채용중 표시 및 채용 완료 시 공고 삭제 안내.",
+      "rolling": true,
+      "zeroExperience": true,
+      "submission": "이력서·자기소개서·포트폴리오 PDF 이메일 제출",
+      "benefits": "정규직, 3개월 수습."
+    },
+    {
+      "kind": "job",
+      "verifiedAt": "2026-12-29",
+      "id": "linkareer-374024",
+      "organization": "에이피알",
+      "title": "독일 Media Relations 채용연계형 인턴",
+      "category": "intern",
+      "track": "글로벌 마케팅",
+      "location": "서울 송파구",
+      "sourceUrl": "https://apr-careers.com/job_posting/83DSIVlb",
+      "summary": "독일·유럽 미디어 PR, 파트너십·캠페인 및 팝업 운영.",
+      "eligibility": "학사 졸업(예정), 독일어 원어민 또는 비즈니스 수준 필수, PR 및 유럽 트렌드 이해.",
+      "deadline": null,
+      "tags": [
+        "인턴",
+        "글로벌 마케팅"
+      ],
+      "closingEvidence": "공식 상세에서 채용 시 마감과 현재 지원 가능 상태 확인.",
+      "rolling": true,
+      "benefits": "3개월, 월 세전 300만원. 전환 시 대졸 계약연봉 5,000만원.",
+      "education": "학사 졸업(예정)"
+    },
+    {
+      "kind": "job",
+      "verifiedAt": "2026-12-29",
+      "id": "linkareer-373894",
+      "organization": "에이피알",
+      "title": "메디큐브 이탈리아 인플루언서 마케팅(PR) 채용연계형 인턴",
+      "category": "intern",
+      "track": "글로벌 마케팅",
+      "location": "서울 송파구",
+      "sourceUrl": "https://apr-careers.com/job_posting/XsW6tAhJ",
+      "summary": "인플루언서 섭외·가이드·오프라인 행사 및 트렌드 조사.",
+      "eligibility": "학사 졸업(예정), 이탈리아어 소통 필수, 유럽시장 및 뷰티 콘텐츠 관심.",
+      "deadline": null,
+      "tags": [
+        "인턴",
+        "글로벌 마케팅"
+      ],
+      "closingEvidence": "공식 상세에서 채용 시 마감과 현재 지원 가능 상태 확인.",
+      "rolling": true,
+      "benefits": "3개월, 월 세전 300만원. 전환 시 대졸 계약연봉 5,000만원.",
+      "education": "학사 졸업(예정)"
+    },
+    {
+      "kind": "job",
+      "verifiedAt": "2026-12-29",
+      "id": "linkareer-374015",
+      "organization": "더파운더즈(ANUA)",
+      "title": "러시아/CIS 인플루언서 마케팅 단기 인턴",
+      "category": "intern",
+      "track": "글로벌 마케팅",
+      "location": "서울 강남구",
+      "sourceUrl": "https://thefounders.careers/job_posting/R0C3dS2i",
+      "summary": "시장 조사, 인플루언서 협업, 지표 및 가설 검토, 콘텐츠 가이드.",
+      "eligibility": "경력 무관, 러시아어 읽기·쓰기 필수, 한국어 또는 영어 소통, 구매여정·뷰티 SNS 관심.",
+      "deadline": null,
+      "tags": [
+        "인턴",
+        "글로벌 마케팅"
+      ],
+      "closingEvidence": "공식 상세에서 채용 시 마감과 현재 지원 가능 상태 확인.",
+      "rolling": true,
+      "benefits": "최소 3개월, 월 250만원",
+      "zeroExperience": true,
+      "submission": "이력서·사전과제 필수, 포트폴리오 선택"
+    },
+    {
+      "id": "linkareer-371453",
+      "kind": "job",
+      "category": "intern",
+      "organization": "삼일회계법인",
+      "title": "AX Node 팀 프로젝트 인턴",
+      "location": "서울 용산구",
+      "track": "AI·컨설팅",
+      "deadline": "2027-01-22",
+      "sourceUrl": "https://www.pwc.com/kr/ko/career/experienced/r261214-2.html",
+      "verifiedAt": "2026-12-29",
+      "tags": [
+        "인턴",
+        "AI·컨설팅"
+      ],
+      "summary": "컨설팅 프로젝트 자료 분석·리서치, PPT·한글 작성.",
+      "eligibility": "5~6개월(협의) 풀타임 근무 가능.",
+      "preferred": "컨설팅 RA, 정부정책·AI 기술 분석 및 프로젝트 경험",
+      "closingEvidence": "공식 상세에 2027-01-22 마감 및 지원 링크 확인. 시각 미기재.",
+      "submission": "공식 페이지 온라인 이력서 제출"
+    },
+    {
+      "kind": "job",
+      "verifiedAt": "2026-12-29",
+      "id": "linkareer-373927",
+      "category": "entry",
+      "organization": "교원그룹(교원스타트원)",
+      "title": "물류영업 직무 신입",
+      "location": "서울 성동구",
+      "track": "물류·영업",
+      "deadline": "2027-01-10",
+      "closeTime": "23:00",
+      "sourceUrl": "https://kyowon.ninehire.site/job_posting/2S5LuBgV",
+      "tags": [
+        "신입",
+        "SCM",
+        "물류영업"
+      ],
+      "summary": "3PL·풀필먼트 신규고객 발굴·수주, 시장·경쟁 분석, 운영현황 분석 및 제안·견적.",
+      "eligibility": "학사 졸업(예정) 이상, 해외여행 결격 없음, 정보수집·분석·의사소통·문제해결 역량.",
+      "preferred": "물류인턴 및 자격증, MS Office, 데이터 분석·문서 작성, 실운전",
+      "zeroExperience": true,
+      "education": "학사 졸업(예정) 이상",
+      "closingEvidence": "공식 모집 상세의 접수 종료 시각 2027-01-10 23:00 KST 확인.",
+      "submission": "공식 채용 홈페이지 지원",
+      "benefits": "정규직"
+    },
+    {
+      "kind": "job",
+      "verifiedAt": "2026-12-29",
+      "id": "linkareer-373776",
+      "category": "intern",
+      "organization": "카카오",
+      "title": "정책 연구 지원 어시스턴트",
+      "location": "경기 성남 판교",
+      "track": "정책·리서치",
+      "deadline": null,
+      "rolling": true,
+      "sourceUrl": "https://careers.kakao.com/jobs/P-14617",
+      "tags": [
+        "어시스턴트",
+        "인턴",
+        "정책·리서치"
+      ],
+      "summary": "산업·정책 이슈 및 학술자료 리서치, 보고서 작성.",
+      "eligibility": "플랫폼 관심, 국내외 연구자료 분석 및 보고서 경험, 국문 보고서 작성 능력.",
+      "preferred": "시각화, 영어, 석사(예정)·연구실 경험, 생성형 AI 및 3개월 이상",
+      "closingEvidence": "공식 채용 상세 API 현재 진행 중·지원 가능, 공개 화면 마감 표기 영입종료시.",
+      "submission": "공식 온라인 채용 지원",
+      "benefits": "어시스턴트, 완전선택근무, 주 1회 원격 가능(일부 주 제외)."
+    },
+    {
+      "kind": "job",
+      "verifiedAt": "2026-12-29",
+      "id": "linkareer-373779",
+      "category": "intern",
+      "organization": "카카오",
+      "title": "ESG 의무공시·환경 업무 지원 어시스턴트",
+      "location": "경기 성남 판교",
+      "track": "ESG·데이터",
+      "deadline": null,
+      "rolling": true,
+      "sourceUrl": "https://careers.kakao.com/jobs/P-14619",
+      "tags": [
+        "어시스턴트",
+        "인턴",
+        "ESG·데이터"
+      ],
+      "summary": "온실가스·환경 데이터 취합, ESG·환경 동향 조사, 보고서 및 ISO 인증 지원.",
+      "eligibility": "ESG·환경·IT 관심, 환경 데이터·조사 경험, Excel·Word·PPT, 풀타임, 꼼꼼함.",
+      "closingEvidence": "공식 채용 상세 API 현재 진행 중·지원 가능, 공개 화면 마감 표기 영입종료시.",
+      "submission": "공식 온라인 채용 지원",
+      "benefits": "어시스턴트, 완전선택근무, 주 1회 원격 가능(일부 주 제외)."
+    },
+    {
+      "kind": "job",
+      "verifiedAt": "2026-12-29",
+      "id": "linkareer-373774",
+      "category": "intern",
+      "organization": "카카오",
+      "title": "카카오프렌즈 라이선스 사업 운영 지원 어시스턴트",
+      "location": "경기 성남 판교",
+      "track": "사업 운영",
+      "deadline": null,
+      "rolling": true,
+      "sourceUrl": "https://careers.kakao.com/jobs/P-14625",
+      "tags": [
+        "어시스턴트",
+        "인턴",
+        "사업 운영"
+      ],
+      "summary": "국내·중화권 SNS 콘텐츠 운영, 라이선스 증지·계약서, 유통 데이터 가공, IP 동향 조사.",
+      "eligibility": "캐릭터 사업 관심, 국내외 SNS 이해, MS Office, 협업·책임감.",
+      "closingEvidence": "공식 채용 상세 API 현재 진행 중·지원 가능, 공개 화면 마감 표기 영입종료시.",
+      "submission": "공식 온라인 채용 지원",
+      "benefits": "어시스턴트, 완전선택근무, 주 1회 원격 가능(일부 주 제외)."
+    },
+    {
+      "id": "linkareer-374045",
+      "kind": "job",
+      "category": "entry",
+      "organization": "생명보험협회",
+      "title": "2027년도 신입직원 모집 (일반·전산)",
+      "location": "미확인",
+      "track": "금융·일반·IT",
+      "deadline": "2027-01-08",
+      "closeTime": "15:00",
+      "sourceUrl": "https://recruit.incruit.com/klia/job/2612220007",
+      "verifiedAt": "2026-12-29",
+      "tags": [
+        "신입",
+        "금융",
+        "IT",
+        "일반"
+      ],
+      "employerSectors": [
+        "finance"
+      ],
+      "summary": "일반 및 전산 신입 정규직 모집; 경력 변호사 및 별도 제한전형 제외.",
+      "eligibility": "4년제 대학 졸업 또는 2027년 2월 졸업예정, TOEIC 800·TOEIC Speaking 140·NEW TEPS 309·TOEFL iBT 91·OPIc IM3 중 하나. 전산은 IT 관련 직무 수행 가능자(전공 무관).",
+      "education": "학사 졸업(예정)",
+      "zeroExperience": true,
+      "closingEvidence": "공식 상세 접수 2026-12-28 10:00~2027-01-08 15:00.",
+      "benefits": "정규직, 3개월 수습, 3/2 근무 예정.",
+      "submission": "온라인 접수",
+      "applicationMethod": "online"
+    },
+    {
+      "id": "linkareer-373984",
+      "kind": "job",
+      "category": "entry",
+      "organization": "아워홈",
+      "title": "안산공장 생산관리파트 생산기획 신입",
+      "location": "경기 안산 단원구",
+      "track": "생산기획·데이터 분석",
+      "deadline": "2027-01-10",
+      "sourceUrl": "https://recruit.ourhome.co.kr/recruitview.do?info_seq=13456",
+      "verifiedAt": "2026-12-29",
+      "tags": [
+        "신입",
+        "생산관리",
+        "기획"
+      ],
+      "summary": "생산량·출하량, 가공비 원단위 및 노무비·경비 분석, 투자·경비 계획, 총무·발주.",
+      "eligibility": "2/3년제 전문학사 이상, 상경계열 전공, MS Office 숙련 필수.",
+      "preferred": "산업공학 전공",
+      "zeroExperience": true,
+      "education": "전문학사 이상",
+      "closingEvidence": "공식 상세 2026-12-28~2027-01-10 및 지원하기 확인. 마감 시각 미기재.",
+      "benefits": "정규직, 수습 2개월 급여 80%.",
+      "submission": "공식 채용 홈페이지 지원"
+    },
+    {
+      "kind": "job",
+      "category": "intern",
+      "organization": "캐치테이블(와드)",
+      "location": "경기 성남 판교",
+      "deadline": null,
+      "rolling": true,
+      "verifiedAt": "2026-12-29",
+      "closingEvidence": "공식 공고에 수시채용 및 합격자 발생 시 조기 마감 안내, 지원 가능 상태 확인.",
+      "benefits": "6개월 인턴, 정규직 전환 심사 기회.",
+      "submission": "온라인 채용 페이지 지원",
+      "zeroExperience": true,
+      "id": "linkareer-373821",
+      "title": "B2B 매장 영업 인턴",
+      "track": "B2B 영업·운영",
+      "tags": [
+        "인턴",
+        "B2B 영업"
+      ],
+      "sourceUrl": "https://career.catchtable.co.kr/ko/o/226729",
+      "summary": "가맹점 신규 영업 및 운영·정보 관리.",
+      "eligibility": "현장 미팅, Excel·Sheets, 문서 작성 및 커뮤니케이션 역량.",
+      "preferred": "고객 응대, 운전, 지방 출장"
+    },
+    {
+      "kind": "job",
+      "category": "intern",
+      "organization": "캐치테이블(와드)",
+      "location": "경기 성남 판교",
+      "deadline": null,
+      "rolling": true,
+      "verifiedAt": "2026-12-29",
+      "closingEvidence": "공식 공고에 수시채용 및 합격자 발생 시 조기 마감 안내, 지원 가능 상태 확인.",
+      "benefits": "6개월 인턴, 정규직 전환 심사 기회.",
+      "submission": "온라인 채용 페이지 지원",
+      "zeroExperience": true,
+      "id": "linkareer-373817",
+      "title": "광고 영업 인턴 (Account Manager_AD sales)",
+      "track": "광고영업·데이터",
+      "tags": [
+        "인턴",
+        "광고영업"
+      ],
+      "sourceUrl": "https://career.catchtable.co.kr/ko/o/216248",
+      "summary": "광고상품 제안, 성과 모니터링 및 재집행, 데이터 분석.",
+      "eligibility": "경력 무관. 세일즈·광고·비즈니스 관심, 전화 설득 및 숫자 성과에 대한 관심."
+    },
+    {
+      "kind": "job",
+      "category": "intern",
+      "verifiedAt": "2026-12-29",
+      "id": "linkareer-373489",
+      "organization": "현대엘리베이터",
+      "title": "해외경영관리 체험형 인턴",
+      "location": "서울",
+      "track": "해외경영·데이터",
+      "deadline": "2027-01-03",
+      "closeTime": "23:59",
+      "sourceUrl": "https://careers.hyundaigroup.com/jobs/RC20261222041080",
+      "tags": [
+        "인턴",
+        "경영관리",
+        "데이터"
+      ],
+      "summary": "해외법인 실적 데이터, 회의 및 정기 보고·소통.",
+      "eligibility": "전공 무관, 4년제 대학 3~4학년 재학·휴학, 회계재무 기초, 데이터분석 관심, Excel·PPT 기초.",
+      "preferred": "상경계열, 외국어, 피벗·시각화",
+      "benefits": "6개월 체험형",
+      "closingEvidence": "공식 채용 상세 2026-12-24~2027-01-03 23:59 및 지원 버튼 확인."
+    },
+    {
+      "kind": "job",
+      "category": "intern",
+      "verifiedAt": "2026-12-29",
+      "id": "linkareer-371172",
+      "organization": "LG전자",
+      "title": "CHO부문 채용브랜딩·HR AX 체험형 대학생 인턴",
+      "location": "서울 영등포 여의도",
+      "track": "HR·AX",
+      "deadline": "2027-01-03",
+      "closeTime": "23:00",
+      "sourceUrl": "https://careers.lg.com/apply/detail?id=1002500",
+      "tags": [
+        "인턴",
+        "HR",
+        "AX"
+      ],
+      "summary": "채용 브랜딩 콘텐츠 기획 및 HR AX 프론트엔드·자동화.",
+      "eligibility": "4년제 대학 3학년(4학년 진학 전)만 지원 가능. 브랜딩 디자인·영상 툴/포트폴리오, HR AX 공학 또는 동등 역량 및 사전과제.",
+      "benefits": "2/1 입사. 브랜딩 6개월(최대 1년), HR AX 1년.",
+      "closingEvidence": "공식 채용 상세 2027-01-03 23:00 및 지원 버튼 확인."
+    },
+    {
+      "kind": "job",
+      "category": "intern",
+      "verifiedAt": "2026-12-29",
+      "id": "linkareer-373397",
+      "organization": "대한항공",
+      "title": "2027년 항공우주인턴(생산직)",
+      "location": "부산",
+      "track": "항공우주·생산",
+      "deadline": "2027-01-13",
+      "closeTime": "17:00",
+      "sourceUrl": "https://koreanair.recruiter.co.kr/career/jobs/138236",
+      "tags": [
+        "인턴",
+        "생산직"
+      ],
+      "summary": "항공우주 생산 관련 직무, 2년 계약 후 정규직 전환 심사.",
+      "eligibility": "기졸업 또는 2027년 2월 이전 졸업예정, 공학계열 전공 또는 방사성동위원소취급자 일반면허 이상. TOEIC 700/TOEIC Speaking IM2/OPIc IM2 이상(2025년 3월 이후 성적).",
+      "benefits": "3월 입사, 2년 계약 후 전환 심사.",
+      "closingEvidence": "공식 상세 2027-01-13 17:00 및 지원 버튼 확인."
+    },
+    {
+      "id": "linkareer-370957",
+      "kind": "job",
+      "category": "intern",
+      "organization": "더파운더즈(ANUA)",
+      "title": "일본 인플루언서 마케팅 채용전환형 인턴",
+      "location": "서울 강남구",
+      "track": "글로벌 마케팅",
+      "deadline": "2027-01-04",
+      "closeTime": "23:59",
+      "sourceUrl": "https://thefounders.careers/job_posting/zEgUMAyX",
+      "verifiedAt": "2026-12-29",
+      "tags": [
+        "인턴",
+        "글로벌 마케팅",
+        "뷰티"
+      ],
+      "summary": "일본 SNS 트렌드 분석, 인플루언서 콘텐츠 기획 및 가이드·성과 분석, 행사 지원.",
+      "eligibility": "JLPT N1 수준 일본어 소통, 일본 SNS 트렌드 이해.",
+      "benefits": "3개월(평가 후 연장), 월 세전 250만원.",
+      "submission": "이력서·포트폴리오 필수",
+      "closingEvidence": "공식 채용 상세 접수 종료 2027-01-04 23:59 KST, 현재 지원 가능 확인."
+    },
+    {
+      "id": "linkareer-373165",
+      "kind": "job",
+      "category": "entry",
+      "organization": "메리츠증권",
+      "title": "리서치센터 RA (Research Assistant) 신입",
+      "location": "서울 영등포 여의도",
+      "track": "금융·리서치",
+      "deadline": "2027-01-08",
+      "closeTime": "23:59",
+      "sourceUrl": "https://imeritz.careerlink.kr/jobs/RC20261218040994",
+      "verifiedAt": "2026-12-29",
+      "tags": [
+        "신입",
+        "금융",
+        "리서치"
+      ],
+      "employerSectors": [
+        "finance"
+      ],
+      "summary": "리서치센터 기업분석 및 투자전략 지원.",
+      "eligibility": "학사 기졸업 또는 2027년 2월 졸업예정, 1월 말 입사 가능, 금융거래·해외여행 결격 없음.",
+      "preferred": "기업분석·투자전략 3개월 경험, 외국어, 금융자격",
+      "zeroExperience": true,
+      "education": "학사 졸업(예정)",
+      "benefits": "연봉계약직, 3개월 수습.",
+      "closingEvidence": "공식 상세 접수 2026-12-23~2027-01-08 23:59 확인."
+    },
+    {
+      "id": "linkareer-373540",
+      "kind": "job",
+      "category": "intern",
+      "organization": "E1",
+      "title": "기지 인턴사원 채용 (사무·여수기지)",
+      "location": "전남 여수",
+      "track": "사무·수출입",
+      "deadline": "2027-01-08",
+      "closeTime": "23:59",
+      "sourceUrl": "https://e1.recruiter.co.kr/career/jobs/138004",
+      "verifiedAt": "2026-12-29",
+      "tags": [
+        "인턴",
+        "사무",
+        "수출입"
+      ],
+      "summary": "LPG 수출입 통관, 노무·경리·총무, 기지 보안방호·보건관리.",
+      "eligibility": "고졸 또는 2~3년제 대학 졸업(예정), 2027 상반기 풀타임 근무 가능. 4년제 졸예는 공식 문구상 별도 확인 필요.",
+      "preferred": "상경계열, 관련 자격증, 운전면허 2종 이상",
+      "benefits": "3개월 채용연계 인턴",
+      "closingEvidence": "공식 진행 중 목록 및 포스터에서 접수 12/24~2027-01-08 23:59 연장 확인."
+    },
+    {
+      "id": "linkareer-373941",
+      "kind": "job",
+      "category": "entry",
+      "organization": "한국콜마",
+      "title": "12월 세종사업장 생산 보조 신입",
+      "location": "세종 전의면",
+      "track": "생산",
+      "deadline": "2027-01-10",
+      "closeTime": "23:59",
+      "sourceUrl": "https://kolmar.recruiter.co.kr/career/jobs/138503",
+      "verifiedAt": "2026-12-29",
+      "tags": [
+        "신입",
+        "생산"
+      ],
+      "summary": "핸드자키 및 원료 이송, 생산 현장 정리·지원.",
+      "eligibility": "고졸 이상, 전공·연령 무관, 기졸업 또는 2027년 2월 졸업예정, 2027년 1월 입사 가능.",
+      "preferred": "인근 거주 및 자차",
+      "zeroExperience": true,
+      "education": "고졸 이상",
+      "benefits": "정규직 수습 3개월, 월 270만원 이상 및 성과급 별도, 2조2교대 주5일.",
+      "closingEvidence": "공식 공고 2027-01-10 23:59 및 지원 가능 확인."
+    },
+    {
+      "id": "linkareer-373609",
+      "kind": "job",
+      "category": "intern",
+      "organization": "카카오뱅크",
+      "title": "모의해킹 및 취약점 분석 담당자 (Red Team)",
+      "location": "경기 성남 판교",
+      "track": "보안·IT",
+      "deadline": "2027-01-14",
+      "closeTime": "23:59",
+      "sourceUrl": "https://kakaobank.recruiter.co.kr/app/jobnotice/view?systemKindCode=MRS2&jobnoticeSn=276343",
+      "verifiedAt": "2026-12-29",
+      "tags": [
+        "인턴",
+        "IT",
+        "보안"
+      ],
+      "employerSectors": [
+        "bank"
+      ],
+      "summary": "모바일·웹 취약점 분석과 모의해킹, 보안 검증 업무.",
+      "eligibility": "보안 분석 수행 역량, 1년 미만 경력은 3개월 인턴 전환 가능, 1년 이상은 정규직(인턴·아르바이트 제외).",
+      "preferred": "보안 대회·연구 및 침투테스트 경험",
+      "closingEvidence": "공식 상세 2026-12-24~2027-01-14 23:59; 영입 완료 시 조기마감 가능."
+    },
+    {
+      "id": "linkareer-373196",
+      "kind": "job",
+      "category": "intern",
+      "organization": "무신사",
+      "title": "Commerce PM Assistant (아르바이트)",
+      "location": "서울 성수 오피스",
+      "track": "커머스 데이터 운영",
+      "deadline": null,
+      "rolling": true,
+      "sourceUrl": "https://www.musinsacareers.com/ko/o/249487",
+      "verifiedAt": "2026-12-29",
+      "tags": [
+        "아르바이트",
+        "PM",
+        "데이터 운영"
+      ],
+      "summary": "상품 정보 수집·비교·매칭, Excel/Google Sheets 기록 및 상품 정보 정확도 관리.",
+      "eligibility": "3개월 고정근무, Excel·Sheets 기본 사용, 동일 상품 비교 및 반복 정확도, 가이드 이해·공유.",
+      "preferred": "이커머스·패션 상품데이터 검수, 라벨링·QA, 피벗·함수, SQL/Python",
+      "benefits": "3개월 아르바이트, 월~금 10~19시(휴게 60분). 인턴 아님.",
+      "submission": "이력서 필수, 포트폴리오 선택",
+      "closingEvidence": "공식 상세 채용 시 마감 명시 및 OPEN 상태."
+    },
+    {
+      "id": "linkareer-372445",
+      "kind": "job",
+      "category": "intern",
+      "organization": "카카오페이",
+      "title": "틴즈&시니어 유저 그로스 업무 및 홈 운영 지원 어시스턴트",
+      "location": "경기 성남 판교",
+      "track": "그로스·서비스 기획",
+      "deadline": null,
+      "rolling": true,
+      "sourceUrl": "https://careers.kakaopay.com/ko/o/248889",
+      "verifiedAt": "2026-12-29",
+      "tags": [
+        "어시스턴트",
+        "그로스",
+        "서비스 기획"
+      ],
+      "employerSectors": [
+        "finance"
+      ],
+      "summary": "유저 그로스 지표·리텐션 실험, 소재 최적화, 배너·홈 운영 및 QA, 신규서비스 리서치.",
+      "eligibility": "그로스·서비스기획 실무 또는 인턴 경험, 앱·웹 운영 및 배너 관리, Excel·Sheets 기초분석, 문서화·책임감.",
+      "preferred": "타깃 이해, SQL",
+      "benefits": "6개월 ASAP, 하루 8시간, 시급 10,900원, 월 만근 2,478,100원(식대 20만원 포함).",
+      "closingEvidence": "공식 상세 상시 영입 및 채용 완료 시 조기마감, 지원 가능 확인."
+    },
+    {
+      "id": "linkareer-373787",
+      "kind": "job",
+      "category": "intern",
+      "organization": "네슬레코리아",
+      "title": "2027 상반기 Nesternship 16th Batch Trainee Program",
+      "location": "미확인",
+      "track": "마케팅·영업·SCM·IT·재무",
+      "deadline": "2027-01-10",
+      "closeTime": "23:59",
+      "sourceUrl": "https://forms.cloud.microsoft/e/1egEqAkyq0",
+      "verifiedAt": "2026-12-29",
+      "tags": [
+        "인턴",
+        "마케팅",
+        "SCM",
+        "IT",
+        "재무"
+      ],
+      "summary": "마케팅(커피·제과·영양·헬스), 온라인영업, Nestlé Professional, Consumer Marketing Insights, SCM, CA·Legal, IT, Finance & Control 등 분야.",
+      "eligibility": "영어 회화·작문 및 MS Office 역량, 휴학·졸업예정 우대.",
+      "benefits": "6개월 또는 9개월, 2/17 입사 예정.",
+      "closingEvidence": "공식 기업 명의의 실제 지원서와 회사 작성 공고 포스터 확인: 2026-12-28~2027-01-10 23:59.",
+      "submission": "공식 Microsoft Forms 온라인 지원",
+      "applicationMethod": "online",
+      "applicationMaterials": [
+        {
+          "label": "공식 온라인 지원서",
+          "url": "https://forms.cloud.microsoft/e/1egEqAkyq0",
+          "type": "form",
+          "format": "other"
+        }
+      ]
     }
   ],
   "candidates": [
@@ -3857,17 +4507,6 @@
       "lastSeen": "2026-12-29"
     },
     {
-      "id": "linkareer-373885",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373885",
-      "title": "Trust & Safety Manager (인턴) - 로컬 잡스",
-      "organization": "주식회사 당근마켓",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-01-07",
-      "lastSeen": "2026-12-29"
-    },
-    {
       "id": "linkareer-373840",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/373840",
@@ -3920,17 +4559,6 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-03-28",
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "linkareer-373787",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373787",
-      "title": "[네슬레코리아] 2027 1H Nestle Korea Nesternship 16th Batch: Trainee Program",
-      "organization": "네슬레코리아 유한책임회사",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-01-10",
       "lastSeen": "2026-12-29"
     },
     {
@@ -4022,17 +4650,6 @@
       "lastSeen": "2026-12-29"
     },
     {
-      "id": "linkareer-373639",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373639",
-      "title": "[EY한영] 경영지원본부 인사실 채용팀 인턴",
-      "organization": "EY한영",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2026-12-29",
-      "lastSeen": "2026-12-29"
-    },
-    {
       "id": "linkareer-373624",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/373624",
@@ -4052,28 +4669,6 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2027-01-24",
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "linkareer-373609",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373609",
-      "title": "[카카오뱅크] 모의해킹 및 취약점분석 담당자(Red Team)",
-      "organization": "카카오뱅크",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-01-14",
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "linkareer-373540",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373540",
-      "title": "[E1] 기지 인턴사원 채용",
-      "organization": "E1",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-01-06",
       "lastSeen": "2026-12-29"
     },
     {
@@ -4132,17 +4727,6 @@
       "lastSeen": "2026-12-29"
     },
     {
-      "id": "linkareer-374045",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/374045",
-      "title": "[생명보험협회] 2027년도 신입 및 경력직원 모집요강",
-      "organization": "생명보험협회",
-      "kind": "job",
-      "category": "entry",
-      "deadline": "2027-01-08",
-      "lastSeen": "2026-12-29"
-    },
-    {
       "id": "linkareer-374043",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/374043",
@@ -4187,17 +4771,6 @@
       "lastSeen": "2026-12-29"
     },
     {
-      "id": "linkareer-373984",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373984",
-      "title": "[아워홈] 안산공장 생산관리파트 생산기획 담당자 신입 채용",
-      "organization": "아워홈",
-      "kind": "job",
-      "category": "entry",
-      "deadline": "2027-01-10",
-      "lastSeen": "2026-12-29"
-    },
-    {
       "id": "linkareer-373973",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/373973",
@@ -4217,17 +4790,6 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2027-01-11",
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "linkareer-373941",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373941",
-      "title": "[한국콜마] 26년 12월 세종사업장 생산 보조 인원 수시채용",
-      "organization": "한국콜마",
-      "kind": "job",
-      "category": "entry",
-      "deadline": "2027-01-10",
       "lastSeen": "2026-12-29"
     },
     {
@@ -4261,17 +4823,6 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2027-03-28",
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "linkareer-373927",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373927",
-      "title": "[교원그룹] 물류영업 직무 모집 (신입)",
-      "organization": "교원그룹",
-      "kind": "job",
-      "category": "entry",
-      "deadline": "2027-01-10",
       "lastSeen": "2026-12-29"
     },
     {
@@ -5122,28 +5673,6 @@
       "lastSeen": "2026-12-29"
     },
     {
-      "id": "linkareer-374024",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/374024",
-      "title": "[마케팅] 독일 Media Relations 채용연계형 인턴사원 모집",
-      "organization": "주식회사 에이피알",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "linkareer-374015",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/374015",
-      "title": "[ANUA] 러시아/CIS 인플루언서 마케팅 단기 인턴",
-      "organization": "주식회사 더파운더즈",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-29"
-    },
-    {
       "id": "linkareer-373985",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/373985",
@@ -5171,17 +5700,6 @@
       "sourceUrl": "https://linkareer.com/activity/373895",
       "title": "[미국인턴/미시간·켄터키] 태양금속 미국법인 HR·SCM·물류 자재계획 인턴 채용",
       "organization": "TMC-NA Taeyang Metal North America LLC (태양금속)",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "linkareer-373894",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373894",
-      "title": "[마케팅] 메디큐브 이탈리아 인플루언서 마케팅(PR) 채용연계형 인턴사원 모집",
-      "organization": "주식회사 에이피알",
       "kind": "job",
       "category": "intern",
       "deadline": null,
@@ -5237,61 +5755,6 @@
       "sourceUrl": "https://linkareer.com/activity/373823",
       "title": "[씨드앤] R&D 인턴 (채용 전환형)",
       "organization": "씨드앤",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "linkareer-373821",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373821",
-      "title": "[캐치테이블(와드)] B2B 매장 영업 인턴 (6개월/정규직 전환 기회)",
-      "organization": "캐치테이블(와드)",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "linkareer-373817",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373817",
-      "title": "[캐치테이블(와드)] 광고 영업 인턴 (Account manager_AD sales, 6개월/정규직 전환 기회)",
-      "organization": "캐치테이블(와드)",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "linkareer-373779",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373779",
-      "title": "[카카오] 카카오 ESG의무공시&환경(환경) 업무 지원 (어시스턴트)",
-      "organization": "카카오",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "linkareer-373776",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373776",
-      "title": "[카카오] 정책 연구 지원 (어시스턴트)",
-      "organization": "카카오",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "linkareer-373774",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373774",
-      "title": "[카카오] 카카오프렌즈 라이선스 사업 운영 지원 (어시스턴트)",
-      "organization": "카카오",
       "kind": "job",
       "category": "intern",
       "deadline": null,
@@ -5402,39 +5865,6 @@
       "sourceUrl": "https://linkareer.com/activity/373938",
       "title": "[엔라이즈] AI Product Builder (신사업/AI 실행 담당) (경력 무관)",
       "organization": "엔라이즈",
-      "kind": "job",
-      "category": "entry",
-      "deadline": null,
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "linkareer-373925",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373925",
-      "title": "[문토] [캐릭터챗] 프로덕트 오너 PO (신입, 5년 이하)",
-      "organization": "문토",
-      "kind": "job",
-      "category": "entry",
-      "deadline": null,
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "linkareer-373921",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373921",
-      "title": "[문토] [데이팅] 브랜드 마케터 (신입, 3년 이하)",
-      "organization": "문토",
-      "kind": "job",
-      "category": "entry",
-      "deadline": null,
-      "lastSeen": "2026-12-29"
-    },
-    {
-      "id": "linkareer-373917",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373917",
-      "title": "[문토] [캐릭터챗] 운영 마케팅 (신입/경력)",
-      "organization": "문토",
       "kind": "job",
       "category": "entry",
       "deadline": null,
@@ -6002,17 +6432,6 @@
       "lastSeen": "2026-12-28"
     },
     {
-      "id": "linkareer-373489",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373489",
-      "title": "[현대엘리베이터] 해외경영관리 인턴 채용",
-      "organization": "현대엘리베이터",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-01-03",
-      "lastSeen": "2026-12-28"
-    },
-    {
       "id": "linkareer-373467",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/373467",
@@ -6098,17 +6517,6 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-28"
-    },
-    {
-      "id": "linkareer-373397",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373397",
-      "title": "[대한항공] 2027년 항공우주인턴 모집",
-      "organization": "대한항공",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-01-13",
       "lastSeen": "2026-12-28"
     },
     {
@@ -7322,17 +7730,6 @@
       "lastSeen": "2026-12-27"
     },
     {
-      "id": "linkareer-373196",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373196",
-      "title": "[무신사] Commerce PM Assistant (아르바이트)",
-      "organization": "주식회사 무신사",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-27"
-    },
-    {
       "id": "kstartup-179935",
       "source": "kstartup",
       "sourceUrl": "https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do?schM=view&pbancSn=179935",
@@ -7704,17 +8101,6 @@
       "kind": "job",
       "category": "entry",
       "deadline": "2026-12-30",
-      "lastSeen": "2026-12-24"
-    },
-    {
-      "id": "linkareer-373165",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/373165",
-      "title": "[메리츠증권] 리서치센터 RA(Research Assistant) 채용",
-      "organization": "메리츠증권",
-      "kind": "job",
-      "category": "entry",
-      "deadline": "2027-01-08",
       "lastSeen": "2026-12-24"
     },
     {
@@ -10259,17 +10645,6 @@
       "lastSeen": "2026-12-22"
     },
     {
-      "id": "linkareer-372445",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/372445",
-      "title": "[카카오페이] [어시스턴트] 틴즈 & 시니어 유저 그로스 업무 및 홈 운영 지원",
-      "organization": "카카오페이",
-      "kind": "job",
-      "category": "intern",
-      "deadline": null,
-      "lastSeen": "2026-12-22"
-    },
-    {
       "id": "linkareer-372443",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/372443",
@@ -10721,17 +11096,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-371453",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371453",
-      "title": "[삼일회계법인] AX Node 팀 프로젝트 인턴 채용",
-      "organization": "삼일회계법인",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-01-22",
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-371432",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/371432",
@@ -10831,17 +11195,6 @@
       "lastSeen": "2026-12-21"
     },
     {
-      "id": "linkareer-371172",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/371172",
-      "title": "[LG전자] [CHO부문] 체험형(채용비연계형) 대학생 인턴 _ 채용브랜딩 / HR AX",
-      "organization": "LG전자",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-01-03",
-      "lastSeen": "2026-12-21"
-    },
-    {
       "id": "linkareer-371118",
       "source": "linkareer",
       "sourceUrl": "https://linkareer.com/activity/371118",
@@ -10938,17 +11291,6 @@
       "kind": "job",
       "category": "intern",
       "deadline": "2026-12-31",
-      "lastSeen": "2026-12-21"
-    },
-    {
-      "id": "linkareer-370957",
-      "source": "linkareer",
-      "sourceUrl": "https://linkareer.com/activity/370957",
-      "title": "[ANUA] 일본 인플루언서 마케팅 채용전환형 인턴",
-      "organization": "주식회사 더파운더즈",
-      "kind": "job",
-      "category": "intern",
-      "deadline": "2027-01-04",
       "lastSeen": "2026-12-21"
     },
     {
@@ -16782,7 +17124,7 @@
       "lastSeen": "2026-12-21"
     }
   ],
-  "candidateUpdatedAt": "2026-12-29T00:07:18.418Z",
+  "candidateUpdatedAt": "2026-12-29T09:01:00.804Z",
   "candidateDecisions": [
     {
       "sourceUrl": "https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128454",
@@ -17186,6 +17528,146 @@
     },
     {
       "sourceUrl": "https://job.alio.go.kr/recruitview.do?idx=308420",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373885",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373787",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373639",
+      "decidedAt": "2026-12-29",
+      "category": "closed"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373609",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373540",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/374045",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373984",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373941",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373927",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/374024",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/374015",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373894",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373821",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373817",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373779",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373776",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373774",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373925",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373921",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373917",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373489",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373397",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373196",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/373165",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/372445",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/371453",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/371172",
+      "decidedAt": "2026-12-29",
+      "category": "duplicate-verified"
+    },
+    {
+      "sourceUrl": "https://linkareer.com/activity/370957",
       "decidedAt": "2026-12-29",
       "category": "duplicate-verified"
     }
