@@ -87,7 +87,10 @@ test('actual app module renders rolling route, excludes unresolved candidates an
   assert.ok(nodes.get('#content').innerHTML.includes(fixture.title));assert.ok(nodes.get('#content').innerHTML.includes('채용 시 마감'));
   location.hash='#overview';events.hashchange();
   const overview=nodes.get('#content').innerHTML;
-  assert.match(overview,/7일 이내 마감<\/span><strong>1<small>/);
+  assert.match(overview,/마감 임박\(≤7일\)<\/span><strong>1<small>/);
+  // 상시모집은 7일 마감 수·달력에는 넣지 않고 활성 공고 수에만 포함합니다.
+  assert.match(overview,/신규·활성 공고<\/span><strong>3<small>/);
+  assert.match(overview,/data-home-day="[0-9-]+" aria-pressed="true"[^>]*>.*?dated fixture/s);
   location.hash='#jobs';events.hashchange();
   assert.ok(nodes.get('#results').innerHTML.includes(dated.title));
   assert.ok(!nodes.get('#results').innerHTML.includes(fixture.title));

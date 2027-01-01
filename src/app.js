@@ -1,6 +1,9 @@
-import {deadlineDesk,moveMonth} from './calendar.js';
+import {deadlineDesk,moveMonth,monthDays} from './calendar.js';
 let desk={kind:'intern'};
-import {VIEWS,STATUSES,newState,dateISO,daysLeft,deadlineLabel,score,filterItems,normalizeOpportunities,safeURL,isFreshRolling} from './model.js';
+let homeDesk={month:null,day:null};
+import {VIEWS,STATUSES,ACTIVE_STATUSES,newState,dateISO,daysLeft,deadlineLabel,ddayLabel,ddayTone,computeOpportunityMeta,computeCounts,sortOpportunities,filterItems,normalizeOpportunities,safeURL,isFreshRolling,isActiveOpportunity} from './model.js';
+import {matchProfilePanel,mountMatchProfile} from './match-profile.js';
+import {MATCH_PROFILE_FIELDS,validateMatchProfile} from './profile-model.js';
 import {SOURCE_KINDS,SOURCE_GROUPS,SOURCE_ACCESS,validateSources,filterSources} from './sources.js';
 import {MATCH_TYPES,matchType,matchesPreferences} from './fit.js';
 import {normalizeCandidates,candidateSources} from './candidates.js';
@@ -62,50 +65,87 @@ function statusSelect(id,status){
   return `<label class="sr-only" for="status-${escape(id)}">지원 상태</label><select class="status-select" id="status-${escape(id)}" data-status="${escape(id)}"><option value="">미등록</option>${STATUSES.map(s=>`<option value="${s}" ${s===status?'selected':''}>${s}</option>`).join('')}</select>`;
 }
 function urgency(item) {
-  const d=daysLeft(item.deadline);
-  return d!==null&&d>=0&&d<=7?'urgent':d!==null&&d<0?'muted':'';
+  const tone=ddayTone(item.deadline);
+  return tone==='hot'?'hot':tone==='soon'?'soon':tone==='closed'?'muted':'';
 }
-function deadline(item){if(isFreshRolling(item))return `<span class="deadline">채용 시 마감</span><small>확인 ${escape(item.verifiedAt)}</small>`;return `<span class="deadline ${urgency(item)}">${deadlineLabel(item.deadline)}</span><small>${formatDate(item.deadline)}</small>`;}
+function deadline(item){if(isFreshRolling(item))return `<span class="deadline rolling">채용 시 마감</span><small>확인 ${escape(item.verifiedAt)}</small>`;const tone=ddayTone(item.deadline);return `<span class="deadline ${tone}">${ddayLabel(item.deadline)}</span><small>${formatDate(item.deadline)}</small>`;}
+const BREAKDOWN_LABELS={job:'직무',skill:'역량',portfolio:'포트폴리오',burden:'준비 부담',benefit:'혜택'};
+const BREAKDOWN_MAX={job:35,skill:25,portfolio:20,burden:10,benefit:10};
+function scoreBreakChips(item,fit){
+  if(item.scoreBreak){
+    const rows=Object.entries(BREAKDOWN_LABELS).filter(([key])=>item.scoreBreak[key]!==undefined).map(([key,label])=>`<span>${label} <b>${item.scoreBreak[key]}/${BREAKDOWN_MAX[key]}</b></span>`);
+    if(rows.length)return rows.join('');
+  }
+  return fit.breakdown.map(x=>`<span>${escape(x.label)} <b>${x.points}/${x.max}</b></span>`).join('');
+}
+// P0-3 카드 위계: ① 순번·기관·D-day ② 제목·메타 ③ 한 줄 하이라이트 ④ 태그 ⑤ 접기 상세
 function opportunityCards(items){
   if(!items.length)return empty('이 조건에 맞는 공고가 없습니다. 전체 공고를 보거나 설정에서 조건을 조정해보세요.');
+  const today=dateISO(),tracking=tracked();
   return `<ol class="fit-list">${items.map((o,i)=>{
-    const fit=score(o,state.profile), url=safeURL(o.sourceUrl);
+    const {meta}=computeOpportunityMeta(o,{today,profile:state.profile});
+    const fit=meta.fit, url=safeURL(o.sourceUrl), apply=safeURL(o.applyUrl), status=own(tracking,o.id)?.status||'';
     const talent=view==='careers'?regionalTalent(o):[];
     const careerTags=view==='careers'?employerSectors(o).map(k=>SECTORS[k]):[];
-    const details=[...talent.map(t=>[talentLabel(t),t.evidence]),['담당 업무·과제',o.summary],['필수 자격',o.eligibility],['우대 조건',o.preferred],['학력',o.education],['접수·제출물',o.submission],['마감 근거',o.closingEvidence],['준비 팁',o.tip],['포트폴리오 아이디어',o.portfolio]];
-    return `<li class="fit-card"><article>
-      <div class="fit-head"><span><b class="fit-rank">${String(i+1).padStart(2,'0')}</b> ${escape(o.organization)}${o.isDemo?' · 예시':''}</span>${deadline(o)}</div>
+    const burden=fit.breakdown.find(x=>x.label==='준비 부담');
+    const core=[['왜 맞나',o.reason||fit.summary||'미확인'],['역량 매칭',o.matchNote||fit.summary||'미확인'],['포트폴리오',o.portfolio||'미확인'],['준비 부담',o.prep||burden?.evidence||'미확인']];
+    const extra=[...talent.map(t=>[talentLabel(t),t.evidence]),['담당 업무·과제',o.summary],['필수 자격',o.eligibility],['우대 조건',o.preferred],['학력',o.education],['접수·제출물',o.submission],['마감 근거',o.closingEvidence],['준비 팁',o.tip]].filter(([,value])=>typeof value==='string'&&value.trim());
+    const mail=o.mailResult;
+    return `<li class="fit-card tone-${meta.tone}" data-tone="${meta.tone}"><article>
+      <div class="fit-head"><span class="fit-org"><b class="fit-rank${i<3?' top':''}">${String(i+1).padStart(2,'0')}</b> ${escape(o.organization)}${o.isDemo?' · 예시':''}</span><b class="dday ${meta.tone}">${escape(meta.ddayLabel)}</b></div>
       <h3>${escape(o.title)}</h3>
       <p class="fit-meta">${escape(o.location)} · ${MATCH_TYPES[matchType(o)]} · ${isFreshRolling(o)?'채용 시 마감 · 확인 '+escape(o.verifiedAt):'마감 '+escape(o.deadline||'미정')+(o.deadline?' '+escape(o.closeTime||'시각 미확인'):'')}</p>
-      ${o.summary?`<p class="fit-highlight"><mark>${escape(o.summary)}</mark></p>`:''}
-      <div class="fit-chips"><b class="fit-score">적합도 ${fit.points}/100</b><span>${escape(o.track)}</span>${careerTags.map(x=>'<span class="career-sector">'+escape(x)+'</span>').join('')}${view==='careers'?(talent.length?talent.map(t=>'<span class="career-talent">'+escape(talentLabel(t))+'</span>').join(''):'<span class="career-unknown">지역인재 정보 미확인</span>'):''}${o.education?`<span>${escape(o.education)}</span>`:''}${o.benefits?`<span>${escape(o.benefits)}</span>`:''}</div>
-      <p class="fit-why">${escape(fit.summary)}</p>
-      <div class="fit-actions"><div>지원 상태 ${statusSelect(o.id,own(tracked(),o.id)?.status||'')}</div>${url?`<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">공고 원문 ↗</a>`:''}</div>
+      ${(o.summary||o.tags.length)?`<p class="fit-highlight"><mark>${escape(o.summary||o.tags.join(' · '))}</mark></p>`:''}
+      <div class="fit-chips"><b class="fit-score">적합도 ${fit.points}/100</b><span class="chip-cat">${escape(o.track)}</span>${careerTags.map(x=>'<span class="career-sector">'+escape(x)+'</span>').join('')}${view==='careers'?(talent.length?talent.map(t=>'<span class="career-talent">'+escape(talentLabel(t))+'</span>').join(''):'<span class="career-unknown">지역인재 정보 미확인</span>'):''}${o.education?`<span>${escape(o.education)}</span>`:''}${o.benefits?`<span class="chip-benefit">${escape(o.benefits)}</span>`:''}<span class="chip-status${status?' on':''}">${escape(status||'미등록')}</span>${meta.urgent?'<span class="chip-urgent">마감 임박</span>':''}</div>
+      <div class="fit-actions"><div>지원 상태 ${statusSelect(o.id,status)}</div>${url?`<a href="${escape(url)}" target="_blank" rel="noopener noreferrer">공고 원문 ↗</a>`:''}${apply?`<a href="${escape(apply)}" target="_blank" rel="noopener noreferrer">지원 페이지 ↗</a>`:''}</div>
       ${materialPanel(o,{hosted,ownerMode,mode:state.mode})}
-      <div class="fit-chips fit-breakdown" aria-label="적합도 항목">${fit.breakdown.map(x=>`<span>${escape(x.label)} <b>${x.points}/${x.max}</b></span>`).join('')}</div>
-      <details data-fit="${escape(o.id)}"><summary>자격 · 매칭 근거 · 준비할 것</summary>
-        <dl>${details.map(([label,value])=>`<dt>${label}</dt><dd>${escape(value||'미확인')}</dd>`).join('')}
-        ${fit.breakdown.map(x=>`<dt>${escape(x.label)} 근거</dt><dd>${escape(x.evidence)}</dd>`).join('')}</dl>
+      ${mail?`<div class="mailbox"><span class="mh">결과 메일${mail.receivedAt?' · '+escape(mail.receivedAt):''}</span><strong>${escape(mail.subject||mail.status||'결과 업데이트')}</strong>${mail.summary?`<p>${escape(mail.summary)}</p>`:''}</div>`:''}
+      <details data-fit="${escape(o.id)}"><summary>왜 맞나 · 역량 매칭 · 포트폴리오 · 준비 부담</summary>
+        <dl>${core.map(([label,value])=>`<dt>${label}</dt><dd>${escape(value)}</dd>`).join('')}${extra.map(([label,value])=>`<dt>${label}</dt><dd>${escape(value)}</dd>`).join('')}${fit.breakdown.map(x=>`<dt>${escape(x.label)} 근거</dt><dd>${escape(x.evidence)}</dd>`).join('')}</dl>
+        <strong class="fit-breakdown-title">${o.scoreBreak?'공고 세부 배점':'적합도 항목'}</strong>
+        <div class="fit-chips fit-breakdown" aria-label="${o.scoreBreak?'세부 배점':'적합도 항목'}">${scoreBreakChips(o,fit)}</div>
         <p>데이터 확인일 ${escape(o.verifiedAt)} · 필수 자격과 마감은 원문에서 확인하세요. 적합도는 지원 자격이나 합격 가능성을 뜻하지 않습니다.</p>
       </details>
     </article></li>`;
   }).join('')}</ol>`;
 }
-function summaryCard(label,value,detail,cl=''){
-  return `<article class="metric ${cl}"><span>${label}</span><strong>${value}<small>건</small></strong><p>${detail}</p></article>`;
+function kpiCard(label,value,detail,cl=''){
+  return `<article class="metric kpi ${cl}"><span>${label}</span><strong>${value}<small>건</small></strong><p>${detail}</p></article>`;
 }
+// P0-2 인턴 대시보드 스타일: KPI 4개 → 01 마감 캘린더 → 02 우선순위 공고 → 03 지원 진행 현황
 function overview(){
-  const list=filterItems(entries(),{},state.profile);
-  const open=Object.values(tracked());
-  const due=list.filter(x=>daysLeft(x.deadline)!==null&&daysLeft(x.deadline)<=7);
-  const upcoming=filterItems(entries(),{sort:'deadline'},state.profile).filter(x=>x.deadline).slice(0,5);
-  const done=open.filter(x=>['지원 완료','면접','종료'].includes(x.status)).length;
-  return `${title('대시보드','채용부터 지원 일정까지, 한곳에서 관리하세요.')}
-    <div class="metrics">${summaryCard('진행 중 채용',list.filter(x=>x.kind==='job').length,'현재 데이터 기준')}${summaryCard('진행 중 공모전',list.filter(x=>x.kind==='contest').length,'현재 데이터 기준')}${summaryCard('7일 이내 마감',due.length,'마감 일정 확인','accent')}${summaryCard('지원 경험',done,'지원 완료 · 면접 · 종료')}</div>
-    <div class="columns"><section class="panel main-panel"><div class="panel-head"><div><h2>추천 공고</h2><p>내 조건과 직무·역량·포트폴리오 근거로 정렬</p></div>${link('jobs','전체 채용')}</div>${opportunityCards(list.slice(0,5))}</section>
-    <section class="panel side-panel"><div class="panel-head"><div><h2>다가오는 마감</h2><p>${dateISO()} 기준</p></div></div>${upcoming.length?`<ul class="deadline-list">${upcoming.map(o=>`<li><span class="date-pill ${urgency(o)}">${deadlineLabel(o.deadline)}</span><div><strong>${escape(o.title)}</strong><small>${escape(o.organization)} · ${formatDate(o.deadline)}</small></div></li>`).join('')}</ul>`:empty('다가오는 마감 일정이 없습니다.')}
-    <div class="panel-foot">${link('tasks','할일 관리')}</div></section></div>
-    <section class="panel progress-panel"><div class="panel-head"><div><h2>지원 진행 현황</h2><p>등록된 공고 상태</p></div>${link('applications','지원서')}</div><div class="stages">${STATUSES.map(s=>`<div><span>${s}</span><strong>${open.filter(x=>x.status===s).length}</strong></div>`).join('')}</div></section>`;
+  const today=dateISO(),tracking=tracked();
+  const active=sortOpportunities(entries().filter(o=>isActiveOpportunity(o,today)),{sort:'match',profile:state.profile,today});
+  const counts=computeCounts(entries(),{today,tracking});
+  const recommended=filterItems(active,{},state.profile,today);
+  const dated=active.filter(o=>!isFreshRolling(o)).sort((a,b)=>a.deadline.localeCompare(b.deadline)||a.id.localeCompare(b.id));
+  const month=homeDesk.month||today.slice(0,7);
+  const monthRows=dated.filter(o=>o.deadline.startsWith(month));
+  const selected=homeDesk.day||(monthRows.some(o=>o.deadline===today)?today:monthRows[0]?.deadline||today);
+  const applied=id=>ACTIVE_STATUSES.includes(tracking[id]?.status);
+  const cells=monthDays(month).map(d=>{
+    if(!d)return '<span class="home-day blank" aria-hidden="true"></span>';
+    const rows=monthRows.filter(o=>o.deadline===d),tone=ddayTone(d,today);
+    return `<button type="button" class="home-day ${rows.length?tone:''}" data-home-day="${d}" aria-pressed="${selected===d}" ${d===today?'aria-current="date"':''} aria-label="${d} 마감 ${rows.length}건"><b>${Number(d.slice(-2))}</b>${rows.length?`<span class="home-dots">${rows.slice(0,4).map(o=>`<i class="${tone}${applied(o.id)?' sent':''}"></i>`).join('')}</span><small>${rows.length}건</small>`:''}</button>`;
+  }).join('');
+  const dayItems=dated.filter(o=>o.deadline===selected);
+  const dayList=dayItems.length?`<ul class="home-day-list">${dayItems.map(o=>{const m=computeOpportunityMeta(o,{today,profile:state.profile}).meta;return `<li class="tone-${m.tone}"><b class="dday ${m.tone}">${escape(m.ddayLabel)}</b><div><strong>${escape(o.title)}</strong><small>${escape(o.organization)} · ${escape(o.location)} · 적합도 ${m.fit.points}/100</small></div></li>`;}).join('')}</ul>`:'<p class="home-empty">이 날 마감하는 공고가 없습니다.</p>';
+  const upcoming=dated.slice(0,5);
+  const upcomingList=upcoming.length?`<ol class="home-upcoming">${upcoming.map(o=>{const m=computeOpportunityMeta(o,{today,profile:state.profile}).meta;return `<li><span class="home-up-date">${formatDate(o.deadline)}</span><div><strong>${escape(o.title)}</strong><small>${escape(o.organization)} · ${escape(m.ddayLabel)}</small></div></li>`;}).join('')}</ol>`:'<p class="home-empty">다가오는 마감 일정이 없습니다.</p>';
+  const open=Object.values(tracking);
+  const hotCount=active.filter(o=>!isFreshRolling(o)&&ddayTone(o.deadline,today)==='hot').length;
+  return `${title('대시보드','마감과 지원 현황을 달력 중심으로 한눈에 확인하세요.')}
+  <div class="home-desk">
+    <section class="home-kpis" aria-label="핵심 지표">${kpiCard('신규·활성 공고',counts.total,counts.closed?'마감 지난 '+counts.closed+'건 제외':'지금 확인할 수 있는 공고','')}${kpiCard('마감 임박(≤7일)',counts.urgent,'D-3 이내 '+hotCount+'건 우선 확인','hotv')}${kpiCard('지원·참여 완료',counts.applied,'지원 완료 · 면접 · 종료','okv')}${kpiCard('결과·업데이트',counts.results,'결과 메일 반영','')}</section>
+    <section class="home-sec"><div class="home-sec-head"><h2><i>01</i> 마감 캘린더</h2><span>${month.replace('-','.')} · ${monthRows.length}건</span></div>
+      <div class="home-cal-layout">
+        <div class="home-paper home-cal"><div class="home-cal-head"><h3>${month.replace('-','.')}</h3><div class="home-cal-nav"><button type="button" data-home-month="-1" aria-label="이전 달">‹</button><button type="button" data-home-month="0">오늘</button><button type="button" data-home-month="1" aria-label="다음 달">›</button></div></div><div class="home-days">${[...'일월화수목금토'].map(d=>`<strong>${d}</strong>`).join('')}${cells}</div><p class="home-legend"><i class="hot"></i> D-3 이내 <i class="soon"></i> D-7 이내 <i class="later"></i> 이후 <i class="sent"></i> 지원 표시</p></div>
+        <div class="home-paper home-day-panel"><div class="home-cal-head"><h3>${selected.slice(5).replace('-','월 ')}일 <small>${dayItems.length}건</small></h3>${link('calendar','전체 달력')}</div>${dayList}<h4 class="home-upcoming-title">다가오는 마감 5건</h4>${upcomingList}<div class="panel-foot">${link('tasks','할일 관리')}</div></div>
+      </div>
+    </section>
+    <section class="home-sec"><div class="home-sec-head"><h2><i>02</i> 우선순위 공고</h2><span>적합도↓ · 마감↑</span></div><div class="home-paper">${opportunityCards(recommended.slice(0,5))}</div></section>
+    <section class="home-sec"><div class="home-sec-head"><h2><i>03</i> 지원 진행 현황</h2></div><div class="home-paper"><div class="stages">${STATUSES.map(s=>`<div><span>${s}</span><strong>${open.filter(x=>x.status===s).length}</strong></div>`).join('')}</div></div></section>
+  </div>`;
 }
 const viewType=()=>['jobs','careers','rolling'].includes(view)?'job':view==='programs'?'program':'contest';
 function careerControls(){
@@ -195,6 +235,7 @@ function settings(){
   const p=state.profile;
   const field=(name,label,hint)=>`<label>${label}<textarea name="${name}" rows="2" placeholder="${hint}">${escape(p[name].join(', '))}</textarea><small>쉼표로 구분</small></label>`;
   return `${title('설정','수집 목록은 그대로 두고, 이 브라우저에서 표시할 공고와 적합도 기준을 정하세요.')}
+  ${matchProfilePanel({hosted,ownerMode,ownerLink,data:state.matchProfile})}
   <section class="panel settings-panel"><div class="panel-head"><h2>내 추천 기준</h2></div><form id="settings-form">
     ${field('keywords','관심 직무·업무','데이터 분석, 마케팅, 공공행정')}
     ${field('skills','보유 역량·자격','Python, R, ADsP')}
@@ -219,11 +260,13 @@ function render(){
   if(view==='sources')renderSourceResults();
   if(view==='experience')mountExperience($('#experience-workspace'));
   if(view==='content')mountContent($('#content-planner'));
+  if(view==='settings')mountMatchProfile($('#match-profile-workspace'));
 }
 function setView(){
   const target=location.hash.slice(1);
   view=VIEWS.some(v=>v[0]===target)?target:'overview';
   candidatePage=1;
+  homeDesk={month:null,day:null};
   careerFilters=defaultCareerFilters();
   filters={query:'',track:'all',includeClosed:false,verification:'all',sort:view==='programs'?'deadline':'match',all:true};
   document.querySelector('.shell').classList.remove('menu-open');$('#mobile-menu').setAttribute('aria-expanded','false');
@@ -231,7 +274,7 @@ function setView(){
 }
 window.addEventListener('hashchange',setView);
 $('#mobile-menu').addEventListener('click',()=>{const open=document.querySelector('.shell').classList.toggle('menu-open');$('#mobile-menu').setAttribute('aria-expanded',String(open));});
-$('#mode').addEventListener('change',e=>{desk={kind:desk.kind};state.mode=e.target.value;careerFilters=defaultCareerFilters();filters={query:'',track:'all',includeClosed:false,verification:'all',sort:view==='programs'?'deadline':'match',all:true};persist('데이터 모드를 변경했습니다.');render();});
+$('#mode').addEventListener('change',e=>{desk={kind:desk.kind};homeDesk={month:null,day:null};state.mode=e.target.value;careerFilters=defaultCareerFilters();filters={query:'',track:'all',includeClosed:false,verification:'all',sort:view==='programs'?'deadline':'match',all:true};persist('데이터 모드를 변경했습니다.');render();});
 content.addEventListener('input',e=>{if(e.target.id==='search'){filters.query=e.target.value;candidatePage=1;renderResults();}});
 content.addEventListener('change',async e=>{
   const el=e.target;
@@ -282,6 +325,12 @@ content.addEventListener('submit',e=>{
   if(form.id==='task-form'&&data.title.trim()){tasks().push({id:uid(),title:data.title.trim(),date:data.date,done:false});persist('할 일을 추가했습니다.');}
   else if(form.id==='project-form'&&data.title.trim()){projects().push({id:uid(),title:data.title.trim(),detail:data.detail.trim()});persist('프로젝트를 추가했습니다.');}
   else if(form.id==='settings-form'){for(const key of ['keywords','regions','skills','portfolioTopics'])state.profile[key]=[...new Set(data[key].split(',').map(x=>x.trim()).filter(Boolean))];state.profile.types=new FormData(form).getAll('types');state.profile.regionOnly=Boolean(data.regionOnly);state.profile.experience=data.experience==='zero'?'zero':'all';state.profile.minFit=Math.min(100,Math.max(0,Math.trunc(Number(data.minFit)||0)));persist('추천 조건을 저장했습니다.');}
+  else if(form.id==='match-profile-form'){
+    try{
+      const values=Object.fromEntries(MATCH_PROFILE_FIELDS.map(([key])=>[key,String(new FormData(form).get(key)||'')]));
+      state.matchProfile=validateMatchProfile(values);persist('맞춤 프로필을 이 기기에 저장했습니다. 공개 저장소·공개 피드에는 올라가지 않습니다.');
+    }catch(error){notify(error.message);return;}
+  }
   render();
 });
 content.addEventListener('click',e=>{
@@ -309,6 +358,11 @@ content.addEventListener('click',e=>{
   if(el.hasAttribute('data-open-pending')){filters.verification='pending';candidatePage=1;renderResults();$('#verification')?.focus();return;}
   if(el.hasAttribute('data-candidate-page')){candidatePage=Number(el.dataset.candidatePage);renderResults();$('.pending-section')?.scrollIntoView({block:'start'});$('.pending-pages button:not([disabled])')?.focus({preventScroll:true});return;}
   if(el.hasAttribute('data-fit-track')){filters.track=el.dataset.fitTrack;renderResults();[...content.querySelectorAll('[data-fit-track]')].find(b=>b.dataset.fitTrack===filters.track)?.focus();return;}
+  if(view==='overview'){
+    if(el.dataset.homeDay){homeDesk={...homeDesk,day:el.dataset.homeDay};render();content.querySelector('[data-home-day][aria-pressed="true"]')?.focus({preventScroll:true});return;}
+    if(el.dataset.homeMonth){const base=homeDesk.month||dateISO().slice(0,7);homeDesk=el.dataset.homeMonth==='0'?{month:null,day:null}:{month:moveMonth(base,Number(el.dataset.homeMonth)),day:null};render();return;}
+  }
+  if(el.id==='match-profile-clear'){state.matchProfile=newState().matchProfile;persist('맞춤 프로필을 빈 값으로 지웠습니다. 공개 저장소·공개 피드에는 올라가지 않습니다.');render();return;}
   if(view==='calendar'){
     const month=content.querySelector('[data-day][aria-pressed=true]')?.dataset.day.slice(0,7);
     if(el.dataset.kind)desk={kind:el.dataset.kind};

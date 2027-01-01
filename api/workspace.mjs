@@ -1,11 +1,12 @@
 import {readFile} from 'node:fs/promises';
 import {createHash,createHmac,randomBytes,timingSafeEqual} from 'node:crypto';
-import {normalizeOpportunities,validDate,validId,STATUSES,dateISO,isActiveOpportunity,isFreshRolling} from '../src/model.js';
+import {normalizeFeedOpportunities,validDate,validId,STATUSES,dateISO,isActiveOpportunity,isFreshRolling} from '../src/model.js';
 
 import {normalizeCandidates} from '../src/candidates.js';
 import {handleExperience} from '../server/experience.mjs';
 import {handleContent} from '../server/content.mjs';
 import {handleContentPhoto} from '../server/content-photo.mjs';
+import {handleProfile} from '../server/profile.mjs';
 import {readVersionedBlob,privateStorageCode} from '../server/blob-revision.mjs';
 
 const headers={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','X-Robots-Tag':'noindex, nofollow'};
@@ -144,7 +145,7 @@ export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@verc
         const payload=await response.json();
         const value=payload.encoding==='base64'&&typeof payload.content==='string'?JSON.parse(Buffer.from(payload.content,'base64').toString('utf8')):payload;
         if(value.schemaVersion!==1){console.warn('Cloud opportunity feed contained an unexpected payload format.');return json({error:'클라우드 공고를 읽을 수 없습니다.'},502);}
-        const today=dateISO(), all=normalizeOpportunities(value.items);
+        const today=dateISO(), all=normalizeFeedOpportunities(value.items);
         const items=all.filter(x=>isActiveOpportunity(x,today)).map(({reason,tip,portfolio,...publicRecord})=>publicRecord);
         const candidates=normalizeCandidates(value.candidates,all.filter(x=>x.rolling!==true||isFreshRolling(x,today)),today);
         return json({schemaVersion:1,updatedAt:value.updatedAt,cloudUpdatedAt:value.updatedAt,items,candidates});
@@ -154,6 +155,7 @@ export function makeHandler({env=process.env,fetcher=fetch,sdk=()=>import('@verc
     if(resource==='experience')return handleExperience(req,sdk,{json,ownOrigin});
     if(resource==='content')return handleContent(req,sdk,{json,ownOrigin});
     if(resource==='content-photo')return handleContentPhoto(req,url,sdk,{json,ownOrigin});
+    if(resource==='profile')return handleProfile(req,sdk,{json,ownOrigin});
     if(resource!=='tracking')return json({error:'Not found'},404);
     if(!['GET','POST'].includes(req.method))return json({error:'Method not allowed'},405);
     if(req.method==='POST'&&(!ownOrigin(req)||!/^application\/json(?:;|$)/i.test(req.headers.get('content-type')||'')))return json({error:'Invalid request origin or type'},403);

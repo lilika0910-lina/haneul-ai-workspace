@@ -80,3 +80,16 @@
 - 경험 정리 데이터는 기존 인증 검사를 통과한 `experience` 리소스에서만 `Private Blob`의 `haneul-private/experience-v1.json`에 저장합니다. 공개 feed와 공유 상태/초안과 별도이며 unauthenticated 읽기·쓰기 및 cross-origin 쓰기를 차단하고 revision 비교로 다른 기기의 변경을 보호합니다.
 - 개인 기록 구조: `{schemaVersion:1,experiences:[{id,name,why,what,how,result,skills}],jobs:[{id,name,duties,knowledge,attitude}]}`. 최대 종류별 100행/약 400KB이며 문자열 길이와 중복 ID를 검증합니다.
 - XLSX 내보내기는 두 시트의 OOXML ZIP이며 사용자 입력은 문자열로 기록하고 공식 또는 악성 수식을 실행하지 않습니다. XLSX 가져오기는 브라우저 내에서만 처리하며 허용 크기로 압축 해제하고 인식된 열의 텍스트를 읽습니다. 기존 기록은 덮어쓰지 않고 중복은 제외합니다.
+
+## 통합 피드 호환 스키마 (선택, schemaVersion 1 유지)
+- `opportunities.json`의 기존 항목 형식은 그대로 유지합니다. Pickle 인턴 대시보드(`internships.json`) 형태의 항목은 `src/model.js`의 `mapOpportunityCompat`이 다음처럼 매핑한 뒤 기존 검증기를 통과시킵니다: `company`→`organization`, `job_cat`→`track`, `deadline_time`→`closeTime`(HH:mm), `score_break`→`scoreBreak{job(35),skill(25),portfolio(20),burden(10),benefit(10)}`, `mail_result`→`mailResult{status,subject,receivedAt,summary}`(`received_at` 허용), `verified_at`→`verifiedAt`, `detail_url`→`sourceUrl`, `apply_url`→`applyUrl`, `requirements`→`eligibility`, `match`→`matchNote`, `prep` 유지, `duties`→`summary`(summary가 없을 때), `pay`·`work_time`·`duration`→`benefits`(benefits가 없을 때), `deadline_note`→`closingEvidence`, `apply_method`→`submission`.
+- 공개 피드 정규화(`normalizeFeedOpportunities`)는 외부 원본 키를 남기지 않고 공개 필드만 화이트리스트로 통과시킵니다. 기존 `id`는 원형을 보존하며(영문·숫자·`_`·`-`·`:`), 같은 `id`가 중복되면 먼저 나온 항목만 남깁니다. 잘못된 URL·날짜·확인일은 기존처럼 거부합니다.
+- `scoreBreak`·`mailResult`·`applyUrl`·`score`는 선택 필드이며 없어도 기존처럼 동작합니다. `mailResult`에는 회사명·단계·수신일·요약만 공개하고 지원자 개인정보·메일 원문 전체는 넣지 않습니다.
+
+## 맞춤 프로필 저장 (비공개, 공개 피드 제외)
+- 맞춤 프로필은 `{schemaVersion:1,name,major,skills,desiredFields,industries,regions,intro}`(모두 문자열, 기본값 빈 값)이며 `src/profile-model.js`에서 길이를 검증합니다.
+- 로컬 모드는 브라우저 `localStorage`의 기존 저장 키(`haneul-workspace:v1`) 안 `matchProfile`에만, 호스팅 로그인 모드는 `api/workspace?resource=profile`로 Vercel Private Blob `haneul-private/match-profile-v1.json`에만 저장합니다(인증 필수·same-origin POST·revision 충돌 검사). 공개 피드·GitHub 저장소·`cloud-opportunities` 브랜치에는 절대 넣지 않습니다.
+
+## 크리에이터 콘텐츠 파이프라인 선택 필드 (비공개 `content-planner-v1.json`)
+- 기존 회차 형식은 그대로이며 `pipeline`(`reels`·`blog`·`sponsor`·`supporters` 또는 빈 값), `campaignDeadline`(YYYY-MM-DD 또는 빈 값), `sponsor`(≤600자), `checklist`(`{text≤200자, done:boolean}` 최대 30개)가 선택 필드로 추가됩니다. 예전 기록에는 이 필드가 없어도 빈 기본값으로 읽습니다.
+- 상태는 새 단계 `아이디어 · 촬영·작성 · 발행 대기 · 발행 완료`와 기존 저장값 `기획 중 · 촬영·작성 중 · 게시 준비 · 게시 완료`를 모두 읽을 수 있으며, 화면 필터에서는 같은 단계(아이디어/촬영·작성/발행 대기/발행 완료)로 묶어 표시합니다. 기존 값을 자동으로 바꿔 저장하지 않습니다.
