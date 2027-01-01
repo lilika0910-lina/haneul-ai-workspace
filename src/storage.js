@@ -1,4 +1,5 @@
 import {newState,STATUSES,validId} from './model.js';
+import {validateMatchProfile} from './profile-model.js';
 const KEY='haneul-workspace:v1';
 export function readState(storage=globalThis.localStorage) {
   const base=newState();
@@ -10,6 +11,8 @@ export function readState(storage=globalThis.localStorage) {
     if(saved.profile?.experience==='zero')base.profile.experience='zero';
     if(saved.profile?.regionOnly===true)base.profile.regionOnly=true;
     if(Number.isInteger(saved.profile?.minFit)&&saved.profile.minFit>=0&&saved.profile.minFit<=100)base.profile.minFit=saved.profile.minFit;
+    // 맞춤 프로필은 optional 추가 필드입니다. 예전 저장값에는 없으므로 빈 값으로 시작합니다.
+    if(saved.matchProfile&&typeof saved.matchProfile==='object'){try{base.matchProfile=validateMatchProfile(saved.matchProfile);}catch{/* keep blank */}}
     for(const mode of ['demo','live']){
       const tracked=saved.tracking?.[mode];
       if(tracked&&typeof tracked==='object') for(const [id,row] of Object.entries(tracked)) {

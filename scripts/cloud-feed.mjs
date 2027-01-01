@@ -1,6 +1,6 @@
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
-import {dateISO,normalizeOpportunities,isActiveOpportunity,isFreshRolling} from '../src/model.js';
+import {dateISO,normalizeFeedOpportunities,isActiveOpportunity,isFreshRolling} from '../src/model.js';
 
 import {normalizeCandidates} from '../src/candidates.js';
 
@@ -12,7 +12,7 @@ const git=promisify(execFile);
 export function readCloudPayload(text){
   const value=JSON.parse(text);
   if(value?.schemaVersion!==1||!(value.updatedAt===null||typeof value.updatedAt==='string'&&Number.isFinite(Date.parse(value.updatedAt))))throw Error('Invalid feed version or timestamp');
-  const items=normalizeOpportunities(value.items);
+  const items=normalizeFeedOpportunities(value.items);
   return {updatedAt:value.updatedAt,items,...(Array.isArray(value.candidates)?{candidates:normalizeCandidates(value.candidates,items.filter(x=>x.rolling!==true||isFreshRolling(x)))}:{})};
 }
 export function createCloudFeed(cwd,{run=git,now=Date.now}={}){
